@@ -1,4 +1,5 @@
 import { getPostBySlug, getAllPostsSlug, GetAllPostsSlug } from 'lib/mdx'
+import { env } from 'src/config/env'
 import ClientArticle from './ClientArticle'
 import type { ParsedUrlQuery } from 'querystring'
 import type { Post } from 'types/Post'
@@ -25,7 +26,7 @@ export default async function PostPage(
   const params = await props.params
   const { slug } = params
   const { content, metadata } = await getPost(slug)
-  const commentsBoxShortname = process.env.REACT_APP_DISQUS_SHORTNAME as string
+  const commentsBoxShortname = env.DISQUS_SHORTNAME
   return <ClientArticle {...{ content, metadata, commentsBoxShortname }} />
 }
 

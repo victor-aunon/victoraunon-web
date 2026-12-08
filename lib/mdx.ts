@@ -10,6 +10,7 @@ import 'highlight.js/styles/atom-one-dark.css'
 // Import all common languages for syntax highlighting
 import 'highlight.js/lib/common'
 import { Post, PostMetadata } from 'types/Post'
+import { env } from 'src/config/env'
 
 const postsDir = path.join(process.cwd(), 'mdposts')
 
@@ -37,7 +38,7 @@ async function processPost(slug: string): Promise<ProcessedPost> {
 
   if (data.imageUrl && !finalImageBlurURL) {
     // Avoid Vercel error on build
-    if (process.env.VERCEL) finalImageBlurURL = data.imageUrl
+    if (env.IS_VERCEL) finalImageBlurURL = data.imageUrl
     else {
       const { default: sharp } = await import('sharp')
       const publicDir = path.join(process.cwd(), 'public')
