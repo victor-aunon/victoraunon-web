@@ -1,17 +1,16 @@
-'use client'
+'use client';
 
-import { useState, type JSX } from 'react'
-import Link from 'next/link'
-import { Lightbox } from 'components/Lightbox'
-import type { ResumeItemProps } from 'types/ResumeItem'
+import { useState, type JSX } from 'react';
+import Link from 'next/link';
+import { Lightbox } from 'components/Lightbox';
+import type { ResumeItemProps } from 'types/ResumeItem';
 
 export default function ResumeItem(props: ResumeItemProps): JSX.Element {
-  const { title, images, imagesBlur, year, description, objectives, links } =
-    props
-  const [showMore, setShowMore] = useState(false)
+  const { title, images, imagesBlur, year, description, objectives, links } = props;
+  const [showMore, setShowMore] = useState(false);
 
   function handleVisibility(): void {
-    setShowMore(!showMore)
+    setShowMore(!showMore);
   }
 
   return (
@@ -39,24 +38,14 @@ export default function ResumeItem(props: ResumeItemProps): JSX.Element {
             style={{ display: showMore ? 'flex' : 'none' }}
           >
             {images.slice(1).map((imageSrc, index) => (
-              <div
-                className="relative flex-none w-[300px]"
-                key={`objectivesImage-${index}`}
-              >
-                <Lightbox
-                  image={imageSrc}
-                  alt={title}
-                  imageBlur={imagesBlur[index + 1]}
-                />
+              <div className="relative flex-none w-[300px]" key={`objectivesImage-${index}`}>
+                <Lightbox image={imageSrc} alt={title} imageBlur={imagesBlur[index + 1]} />
               </div>
             ))}
             <p>{objectives}</p>
           </div>
           {links !== undefined && (
-            <div
-              className="flex flex-col gap-2"
-              style={{ display: showMore ? 'flex' : 'none' }}
-            >
+            <div className="flex flex-col gap-2" style={{ display: showMore ? 'flex' : 'none' }}>
               <p>Enlaces de interés:</p>
               {links.map((link, index) => (
                 <Link
@@ -73,5 +62,5 @@ export default function ResumeItem(props: ResumeItemProps): JSX.Element {
         </>
       )}
     </section>
-  )
+  );
 }

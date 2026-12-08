@@ -1,7 +1,7 @@
-'use client'
+'use client';
 
-import { type JSX } from 'react'
-import Image from 'next/image'
+import { type JSX } from 'react';
+import Image from 'next/image';
 
 // Dark mode is permanent — always use the lavanda variant
 export default function AboutMeProfileImage(): JSX.Element {
@@ -16,5 +16,5 @@ export default function AboutMeProfileImage(): JSX.Element {
       }}
       loading="eager"
     />
-  )
+  );
 }

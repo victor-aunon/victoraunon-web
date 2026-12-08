@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 export interface UseFormValidation {
   message: string;
-  handleSubmit: (e: React.SyntheticEvent) => void;
+  handleSubmit: (e: React.SyntheticEvent<HTMLFormElement>) => void;
   verifyCaptcha: VoidFunction;
 }
 
@@ -24,7 +24,7 @@ export default function useFormValidation(
     if (reCaptchaSiteKey === RECAPTCHA_TEST_SITE_KEY) setCaptchaOk(true);
   }, [reCaptchaSiteKey]);
 
-  function handleSubmit(e: React.SyntheticEvent): void {
+  function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>): void {
     e.preventDefault();
 
     if (!captchaOk) {
@@ -32,7 +32,7 @@ export default function useFormValidation(
       return;
     }
 
-    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const formData = new FormData(e.currentTarget);
     const nameValue = formData.get('1-name');
     const emailValue = formData.get('2-email');
     const messageValue = formData.get('3-message');

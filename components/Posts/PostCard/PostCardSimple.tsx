@@ -1,21 +1,18 @@
-'use client'
-import Link from 'next/link'
-import Image from 'next/image'
-import BorderGlow from '@/components/ui/BorderGlow/BorderGlow'
-import PostDate from './PostDate'
-import FallbackCover from './FallbackCover'
-import type { PostMetadata } from 'types/Post'
-import { Card, CardContent } from 'components/ui/card'
+'use client';
+import Link from 'next/link';
+import Image from 'next/image';
+import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
+import PostDate from './PostDate';
+import FallbackCover from './FallbackCover';
+import type { PostMetadata } from 'types/Post';
+import { Card, CardContent } from 'components/ui/card';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
   return (
     <li className="list-none">
-      <Link
-        href={`/posts/${postInfo.slug}`}
-        className="block group h-full px-4"
-      >
+      <Link href={`/posts/${postInfo.slug}`} className="block group h-full px-4">
         <BorderGlow
           edgeSensitivity={8}
           glowColor="40 80 80"
@@ -45,11 +42,7 @@ export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
               ) : (
                 <FallbackCover
                   seed={
-                    (postInfo.slug
-                      .split('')
-                      .reduce((acc, c) => acc + c.charCodeAt(0), 0) %
-                      100) +
-                    1
+                    (postInfo.slug.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % 100) + 1
                   }
                 />
               )}
@@ -67,5 +60,5 @@ export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
         </BorderGlow>
       </Link>
     </li>
-  )
+  );
 }

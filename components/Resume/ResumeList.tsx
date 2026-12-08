@@ -1,22 +1,18 @@
-'use client'
+'use client';
 
-import { useState, type JSX } from 'react'
-import { ResumeItem } from 'components/Resume'
-import type { ResumeItemProps } from 'types/ResumeItem'
+import { useState, type JSX } from 'react';
+import { ResumeItem } from 'components/Resume';
+import type { ResumeItemProps } from 'types/ResumeItem';
 
 interface ResumeListProps {
-  resumeItems: ResumeItemProps[]
+  resumeItems: ResumeItemProps[];
 }
 
-export default function ResumeList({
-  resumeItems,
-}: ResumeListProps): JSX.Element {
-  const [filterCriterion, setFilterCriterion] = useState('older')
+export default function ResumeList({ resumeItems }: ResumeListProps): JSX.Element {
+  const [filterCriterion, setFilterCriterion] = useState('older');
 
-  function handleSelectChange(
-    event: React.ChangeEvent<HTMLSelectElement>
-  ): void {
-    setFilterCriterion(event.target.value)
+  function handleSelectChange(event: React.ChangeEvent<HTMLSelectElement>): void {
+    setFilterCriterion(event.target.value);
   }
 
   return (
@@ -35,9 +31,8 @@ export default function ResumeList({
       </div>
       {resumeItems
         .sort((item1, item2) => {
-          if (filterCriterion === 'newer')
-            return item1.year > item2.year ? -1 : 1
-          else return item1.year > item2.year ? 1 : -1
+          if (filterCriterion === 'newer') return item1.year > item2.year ? -1 : 1;
+          else return item1.year > item2.year ? 1 : -1;
         })
         .map((item: ResumeItemProps) => (
           <ResumeItem
@@ -52,5 +47,5 @@ export default function ResumeList({
           />
         ))}
     </>
-  )
+  );
 }

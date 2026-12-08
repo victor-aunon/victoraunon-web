@@ -1,33 +1,27 @@
-'use client'
+'use client';
 
-import { useContext, type JSX, ViewTransition } from 'react'
-import { QueryContext } from 'contexts/QueryContext'
-import Image from 'next/image'
-import Link from 'next/link'
-import BorderGlow from '@/components/ui/BorderGlow/BorderGlow'
-import PostDate from './PostDate'
-import FallbackCover from './FallbackCover'
-import type { PostMetadata } from 'types/Post'
-import { Card, CardContent } from 'components/ui/card'
+import { useContext, type JSX, ViewTransition } from 'react';
+import { QueryContext } from 'contexts/QueryContext';
+import Image from 'next/image';
+import Link from 'next/link';
+import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
+import PostDate from './PostDate';
+import FallbackCover from './FallbackCover';
+import type { PostMetadata } from 'types/Post';
+import { Card, CardContent } from 'components/ui/card';
 
 interface PostCardParams {
-  postInfo: PostMetadata
-  isAnimated?: boolean
+  postInfo: PostMetadata;
+  isAnimated?: boolean;
 }
 
-export default function PostCard({
-  postInfo,
-  isAnimated = false,
-}: PostCardParams): JSX.Element {
+export default function PostCard({ postInfo, isAnimated = false }: PostCardParams): JSX.Element {
   // QueryContext kept for any future query-dependent filtering at card level
-  const { query: _query } = useContext(QueryContext)
+  const { query: _query } = useContext(QueryContext);
 
   return (
     <li className="list-none">
-      <Link
-        href={`/posts/${postInfo.slug}`}
-        className="block group h-full px-4"
-      >
+      <Link href={`/posts/${postInfo.slug}`} className="block group h-full px-4">
         <BorderGlow
           edgeSensitivity={8}
           glowColor="40 80 80"
@@ -59,10 +53,7 @@ export default function PostCard({
                 ) : (
                   <FallbackCover
                     seed={
-                      (postInfo.slug
-                        .split('')
-                        .reduce((acc, c) => acc + c.charCodeAt(0), 0) %
-                        100) +
+                      (postInfo.slug.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % 100) +
                       1
                     }
                   />
@@ -77,13 +68,11 @@ export default function PostCard({
               <div className="text-xs text-zinc-500">
                 <PostDate date={postInfo.date} />
               </div>
-              <p className="text-sm text-zinc-400 line-clamp-3">
-                {postInfo.excerpt}
-              </p>
+              <p className="text-sm text-zinc-400 line-clamp-3">{postInfo.excerpt}</p>
             </CardContent>
           </Card>
         </BorderGlow>
       </Link>
     </li>
-  )
+  );
 }

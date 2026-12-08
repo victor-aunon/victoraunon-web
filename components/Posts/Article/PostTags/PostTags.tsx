@@ -1,11 +1,11 @@
-import Link from 'next/link'
-import type { PostMetadata } from 'types/Post'
-import { Badge } from 'components/ui/badge'
+import Link from 'next/link';
+import type { PostMetadata } from 'types/Post';
+import { Badge } from 'components/ui/badge';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface PostTagsProps {
-  tags: PostMetadata['tags']
+  tags: PostMetadata['tags'];
 }
 
 export default function PostTags({ tags }: PostTagsProps): JSX.Element {
@@ -27,5 +27,5 @@ export default function PostTags({ tags }: PostTagsProps): JSX.Element {
         ))}
       </div>
     </section>
-  )
+  );
 }

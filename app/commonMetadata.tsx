@@ -1,5 +1,5 @@
-import type { Metadata } from 'next'
-import type { SiteConfig } from 'types/SiteConfig'
+import type { Metadata } from 'next';
+import type { SiteConfig } from 'types/SiteConfig';
 
 export const siteConfig: SiteConfig = {
   name: 'Víctor Auñón',
@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   holder: 'Angel Auñón García',
   email: 'hola@victoraunon.com',
   siteImage: 'https://github.com/victor-aunon.png?size=200',
-}
+};
 
 export const commonMetaOpenGraph: Metadata['openGraph'] = {
   type: 'website',
@@ -17,7 +17,7 @@ export const commonMetaOpenGraph: Metadata['openGraph'] = {
   images: [{ url: siteConfig.siteImage, width: 200, height: 200 }],
   locale: 'es_ES',
   siteName: `https://${siteConfig.website}`,
-}
+};
 
 export const commonMetadata: Metadata = {
   metadataBase: new URL(`https://${siteConfig.website}`),
@@ -51,4 +51,4 @@ export const commonMetadata: Metadata = {
     'msapplication-config': '/images/favicon/browserconfig.xml',
   },
   openGraph: commonMetaOpenGraph,
-}
+};

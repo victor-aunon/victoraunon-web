@@ -1,15 +1,11 @@
-import { ContactForm } from 'components/ContactForm'
-import { env } from 'src/config/env'
-import {
-  siteConfig,
-  commonMetadata,
-  commonMetaOpenGraph,
-} from 'app/commonMetadata'
-import type { Metadata } from 'next'
+import { ContactForm } from 'components/ContactForm';
+import { env } from 'src/config/env';
+import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import type { Metadata } from 'next';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
-const { name, website } = siteConfig
+const { name, website } = siteConfig;
 
 export const metadata: Metadata = {
   ...commonMetadata,
@@ -22,7 +18,7 @@ export const metadata: Metadata = {
     url: `https://${website}/contact`,
     title: `${name} - Contáctame`,
   },
-}
+};
 
 export default function Contact(): JSX.Element {
   return (
@@ -31,10 +27,7 @@ export default function Contact(): JSX.Element {
         <h1>¡Hola!</h1>
         <p>Usa el formulario de abajo para ponerte en contacto conmigo.</p>
       </div>
-      <ContactForm
-        formId={env.FORM_ID}
-        reCaptchaSiteKey={env.RECAPTCHA_SITE_KEY}
-      />
+      <ContactForm formId={env.FORM_ID} reCaptchaSiteKey={env.RECAPTCHA_SITE_KEY} />
     </>
-  )
+  );
 }

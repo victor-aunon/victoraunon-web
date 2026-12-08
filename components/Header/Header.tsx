@@ -1,18 +1,13 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { SquareChevronLeft } from 'lucide-react'
-import { Social } from 'components/Social'
-import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetFooter,
-} from 'components/ui/sheet'
+import Image from 'next/image';
+import Link from 'next/link';
+import { SquareChevronLeft } from 'lucide-react';
+import { Social } from 'components/Social';
+import { Sheet, SheetTrigger, SheetContent, SheetFooter } from 'components/ui/sheet';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 export default function Header(): JSX.Element {
-  const imageSize = 80
+  const imageSize = 80;
   return (
     <header className="sticky top-0 z-50 w-[calc(100%+32px)] -ml-[16px] bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800 flex flex-col md:flex-row items-center justify-between md:gap-6 px-6 py-4">
       <div className="flex flex-row items-center justify-between w-full md:w-auto gap-6">
@@ -33,10 +28,7 @@ export default function Header(): JSX.Element {
         </Link>
         <Sheet>
           <SheetTrigger>
-            <SquareChevronLeft
-              className="text-xl text-zinc-300 md:hidden"
-              aria-label="Menu"
-            />
+            <SquareChevronLeft className="text-xl text-zinc-300 md:hidden" aria-label="Menu" />
           </SheetTrigger>
           <SheetContent className="flex flex-col bg-zinc-950 w-fit pl-6 pr-9 border-l-white border-l-6">
             <ul className="flex flex-col gap-8 flex-1 items-start py-10">
@@ -84,5 +76,5 @@ export default function Header(): JSX.Element {
         <Social parent="navbar" />
       </nav>
     </header>
-  )
+  );
 }
