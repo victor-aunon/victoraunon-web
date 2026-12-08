@@ -1,4 +1,5 @@
 import { ContactForm } from 'components/ContactForm'
+import { env } from 'src/config/env'
 import {
   siteConfig,
   commonMetadata,
@@ -31,8 +32,8 @@ export default function Contact(): JSX.Element {
         <p>Usa el formulario de abajo para ponerte en contacto conmigo.</p>
       </div>
       <ContactForm
-        formId={process.env.REACT_APP_FORM_ID as string}
-        reCaptchaSiteKey={process.env.REACT_APP_RECAPTCHA_SITE_KEY as string}
+        formId={env.FORM_ID}
+        reCaptchaSiteKey={env.RECAPTCHA_SITE_KEY}
       />
     </>
   )
