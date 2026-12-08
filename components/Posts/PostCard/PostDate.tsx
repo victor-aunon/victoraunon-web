@@ -1,4 +1,4 @@
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 export default function PostDate({ date }: { date: string }): JSX.Element {
   // TODO locale
   const dateTranslated = Intl.DateTimeFormat('es', {
@@ -7,7 +7,7 @@ export default function PostDate({ date }: { date: string }): JSX.Element {
     month: 'long',
     day: 'numeric',
     timeZone: 'Europe/Madrid',
-  }).format(new Date(date))
+  }).format(new Date(date));
 
-  return <p>{dateTranslated}</p>
+  return <p>{dateTranslated}</p>;
 }

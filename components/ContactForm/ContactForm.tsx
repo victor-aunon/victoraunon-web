@@ -1,28 +1,22 @@
-'use client'
-import Link from 'next/link'
-import ReCAPTCHA from 'react-google-recaptcha'
-import useFormValidation from 'hooks/useFormValidation'
+'use client';
+import Link from 'next/link';
+import ReCAPTCHA from 'react-google-recaptcha';
+import useFormValidation from 'hooks/useFormValidation';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface ContactFormProps {
-  formId: string
-  reCaptchaSiteKey: string
+  formId: string;
+  reCaptchaSiteKey: string;
 }
 
 const inputClass =
-  'border border-zinc-600 rounded-xl px-3 py-2 font-sans text-base text-zinc-100 bg-zinc-900 w-full focus:outline-none focus:border-indigo-500 transition-colors placeholder-transparent peer'
+  'border border-zinc-600 rounded-xl px-3 py-2 font-sans text-base text-zinc-100 bg-zinc-900 w-full focus:outline-none focus:border-indigo-500 transition-colors placeholder-transparent peer';
 const labelClass =
-  'absolute left-3 top-1 text-zinc-400 text-sm rounded bg-zinc-900 px-1 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-not-placeholder-shown:top-1 peer-not-placeholder-shown:text-sm'
+  'absolute left-3 top-1 text-zinc-400 text-sm rounded bg-zinc-900 px-1 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-not-placeholder-shown:top-1 peer-not-placeholder-shown:text-sm';
 
-export default function ContactForm({
-  formId,
-  reCaptchaSiteKey,
-}: ContactFormProps): JSX.Element {
-  const { message, handleSubmit, verifyCaptcha } = useFormValidation(
-    formId,
-    reCaptchaSiteKey
-  )
+export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormProps): JSX.Element {
+  const { message, handleSubmit, verifyCaptcha } = useFormValidation(formId, reCaptchaSiteKey);
 
   return (
     <>
@@ -103,5 +97,5 @@ export default function ContactForm({
         </div>
       </form>
     </>
-  )
+  );
 }

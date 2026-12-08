@@ -1,11 +1,11 @@
-import { CloudTag } from 'components/CloudTag'
-import { SearchBar } from 'components/SearchBar'
-import type { PostMetadata } from 'types/Post'
+import { CloudTag } from 'components/CloudTag';
+import { SearchBar } from 'components/SearchBar';
+import type { PostMetadata } from 'types/Post';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface SideBarProps {
-  allPosts: PostMetadata[]
+  allPosts: PostMetadata[];
 }
 
 export default function SideBar({ allPosts }: SideBarProps): JSX.Element {
@@ -14,5 +14,5 @@ export default function SideBar({ allPosts }: SideBarProps): JSX.Element {
       <SearchBar parent="sideBar" className="mt-0.5" />
       <CloudTag posts={allPosts} />
     </aside>
-  )
+  );
 }

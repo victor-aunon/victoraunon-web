@@ -1,32 +1,32 @@
-'use client'
+'use client';
 
-import useLightbox from 'hooks/useLightbox'
-import { useRef, type JSX } from 'react'
-import Image from 'next/image'
-import { SlClose } from 'react-icons/sl'
-import { cn } from 'lib/utils'
+import useLightbox from 'hooks/useLightbox';
+import { useRef, type JSX } from 'react';
+import Image from 'next/image';
+import { SlClose } from 'react-icons/sl';
+import { cn } from 'lib/utils';
 
 interface LightboxProps {
-  image: string
-  alt: string
-  imageBlur?: string
+  image: string;
+  alt: string;
+  imageBlur?: string;
 }
 
 export default function Lightbox(props: LightboxProps): JSX.Element {
-  const { image, alt, imageBlur } = props
-  const { isLightboxVisible, toggleLightbox } = useLightbox()
-  const lightboxRef = useRef<HTMLDivElement>(null)
-  const imageRef = useRef<HTMLImageElement>(null)
+  const { image, alt, imageBlur } = props;
+  const { isLightboxVisible, toggleLightbox } = useLightbox();
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
 
   function hideLightBox(): void {
-    if (lightboxRef.current == null) return
+    if (lightboxRef.current == null) return;
     if (isLightboxVisible) {
-      toggleLightbox()
+      toggleLightbox();
     }
   }
 
   function handleClick(event: React.MouseEvent<HTMLDivElement>) {
-    if (event.target !== imageRef.current) toggleLightbox()
+    if (event.target !== imageRef.current) toggleLightbox();
   }
 
   return (
@@ -34,7 +34,7 @@ export default function Lightbox(props: LightboxProps): JSX.Element {
       <div
         className={cn(
           'fixed top-0 left-0 w-0 h-0 invisible opacity-0 bg-black/93 z-10 transition-all duration-300 cursor-default',
-          isLightboxVisible && 'w-screen h-screen visible opacity-100 z-[200]'
+          isLightboxVisible && 'w-screen h-screen visible opacity-100 z-[200]',
         )}
         onClick={handleClick}
         ref={lightboxRef}
@@ -70,5 +70,5 @@ export default function Lightbox(props: LightboxProps): JSX.Element {
         className="cursor-zoom-in"
       />
     </>
-  )
+  );
 }

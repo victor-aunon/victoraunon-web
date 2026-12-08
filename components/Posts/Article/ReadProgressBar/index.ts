@@ -1,1 +1,1 @@
-export { default as ReadProgressBar } from './ReadProgressBar'
+export { default as ReadProgressBar } from './ReadProgressBar';

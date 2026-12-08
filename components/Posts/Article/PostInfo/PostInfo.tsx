@@ -1,21 +1,21 @@
-import { FiClock } from 'react-icons/fi'
-import type { PostMetadata } from 'types/Post'
+import { FiClock } from 'react-icons/fi';
+import type { PostMetadata } from 'types/Post';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface PostInfoProps {
-  author: PostMetadata['author']
-  date: PostMetadata['date']
-  readTime: PostMetadata['readTime']
+  author: PostMetadata['author'];
+  date: PostMetadata['date'];
+  readTime: PostMetadata['readTime'];
 }
 export default function PostInfo(props: PostInfoProps): JSX.Element {
-  const { author, date, readTime } = props
+  const { author, date, readTime } = props;
   const postedDate = Intl.DateTimeFormat('es', {
     year: 'numeric',
     month: 'numeric',
     day: 'numeric',
     timeZone: 'Europe/Madrid',
-  }).format(new Date(date))
+  }).format(new Date(date));
 
   return (
     <div className="flex flex-row justify-between items-baseline gap-1 mt-4 mb-2 text-zinc-400 px-1 py-1 rounded-lg shadow-sm">
@@ -28,5 +28,5 @@ export default function PostInfo(props: PostInfoProps): JSX.Element {
         <span>{`por ${author}`}</span>
       </div>
     </div>
-  )
+  );
 }
