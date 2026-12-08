@@ -1,64 +1,61 @@
-import { useEffect, useState } from 'react'
-
-interface FormTargetProps extends EventTarget {
-  name: { value: string }
-  email: { value: string }
-  message: { value: string }
-}
+import { useEffect, useState } from 'react';
 
 export interface UseFormValidation {
-  message: string
-  handleSubmit: (e: React.SyntheticEvent) => void
-  verifyCaptcha: VoidFunction
+  message: string;
+  handleSubmit: (e: React.SyntheticEvent) => void;
+  verifyCaptcha: VoidFunction;
 }
 
-const RECAPTCHA_TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'
+const RECAPTCHA_TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
 
 export default function useFormValidation(
   formId: string,
-  reCaptchaSiteKey: string
+  reCaptchaSiteKey: string,
 ): UseFormValidation {
-  const [message, setMessage] = useState('')
-  const [captchaOk, setCaptchaOk] = useState(false)
+  const [message, setMessage] = useState('');
+  const [captchaOk, setCaptchaOk] = useState(false);
 
   function verifyCaptcha(): void {
-    setMessage('')
-    setCaptchaOk(true)
+    setMessage('');
+    setCaptchaOk(true);
   }
 
   useEffect(() => {
-    if (reCaptchaSiteKey === RECAPTCHA_TEST_SITE_KEY) setCaptchaOk(true)
-  }, [])
+    if (reCaptchaSiteKey === RECAPTCHA_TEST_SITE_KEY) setCaptchaOk(true);
+  }, [reCaptchaSiteKey]);
 
   function handleSubmit(e: React.SyntheticEvent): void {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!captchaOk) {
-      setMessage('🤖 Verifica que eres humano')
-      return
+      setMessage('🤖 Verifica que eres humano');
+      return;
     }
 
-    const target = e.target as FormTargetProps
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const nameValue = formData.get('1-name');
+    const emailValue = formData.get('2-email');
+    const messageValue = formData.get('3-message');
 
-    fetch(`https://submit-form.com/${formId}`, {
+    void fetch(`https://submit-form.com/${formId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        '1-name': target.name.value,
-        '2-email': target.email.value,
-        '3-message': target.message.value,
+        '1-name': typeof nameValue === 'string' ? nameValue : '',
+        '2-email': typeof emailValue === 'string' ? emailValue : '',
+        '3-message': typeof messageValue === 'string' ? messageValue : '',
       }),
     })
       .then((res) => {
         if (res.ok) {
-          setMessage('✅ Formulario enviado correctamente')
+          setMessage('✅ Formulario enviado correctamente');
         }
       })
-      .catch(() => setMessage('❌ Ha sucedido un error, inténtalo más tarde'))
+      .catch(() => setMessage('❌ Ha sucedido un error, inténtalo más tarde'));
   }
 
-  return { message, handleSubmit, verifyCaptcha }
+  return { message, handleSubmit, verifyCaptcha };
 }
