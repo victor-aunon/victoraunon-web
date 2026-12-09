@@ -5,25 +5,20 @@ on:
   - pull_request
 
 jobs:
-  test-components:
+  quality-and-tests:
     runs-on: ubuntu-latest
-    container: cypress/included:15.18.0
     steps:
       - uses: actions/checkout@v4
-      - name: Test using Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: 'npm'
       - name: Install dependencies
-        run: yarn install
-      - name: Run Jest tests
-        run: yarn test
-      - name: Run Cypress tests
-        uses: cypress-io/github-action@v6
-        with:
-          component: true
-          spec: ./cypress/component/ContactForm.cy.tsx
-          browser: ${{ env.ACT == 'true' && 'firefox' || 'chrome' }}
+        run: npm ci
+      - name: Run Vite+ quality check
+        run: npm run check
+      - name: Run test suite
         env:
-          CYPRESS_SKIP_VERIFY: ${{ env.ACT == 'true' && 'true' || 'false' }}
-          ELECTRON_EXTRA_LAUNCH_ARGS: '--disable-gpu --disable-software-rasterizer --no-sandbox --disable-dev-shm-usage --disable-setuid-sandbox'
+          CI: '1'
+        run: npm test -- --run
