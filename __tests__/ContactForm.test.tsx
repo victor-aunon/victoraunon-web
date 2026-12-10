@@ -23,8 +23,26 @@ vi.mock('next/link', () => ({
 
 vi.mock('react-google-recaptcha', () => ({
   __esModule: true,
-  default: ({ sitekey }: { sitekey: string; onChange?: () => void }) => (
-    <div data-testid="recaptcha-stub" data-sitekey={sitekey} />
+  default: ({
+    sitekey,
+    onChange,
+  }: {
+    sitekey: string;
+    onChange?: (token: string | null) => void;
+  }) => (
+    <div>
+      <button
+        type="button"
+        data-testid="recaptcha-stub"
+        data-sitekey={sitekey}
+        onClick={() => onChange?.('verified-token')}
+      >
+        Complete captcha
+      </button>
+      <button type="button" data-testid="recaptcha-expire" onClick={() => onChange?.(null)}>
+        Expire captcha
+      </button>
+    </div>
   ),
 }));
 
@@ -35,23 +53,7 @@ describe('ContactForm', () => {
     vi.restoreAllMocks();
   });
 
-  it('blocks submission and prompts verification when captcha is not completed', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true } as Response);
-    const user = userEvent.setup();
-
-    render(<ContactForm formId="echo" reCaptchaSiteKey="XXXX" />);
-
-    await user.type(screen.getByLabelText('Tu nombre'), 'John Doe');
-    await user.type(screen.getByLabelText('Tu email'), 'test@test.com');
-    await user.type(screen.getByLabelText('Cuéntame'), 'Hola');
-    await user.click(screen.getByTestId('privacy-checkbox'));
-    await user.click(screen.getByRole('button', { name: 'Enviar' }));
-
-    expect(screen.getByText(/Verifica que eres humano/)).toBeInTheDocument();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  it('submits form payload and displays confirmation when captcha is verified', async () => {
+  it('blocks submission even with Google test sitekey until the user completes the captcha', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true } as Response);
     const user = userEvent.setup();
 
@@ -63,6 +65,23 @@ describe('ContactForm', () => {
     await user.type(screen.getByLabelText('Tu email'), 'test@test.com');
     await user.type(screen.getByLabelText('Cuéntame'), 'Hola');
     await user.click(screen.getByTestId('privacy-checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+
+    expect(screen.getByText(/Verifica que eres humano/)).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('submits form payload after completing captcha and re-blocks if captcha expires', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true } as Response);
+    const user = userEvent.setup();
+
+    render(<ContactForm formId="echo" reCaptchaSiteKey="site-key-123" />);
+
+    await user.type(screen.getByLabelText('Tu nombre'), 'John Doe');
+    await user.type(screen.getByLabelText('Tu email'), 'test@test.com');
+    await user.type(screen.getByLabelText('Cuéntame'), 'Hola');
+    await user.click(screen.getByTestId('privacy-checkbox'));
+    await user.click(screen.getByTestId('recaptcha-stub'));
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
     await waitFor(() => {
@@ -80,6 +99,29 @@ describe('ContactForm', () => {
         }),
       }),
     );
+
+    await user.click(screen.getByTestId('recaptcha-expire'));
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+    expect(screen.getByText(/Verifica que eres humano/)).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('displays error message when endpoint responds with non-OK HTTP status', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 404 } as Response);
+    const user = userEvent.setup();
+
+    render(<ContactForm formId="invalid-id" reCaptchaSiteKey="site-key-123" />);
+
+    await user.type(screen.getByLabelText('Tu nombre'), 'John Doe');
+    await user.type(screen.getByLabelText('Tu email'), 'test@test.com');
+    await user.type(screen.getByLabelText('Cuéntame'), 'Hola');
+    await user.click(screen.getByTestId('privacy-checkbox'));
+    await user.click(screen.getByTestId('recaptcha-stub'));
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Ha sucedido un error, inténtalo más tarde/)).toBeInTheDocument();
+    });
   });
 
   it('skips mounting ReCAPTCHA and shows a controlled notice when reCaptchaSiteKey is empty', () => {

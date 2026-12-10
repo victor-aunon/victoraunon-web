@@ -16,7 +16,7 @@ const labelClass =
   'absolute left-3 top-1 text-zinc-400 text-sm rounded bg-zinc-900 px-1 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-not-placeholder-shown:top-1 peer-not-placeholder-shown:text-sm';
 
 export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormProps): JSX.Element {
-  const { message, handleSubmit, verifyCaptcha } = useFormValidation(formId, reCaptchaSiteKey);
+  const { message, handleSubmit, verifyCaptcha } = useFormValidation(formId);
 
   return (
     <>

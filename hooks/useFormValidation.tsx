@@ -1,28 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export interface UseFormValidation {
   message: string;
   handleSubmit: (e: React.SyntheticEvent<HTMLFormElement>) => void;
-  verifyCaptcha: VoidFunction;
+  verifyCaptcha: (token: string | null) => void;
 }
 
-const RECAPTCHA_TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
+const ERROR_MESSAGE = '❌ Ha sucedido un error, inténtalo más tarde';
 
-export default function useFormValidation(
-  formId: string,
-  reCaptchaSiteKey: string,
-): UseFormValidation {
+function extractFormPayload(form: HTMLFormElement): Record<string, string> {
+  const formData = new FormData(form);
+  const nameValue = formData.get('1-name');
+  const emailValue = formData.get('2-email');
+  const messageValue = formData.get('3-message');
+
+  return {
+    '1-name': typeof nameValue === 'string' ? nameValue : '',
+    '2-email': typeof emailValue === 'string' ? emailValue : '',
+    '3-message': typeof messageValue === 'string' ? messageValue : '',
+  };
+}
+
+export default function useFormValidation(formId: string): UseFormValidation {
   const [message, setMessage] = useState('');
   const [captchaOk, setCaptchaOk] = useState(false);
 
-  function verifyCaptcha(): void {
+  function verifyCaptcha(token: string | null): void {
     setMessage('');
-    setCaptchaOk(true);
+    setCaptchaOk(Boolean(token));
   }
-
-  useEffect(() => {
-    if (reCaptchaSiteKey === RECAPTCHA_TEST_SITE_KEY) setCaptchaOk(true);
-  }, [reCaptchaSiteKey]);
 
   function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>): void {
     e.preventDefault();
@@ -32,10 +38,10 @@ export default function useFormValidation(
       return;
     }
 
-    const formData = new FormData(e.currentTarget);
-    const nameValue = formData.get('1-name');
-    const emailValue = formData.get('2-email');
-    const messageValue = formData.get('3-message');
+    if (!formId) {
+      setMessage(ERROR_MESSAGE);
+      return;
+    }
 
     void fetch(`https://submit-form.com/${formId}`, {
       method: 'POST',
@@ -43,18 +49,12 @@ export default function useFormValidation(
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        '1-name': typeof nameValue === 'string' ? nameValue : '',
-        '2-email': typeof emailValue === 'string' ? emailValue : '',
-        '3-message': typeof messageValue === 'string' ? messageValue : '',
-      }),
+      body: JSON.stringify(extractFormPayload(e.currentTarget)),
     })
       .then((res) => {
-        if (res.ok) {
-          setMessage('✅ Formulario enviado correctamente');
-        }
+        setMessage(res.ok ? '✅ Formulario enviado correctamente' : ERROR_MESSAGE);
       })
-      .catch(() => setMessage('❌ Ha sucedido un error, inténtalo más tarde'));
+      .catch(() => setMessage(ERROR_MESSAGE));
   }
 
   return { message, handleSubmit, verifyCaptcha };
