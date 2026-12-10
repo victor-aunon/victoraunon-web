@@ -85,7 +85,13 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
           />
         </div>
         <div className="w-full mt-4 flex flex-col items-center">
-          <ReCAPTCHA sitekey={reCaptchaSiteKey} onChange={verifyCaptcha} />
+          {reCaptchaSiteKey ? (
+            <ReCAPTCHA sitekey={reCaptchaSiteKey} onChange={verifyCaptcha} />
+          ) : (
+            <p role="status" className="text-sm text-zinc-400">
+              reCAPTCHA no configurado (define REACT_APP_RECAPTCHA_SITE_KEY en .env.local).
+            </p>
+          )}
           <p>{message}</p>
         </div>
         <div className="w-full my-4 flex flex-col items-center">

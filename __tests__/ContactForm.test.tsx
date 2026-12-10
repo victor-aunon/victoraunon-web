@@ -36,7 +36,7 @@ describe('ContactForm', () => {
   });
 
   it('blocks submission and prompts verification when captcha is not completed', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true } as Response);
     const user = userEvent.setup();
 
     render(<ContactForm formId="echo" reCaptchaSiteKey="XXXX" />);
@@ -80,5 +80,12 @@ describe('ContactForm', () => {
         }),
       }),
     );
+  });
+
+  it('skips mounting ReCAPTCHA and shows a controlled notice when reCaptchaSiteKey is empty', () => {
+    render(<ContactForm formId="echo" reCaptchaSiteKey="" />);
+
+    expect(screen.queryByTestId('recaptcha-stub')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/reCAPTCHA no configurado/i);
   });
 });
