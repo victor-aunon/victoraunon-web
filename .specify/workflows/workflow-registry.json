@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "workflows": {
+    "speckit": {
+      "name": "Full SDD Cycle",
+      "version": "1.0.1",
+      "description": "Runs specify → plan → tasks → implement with review gates",
+      "source": "bundled",
+      "installed_at": "2026-12-10T17:23:10.851313+00:00",
+      "updated_at": "2026-12-10T17:23:10.851318+00:00"
+    },
+    "viteplus-stitch": {
+      "name": "Vite+ Stitch SDD Lifecycle",
+      "version": "3.0.2",
+      "description": "Deterministic SDD workflow featuring Vite+, Google Stitch MCP, phase checkpoints, and architectural, env-config & visual quality gates",
+      "source": "local-bundle",
+      "installed_at": "2026-12-10T17:25:18Z",
+      "updated_at": "2026-12-10T17:25:18Z"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Machine-local Spec Kit state — not meant to be shared.
+# Managed by the Specify CLI; safe to edit (your changes are preserved on refresh).
+
+# Local pointer to the current feature directory. Rewritten every time you
+# switch features, so it is per-checkout state rather than something to share.
+feature.json
+
+# Per-machine extension config overrides.
+extensions/*/local-config.yml
+# >>> viteplus-stitch machine-local state (managed) >>>
+# Rewritten on every run; never shareable. The repair-loop-guard also drops its
+# own .gitignore inside .repair-loop/ so that directory stays out of git even if
+# this block is lost.
+.repair-loop/
+.gate-cache/
+.active-feature
+.pre-specify-specs.json
+.circuit-breaker-state
+workflows/runs/
+telemetry.jsonl
+# <<< viteplus-stitch machine-local state (managed) <<<
