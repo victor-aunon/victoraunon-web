@@ -1,131 +1,115 @@
-'use client'
+'use client';
 
-import { useState, useEffect } from 'react'
-import { setCookie, hasCookie, getCookie } from 'cookies-next'
+import { useEffect, useState } from 'react';
+import { getCookie, hasCookie, setCookie } from 'cookies-next';
 
 interface UseCookieConsent {
-  acceptConsent: (onlyRequired?: boolean) => void
-  acceptConsentAll: () => void
-  denyConsent: () => void
-  isPreferencesVisible: boolean
-  setIsPreferencesVisible: React.Dispatch<React.SetStateAction<boolean>>
-  handleAnalyticsChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-  allowAnalytics: boolean
-  shouldShowBanner: boolean
+  acceptConsent: (onlyRequired?: boolean) => void;
+  acceptConsentAll: () => void;
+  denyConsent: () => void;
+  isPreferencesVisible: boolean;
+  setIsPreferencesVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  handleAnalyticsChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  allowAnalytics: boolean;
+  shouldShowBanner: boolean;
 }
 
 interface CookieConsent {
-  accepted: boolean
-  categories: string[]
+  accepted: boolean;
+  categories: string[];
 }
 
-type Gtag = (arg0: string, arg1: string, arg2: any) => void
+type ConsentState = 'granted' | 'denied';
+
+interface ConsentParams {
+  ad_storage: ConsentState;
+  analytics_storage: ConsentState;
+}
+
+type Gtag = (command: 'consent', action: 'update', params: ConsentParams) => void;
+
+interface GtagEntry {
+  gtagfun: Gtag;
+}
+
+const THREE_MONTHS_SECONDS = 60 * 60 * 24 * 30 * 3;
+
+function isGtagEntry(entry: unknown): entry is GtagEntry {
+  return (
+    typeof entry === 'object' &&
+    entry !== null &&
+    'gtagfun' in entry &&
+    typeof entry.gtagfun === 'function'
+  );
+}
+
+function getGtag(): Gtag | undefined {
+  const entries = window.dataLayer ?? [];
+  const match = entries.find(isGtagEntry);
+  return match?.gtagfun;
+}
+
+function updateAnalyticsConsent(analyticsStorage: ConsentState): void {
+  const gtag = getGtag();
+  gtag?.('consent', 'update', {
+    ad_storage: 'denied',
+    analytics_storage: analyticsStorage,
+  });
+}
+
+function readStoredConsent(): CookieConsent | undefined {
+  if (!hasCookie('cookieConsent')) return undefined;
+  const raw = getCookie('cookieConsent')?.valueOf();
+  if (typeof raw !== 'string') return undefined;
+  return JSON.parse(raw) as CookieConsent;
+}
+
+function writeStoredConsent(consent: CookieConsent): void {
+  setCookie('cookieConsent', consent, { maxAge: THREE_MONTHS_SECONDS });
+}
+
+function resolveCategories(includeAnalytics: boolean): string[] {
+  return includeAnalytics ? ['required', 'analytics'] : ['required'];
+}
 
 export default function useCookieConsent(): UseCookieConsent {
-  const [shouldShowBanner, setShouldShowBanner] = useState(true)
-  const [isPreferencesVisible, setIsPreferencesVisible] = useState(false)
-  const [allowAnalytics, setAllowAnalytics] = useState(false)
-  const [, setConsent] = useState<CookieConsent>({
-    accepted: false,
-    categories: ['required'],
-  })
-
-  const threeMonths = 60 * 60 * 24 * 30 * 3
+  const [shouldShowBanner, setShouldShowBanner] = useState(true);
+  const [isPreferencesVisible, setIsPreferencesVisible] = useState(false);
+  const [allowAnalytics, setAllowAnalytics] = useState(false);
 
   useEffect(() => {
-    if (hasCookie('cookieConsent')) {
-      const cookieConsent = getCookie('cookieConsent')?.valueOf()
-      const cookieObject: CookieConsent = JSON.parse(cookieConsent as string)
-      setConsent((prevConsent) => {
-        if (cookieObject.accepted) setShouldShowBanner(false)
-        if (cookieObject?.categories.includes('analytics')) {
-          setAllowAnalytics(true)
-          const gtag = getGtag()
-          gtag('consent', 'update', {
-            ad_storage: 'denied',
-            analytics_storage: 'granted',
-          })
-        }
-        return {
-          ...prevConsent,
-          accepted: cookieObject.accepted,
-          categories: cookieObject.categories,
-        }
-      })
-    }
-  }, [shouldShowBanner])
+    const stored = readStoredConsent();
+    if (!stored) return;
+    if (stored.accepted) setShouldShowBanner(false);
+    if (!stored.categories.includes('analytics')) return;
+    setAllowAnalytics(true);
+    updateAnalyticsConsent('granted');
+  }, [shouldShowBanner]);
 
-  function getGtag(): Gtag {
-    return window.dataLayer.filter((data: any) => 'gtagfun' in data)[0].gtagfun
-  }
+  const accept = (grantAnalytics: boolean): void => {
+    setAllowAnalytics(grantAnalytics);
+    writeStoredConsent({ accepted: true, categories: resolveCategories(grantAnalytics) });
+    if (grantAnalytics) updateAnalyticsConsent('granted');
+    setIsPreferencesVisible(false);
+    setShouldShowBanner(false);
+  };
 
-  function handleAnalyticsChange(e: React.ChangeEvent<HTMLInputElement>): void {
-    const analyticsValue = e.target.checked
-    setAllowAnalytics(analyticsValue)
-  }
-
-  function acceptConsentAll(): void {
-    const categories = ['required', 'analytics']
-    setAllowAnalytics(true)
-    setConsent((prevConsent) => {
-      const consent = { ...prevConsent, accepted: true, categories }
-      setCookie('cookieConsent', consent, { maxAge: threeMonths })
-      return consent
-    })
-    const gtag = getGtag()
-    gtag('consent', 'update', {
-      ad_storage: 'denied',
-      analytics_storage: 'granted',
-    })
-    setIsPreferencesVisible(false)
-    setShouldShowBanner(false)
-  }
-
-  function acceptConsent(onlyRequired: boolean = false): void {
-    const categories = ['required']
-    if (!onlyRequired && allowAnalytics) categories.push('analytics')
-    if (onlyRequired) setAllowAnalytics(false)
-    setConsent((prevConsent) => {
-      const consent = { ...prevConsent, accepted: true, categories }
-      setCookie('cookieConsent', consent, { maxAge: threeMonths })
-      return consent
-    })
-    setIsPreferencesVisible(false)
-    setShouldShowBanner(false)
-    if (allowAnalytics) {
-      const gtag = getGtag()
-      gtag('consent', 'update', {
-        ad_storage: 'denied',
-        analytics_storage: 'granted',
-      })
-    }
-  }
-
-  function denyConsent(): void {
-    setConsent((prevConsent) => {
-      const consent = { ...prevConsent, accepted: false, categories: [] }
-      setCookie('cookieConsent', consent, { maxAge: threeMonths })
-      return consent
-    })
-
-    setIsPreferencesVisible(true)
-    setShouldShowBanner(true)
-    const gtag = getGtag()
-    gtag('consent', 'update', {
-      ad_storage: 'denied',
-      analytics_storage: 'denied',
-    })
-    window.location.reload()
-  }
+  const denyConsent = (): void => {
+    writeStoredConsent({ accepted: false, categories: [] });
+    setIsPreferencesVisible(true);
+    setShouldShowBanner(true);
+    updateAnalyticsConsent('denied');
+    window.location.reload();
+  };
 
   return {
     shouldShowBanner,
-    acceptConsent,
-    acceptConsentAll,
+    acceptConsent: (onlyRequired = false) => accept(!onlyRequired && allowAnalytics),
+    acceptConsentAll: () => accept(true),
     denyConsent,
     isPreferencesVisible,
     setIsPreferencesVisible,
-    handleAnalyticsChange,
+    handleAnalyticsChange: (e) => setAllowAnalytics(e.target.checked),
     allowAnalytics,
-  }
+  };
 }

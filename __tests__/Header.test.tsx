@@ -5,51 +5,47 @@
  * Must render the site name "Víctor Auñón".
  * Must render a profile image.
  */
-import React from 'react'
-import { render, screen } from '@testing-library/react'
-import Header from 'components/Header/Header'
+import { render, screen } from '@testing-library/react';
+import Header from 'components/Header/Header';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock next/image to avoid Next.js image optimization in tests
 // Mock next/link
-jest.mock('next/link', () => ({
+vi.mock('next/link', () => ({
   __esModule: true,
-  default: ({
-    href,
-    children,
-  }: {
-    href: string
-    children: React.ReactNode
-  }) => <a href={href}>{children}</a>,
-}))
+  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
 
 // The Header currently imports from 'components/Social' — mock it
-jest.mock('components/Social', () => ({
+vi.mock('components/Social', () => ({
   Social: () => <div data-testid="social-mock" />,
-}))
+}));
 
 describe('Header — Tailwind-based nav', () => {
   it('renders the site name', () => {
-    render(<Header />)
-    expect(screen.getByText('Víctor Auñón')).toBeInTheDocument()
-  })
+    render(<Header />);
+    expect(screen.getByText('Víctor Auñón')).toBeInTheDocument();
+  });
 
   it('renders the profile image with correct alt text', () => {
-    render(<Header />)
-    const img = screen.getByAltText('Photo of Víctor Auñón')
-    expect(img).toBeInTheDocument()
-  })
+    render(<Header />);
+    const img = screen.getByAltText('Photo of Víctor Auñón');
+    expect(img).toBeInTheDocument();
+  });
 
   it('renders the "Sobre mí" navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: 'Sobre mí' })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '/about')
-  })
+    render(<Header />);
+    const link = screen.getByRole('link', { name: 'Sobre mí' });
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveAttribute('href', '/about');
+  });
 
   it('renders the "Contáctame" navigation link', () => {
-    render(<Header />)
-    const link = screen.getByRole('link', { name: 'Contáctame' })
-    expect(link).toBeInTheDocument()
-    expect(link).toHaveAttribute('href', '/contact')
-  })
-})
+    render(<Header />);
+    const link = screen.getByRole('link', { name: 'Contáctame' });
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveAttribute('href', '/contact');
+  });
+});

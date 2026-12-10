@@ -1,1 +1,1 @@
-export { default as PostTags } from './PostTags'
+export { default as PostTags } from './PostTags';

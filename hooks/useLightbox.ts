@@ -1,16 +1,16 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
 interface UseLightBox {
-  isLightboxVisible: boolean
-  toggleLightbox: VoidFunction
+  isLightboxVisible: boolean;
+  toggleLightbox: VoidFunction;
 }
 
 export default function useLightbox(): UseLightBox {
-  const [lightboxVisible, setLightboxVisible] = useState(false)
+  const [lightboxVisible, setLightboxVisible] = useState(false);
 
   function toggleLightbox(): void {
-    return setLightboxVisible(!lightboxVisible)
+    return setLightboxVisible(!lightboxVisible);
   }
 
-  return { isLightboxVisible: lightboxVisible, toggleLightbox }
+  return { isLightboxVisible: lightboxVisible, toggleLightbox };
 }

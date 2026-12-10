@@ -5,23 +5,19 @@
  *
  * Strict TDD — approval tests written before refactoring.
  */
-import React from 'react'
-import { render, screen } from '@testing-library/react'
-import type { PostMetadata } from 'types/Post'
+import { render, screen } from '@testing-library/react';
+import type { PostMetadata } from 'types/Post';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock next/link
-jest.mock('next/link', () => ({
+vi.mock('next/link', () => ({
   __esModule: true,
-  default: ({
-    href,
-    children,
-  }: {
-    href: string
-    children: React.ReactNode
-  }) => <a href={href}>{children}</a>,
-}))
+  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
 
-import CloudTag from 'components/CloudTag/CloudTag'
+import CloudTag from 'components/CloudTag/CloudTag';
 
 const mockPosts: PostMetadata[] = [
   {
@@ -44,35 +40,35 @@ const mockPosts: PostMetadata[] = [
     tags: ['react', 'css'],
     readTime: 3,
   },
-]
+];
 
 describe('CloudTag', () => {
   it('renders a section heading "Tags populares"', () => {
-    render(<CloudTag posts={mockPosts} />)
-    expect(screen.getByText('Tags populares')).toBeInTheDocument()
-  })
+    render(<CloudTag posts={mockPosts} />);
+    expect(screen.getByText('Tags populares')).toBeInTheDocument();
+  });
 
   it('renders a link for each unique tag', () => {
-    render(<CloudTag posts={mockPosts} />)
+    render(<CloudTag posts={mockPosts} />);
     // mockPosts has: react, typescript, next, css (4 unique)
-    expect(screen.getByText('react')).toBeInTheDocument()
-    expect(screen.getByText('typescript')).toBeInTheDocument()
-    expect(screen.getByText('next')).toBeInTheDocument()
-    expect(screen.getByText('css')).toBeInTheDocument()
-  })
+    expect(screen.getByText('react')).toBeInTheDocument();
+    expect(screen.getByText('typescript')).toBeInTheDocument();
+    expect(screen.getByText('next')).toBeInTheDocument();
+    expect(screen.getByText('css')).toBeInTheDocument();
+  });
 
   it('links each tag to the correct posts?tag= URL', () => {
-    render(<CloudTag posts={mockPosts} />)
-    const reactLink = screen.getByRole('link', { name: 'react' })
-    expect(reactLink).toHaveAttribute('href', '/posts?tag=react')
-  })
+    render(<CloudTag posts={mockPosts} />);
+    const reactLink = screen.getByRole('link', { name: 'react' });
+    expect(reactLink).toHaveAttribute('href', '/posts?tag=react');
+  });
 
   it('renders no tags when posts array is empty', () => {
-    render(<CloudTag posts={[]} />)
-    const heading = screen.getByText('Tags populares')
-    expect(heading).toBeInTheDocument()
+    render(<CloudTag posts={[]} />);
+    const heading = screen.getByText('Tags populares');
+    expect(heading).toBeInTheDocument();
     // No tag links
-    const links = screen.queryAllByRole('link')
-    expect(links).toHaveLength(0)
-  })
-})
+    const links = screen.queryAllByRole('link');
+    expect(links).toHaveLength(0);
+  });
+});

@@ -1,28 +1,24 @@
-'use client'
+'use client';
 
-import { useRef, useState, type JSX } from 'react'
-import { Copy, Check } from 'lucide-react'
+import { useRef, useState, type JSX } from 'react';
+import { Copy, Check } from 'lucide-react';
 
 interface CodeFrameProps {
-  file: string
-  language: string
-  children: React.ReactNode
+  file: string;
+  language: string;
+  children: React.ReactNode;
 }
 
-export default function CodeFrame({
-  file,
-  language,
-  children,
-}: CodeFrameProps): JSX.Element {
-  const contentRef = useRef<HTMLDivElement>(null)
-  const [copied, setCopied] = useState(false)
+export default function CodeFrame({ file, language, children }: CodeFrameProps): JSX.Element {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
 
   function handleCopy(): void {
-    const text = contentRef.current?.textContent ?? ''
+    const text = contentRef.current?.textContent ?? '';
     void navigator.clipboard.writeText(text).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   return (
@@ -45,5 +41,5 @@ export default function CodeFrame({
         {children}
       </div>
     </section>
-  )
+  );
 }

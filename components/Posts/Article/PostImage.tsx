@@ -1,11 +1,11 @@
-import { Lightbox } from 'components/Lightbox'
+import { Lightbox } from 'components/Lightbox';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface PostImageProps {
-  imageURL: string
-  imageAlt: string
-  blurImageURL: string
+  imageURL: string;
+  imageAlt: string;
+  blurImageURL: string;
 }
 
 const postImageDivStyles: React.CSSProperties = {
@@ -16,7 +16,7 @@ const postImageDivStyles: React.CSSProperties = {
   height: '400px',
   maxHeight: '600px',
   margin: '2rem 0rem',
-}
+};
 
 export default function PostImage({
   imageAlt,
@@ -27,5 +27,5 @@ export default function PostImage({
     <div style={postImageDivStyles}>
       <Lightbox image={imageURL} alt={imageAlt} imageBlur={blurImageURL} />
     </div>
-  )
+  );
 }

@@ -1,64 +1,61 @@
-import { useEffect, useState } from 'react'
-
-interface FormTargetProps extends EventTarget {
-  name: { value: string }
-  email: { value: string }
-  message: { value: string }
-}
+import { useState } from 'react';
 
 export interface UseFormValidation {
-  message: string
-  handleSubmit: (e: React.SyntheticEvent) => void
-  verifyCaptcha: VoidFunction
+  message: string;
+  handleSubmit: (e: React.SyntheticEvent<HTMLFormElement>) => void;
+  verifyCaptcha: (token: string | null) => void;
 }
 
-const RECAPTCHA_TEST_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'
+const ERROR_MESSAGE = '❌ Ha sucedido un error, inténtalo más tarde';
 
-export default function useFormValidation(
-  formId: string,
-  reCaptchaSiteKey: string
-): UseFormValidation {
-  const [message, setMessage] = useState('')
-  const [captchaOk, setCaptchaOk] = useState(false)
+function extractFormPayload(form: HTMLFormElement): Record<string, string> {
+  const formData = new FormData(form);
+  const nameValue = formData.get('1-name');
+  const emailValue = formData.get('2-email');
+  const messageValue = formData.get('3-message');
 
-  function verifyCaptcha(): void {
-    setMessage('')
-    setCaptchaOk(true)
+  return {
+    '1-name': typeof nameValue === 'string' ? nameValue : '',
+    '2-email': typeof emailValue === 'string' ? emailValue : '',
+    '3-message': typeof messageValue === 'string' ? messageValue : '',
+  };
+}
+
+export default function useFormValidation(formId: string): UseFormValidation {
+  const [message, setMessage] = useState('');
+  const [captchaOk, setCaptchaOk] = useState(false);
+
+  function verifyCaptcha(token: string | null): void {
+    setMessage('');
+    setCaptchaOk(Boolean(token));
   }
 
-  useEffect(() => {
-    if (reCaptchaSiteKey === RECAPTCHA_TEST_SITE_KEY) setCaptchaOk(true)
-  }, [])
-
-  function handleSubmit(e: React.SyntheticEvent): void {
-    e.preventDefault()
+  function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>): void {
+    e.preventDefault();
 
     if (!captchaOk) {
-      setMessage('🤖 Verifica que eres humano')
-      return
+      setMessage('🤖 Verifica que eres humano');
+      return;
     }
 
-    const target = e.target as FormTargetProps
+    if (!formId) {
+      setMessage(ERROR_MESSAGE);
+      return;
+    }
 
-    fetch(`https://submit-form.com/${formId}`, {
+    void fetch(`https://submit-form.com/${formId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        '1-name': target.name.value,
-        '2-email': target.email.value,
-        '3-message': target.message.value,
-      }),
+      body: JSON.stringify(extractFormPayload(e.currentTarget)),
     })
       .then((res) => {
-        if (res.ok) {
-          setMessage('✅ Formulario enviado correctamente')
-        }
+        setMessage(res.ok ? '✅ Formulario enviado correctamente' : ERROR_MESSAGE);
       })
-      .catch(() => setMessage('❌ Ha sucedido un error, inténtalo más tarde'))
+      .catch(() => setMessage(ERROR_MESSAGE));
   }
 
-  return { message, handleSubmit, verifyCaptcha }
+  return { message, handleSubmit, verifyCaptcha };
 }

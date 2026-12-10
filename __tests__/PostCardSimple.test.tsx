@@ -5,36 +5,36 @@
  *
  * Strict TDD — approval tests written before refactoring.
  */
-import React from 'react'
-import { render, screen } from '@testing-library/react'
-import type { PostMetadata } from 'types/Post'
+import { render, screen } from '@testing-library/react';
+import type { PostMetadata } from 'types/Post';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock next/link
-jest.mock('next/link', () => ({
+vi.mock('next/link', () => ({
   __esModule: true,
   default: ({
     href,
     children,
     className,
   }: {
-    href: string
-    children: React.ReactNode
-    className?: string
+    href: string;
+    children: React.ReactNode;
+    className?: string;
   }) => (
     <a href={href} className={className}>
       {children}
     </a>
   ),
-}))
+}));
 
 // Mock next/image
 // Mock FallbackCover
-jest.mock('components/Posts/PostCard/FallbackCover', () => ({
+vi.mock('components/Posts/PostCard/FallbackCover', () => ({
   __esModule: true,
   default: () => <div data-testid="fallback-cover" />,
-}))
+}));
 
-import PostCardSimple from 'components/Posts/PostCard/PostCardSimple'
+import PostCardSimple from 'components/Posts/PostCard/PostCardSimple';
 
 const basePost: PostMetadata = {
   slug: 'simple-post',
@@ -45,30 +45,30 @@ const basePost: PostMetadata = {
   date: '2024-03-01',
   tags: ['css', 'design'],
   readTime: 3,
-}
+};
 
 describe('PostCardSimple', () => {
   it('renders the post title', () => {
-    render(<PostCardSimple {...basePost} />)
-    expect(screen.getByText('Simple Post Title')).toBeInTheDocument()
-  })
+    render(<PostCardSimple {...basePost} />);
+    expect(screen.getByText('Simple Post Title')).toBeInTheDocument();
+  });
 
   it('links to the correct post URL', () => {
-    render(<PostCardSimple {...basePost} />)
-    const link = screen.getByRole('link')
-    expect(link).toHaveAttribute('href', '/posts/simple-post')
-  })
+    render(<PostCardSimple {...basePost} />);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/posts/simple-post');
+  });
 
   it('renders FallbackCover when imageUrl is absent', () => {
-    render(<PostCardSimple {...basePost} />)
-    expect(screen.getByTestId('fallback-cover')).toBeInTheDocument()
-  })
+    render(<PostCardSimple {...basePost} />);
+    expect(screen.getByTestId('fallback-cover')).toBeInTheDocument();
+  });
 
   it('renders an img when imageUrl is present', () => {
-    const postWithImage = { ...basePost, imageUrl: '/simple-image.jpg' }
-    render(<PostCardSimple {...postWithImage} />)
-    const img = screen.getByAltText('simple-post')
-    expect(img).toBeInTheDocument()
-    expect(screen.queryByTestId('fallback-cover')).toBeNull()
-  })
-})
+    const postWithImage = { ...basePost, imageUrl: '/simple-image.jpg' };
+    render(<PostCardSimple {...postWithImage} />);
+    const img = screen.getByAltText('simple-post');
+    expect(img).toBeInTheDocument();
+    expect(screen.queryByTestId('fallback-cover')).toBeNull();
+  });
+});

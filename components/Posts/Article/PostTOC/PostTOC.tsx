@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
-import { useEffect, useState, type JSX } from 'react'
-import { cn } from 'lib/utils'
+import { useEffect, useState, type JSX } from 'react';
+import { cn } from 'lib/utils';
 
-const keys = [...Array(9).keys()].map((k) => `${k + 1}`)
+const keys = [...Array(9).keys()].map((k) => `${k + 1}`);
 
 // Tailwind indent classes by heading level
 const headingIndent: Record<string, string> = {
@@ -13,46 +13,46 @@ const headingIndent: Record<string, string> = {
   H4: 'ml-6 before:content-["•"] before:text-zinc-400 before:mr-1',
   H5: 'ml-8',
   H6: 'ml-10 before:content-["•"] before:text-zinc-400 before:mr-1',
-}
+};
 
 interface TOCElement {
-  type?: string
-  value?: string | null
+  type?: string;
+  value?: string | null;
 }
 
 export default function PostTOC(): JSX.Element {
-  const [TOC, setTOC] = useState<TOCElement[]>([])
+  const [TOC, setTOC] = useState<TOCElement[]>([]);
 
   useEffect(() => {
     const headings = document.querySelectorAll(
-      '.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6'
-    )
+      '.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6',
+    );
     const TOC = Array.from(headings).map((el) => ({
       type: el.nodeName,
       value: el.textContent,
-    }))
-    setTOC(TOC)
-  }, [])
+    }));
+    setTOC(TOC);
+  }, []);
 
   useEffect(() => {
-    if (TOC.length === 0) return
-    window.addEventListener('keydown', onKeyDown)
+    if (TOC.length === 0) return;
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [TOC])
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [TOC]);
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (!keys.includes(event.key)) return
-    const element = TOC.at(Number(event.key) - 1)
-    if (!element) return
-    const DOMElement = document.querySelector(getID(element?.value ?? ''))
-    if (DOMElement) DOMElement.scrollIntoView()
+    if (!keys.includes(event.key)) return;
+    const element = TOC.at(Number(event.key) - 1);
+    if (!element) return;
+    const DOMElement = document.querySelector(getID(element?.value ?? ''));
+    if (DOMElement) DOMElement.scrollIntoView();
   }
 
   function getID(value: string): string {
-    return `#${value.toLowerCase().replace(/ /g, '-').replace(/\./g, '')}`
+    return `#${value.toLowerCase().replace(/ /g, '-').replace(/\./g, '')}`;
   }
 
   return (
@@ -79,7 +79,7 @@ export default function PostTOC(): JSX.Element {
           <a
             className={cn(
               'block text-sm md:text-base text-zinc-400 hover:text-white transition-colors cursor-pointer',
-              headingIndent[type ?? ''] ?? ''
+              headingIndent[type ?? ''] ?? '',
             )}
             href={getID(value ?? '')}
             key={`${type ?? ''}-${value ?? ''}`}
@@ -89,5 +89,5 @@ export default function PostTOC(): JSX.Element {
         ))}
       </div>
     </details>
-  )
+  );
 }

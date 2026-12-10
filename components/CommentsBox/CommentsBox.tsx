@@ -1,20 +1,16 @@
-'use client'
-import { DiscussionEmbed } from 'disqus-react'
-import { siteConfig } from 'app/commonMetadata'
+'use client';
+import { DiscussionEmbed } from 'disqus-react';
+import { siteConfig } from 'app/commonMetadata';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface CommentsBoxProps {
-  slug: string
-  title: string
-  shortname: string
+  slug: string;
+  title: string;
+  shortname: string;
 }
 
-export default function CommentsBox({
-  slug,
-  title,
-  shortname,
-}: CommentsBoxProps): JSX.Element {
+export default function CommentsBox({ slug, title, shortname }: CommentsBoxProps): JSX.Element {
   return (
     <section style={{ marginTop: '2rem' }}>
       <DiscussionEmbed
@@ -27,5 +23,5 @@ export default function CommentsBox({
         }}
       />
     </section>
-  )
+  );
 }

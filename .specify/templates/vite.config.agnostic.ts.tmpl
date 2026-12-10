@@ -1,0 +1,152 @@
+/**
+ * Vite+ configuration for a project whose BUNDLER is not Vite.
+ *
+ * `vite.config.ts` is Vite+'s single configuration container (`create`, `run`,
+ * `fmt`, `lint`, `check`, `test`, `pack`, `staged`), not a marker of "this app is
+ * built by Vite". Next.js, Nuxt, Astro, Remix and SvelteKit projects use it only
+ * for the quality toolchain.
+ *
+ * Exported as a PLAIN OBJECT on purpose: a non-Vite project does not necessarily
+ * install `vite-plus` locally, and importing `defineConfig` from that package
+ * would make this file fail to load — turning every `vp check` into a crash
+ * instead of a lint run. The global `vp` CLI reads these blocks directly.
+ *
+ * Deliberately absent (they belong to a Vite UI app, not to this profile):
+ *   - the React plugin (the bundler is the framework's own)
+ *   - shadcn/Tailwind lint rules and `react/no-multi-comp`
+ *   - UI layer import boundaries (there is no `ui/` layer to police)
+ */
+// Never formatted, never linted: vendored tooling (`.specify/**`, protected by
+// check-blast-radius.sh — formatting it is a violation the agent cannot repair),
+// gate-written evidence (`specs/<feature>/evidence/**`, which the agent may not
+// edit) and
+// the Stitch design master (`specs/<feature>/designs/**`, the goldens the visual
+// gate compares against). See the React template for the full rationale.
+// Files no agent may edit (check-blast-radius.sh protects them), so the
+// formatter must not require them to change: `vp check` would report them,
+// `vp check --fix` would rewrite them, and the anti-tampering gate would then
+// fail on the rewrite. `tests/design/` holds the vendored visual audit and
+// `playwright.design.config.ts` its viewport/tolerance policy.
+const IGNORED_GENERATED_PATHS = [
+  '.specify/**',
+  'specs/**/evidence/**',
+  'specs/**/designs/**',
+  'tests/design/**',
+  'playwright.design.config.ts',
+  // Prose and the package manifest are not code quality, and neither belongs to
+  // the feature agent: the workflow writes `specs/*.md` and `AGENTS.md`, and
+  // `package.json` is edited by `npm pkg set`/the reconciler (the repair prompt
+  // forbids file-tool edits to it). A real run had gate_quality red on nine
+  // prose/JSON files with zero lines of feature code involved, so the agent had
+  // to fix files it could neither edit nor format. The root-level pattern is
+  // listed as well: a recursive glob is not required to match `README.md`.
+  '*.md',
+  '**/*.md',
+  'package.json',
+];
+
+export default {
+  lint: {
+    ignorePatterns: IGNORED_GENERATED_PATHS,
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+    rules: {
+      // Cyclomatic complexity and structural limits stay: they are the reason
+      // the gate exists, and they are bundler-agnostic.
+      complexity: ['error', 10],
+      'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
+      'max-depth': ['error', 3],
+      'max-params': ['error', 4],
+    },
+    // Clean Architecture boundaries for the vertical slices of a non-UI feature.
+    // A full-stack framework keeps the API in its own convention directory
+    // (`app/api/**` in Next), so these globs only match `src/**` on purpose.
+    overrides: [
+      {
+        files: ['**/src/**/domain/**', '**/src/core/domain/**'],
+        rules: {
+          'no-restricted-imports': [
+            'error',
+            {
+              patterns: [
+                {
+                  group: [
+                    '**/application/**',
+                    '**/infrastructure/**',
+                    '**/src/**/application/**',
+                    '**/src/**/infrastructure/**',
+                  ],
+                  message:
+                    'Clean Architecture Violation: Domain cannot depend on Application or Infrastructure (vertical slice rule).',
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        files: ['**/src/**/application/**', '**/src/core/application/**'],
+        rules: {
+          'no-restricted-imports': [
+            'error',
+            {
+              patterns: [
+                {
+                  group: ['**/infrastructure/**', '**/src/**/infrastructure/**'],
+                  message:
+                    'Clean Architecture Violation: Application cannot depend on Infrastructure (vertical slice rule).',
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        files: ['**/*.test.{ts,tsx,js,jsx}', '**/*.spec.{ts,tsx,js,jsx}', '**/tests/**', '**/test/**'],
+        rules: {
+          'max-lines-per-function': 'off',
+        },
+      },
+      // The vendored audit spec is tooling, not application code: it is
+      // materialized from the bundle and the agent may not edit it. Grading it
+      // against the application complexity and nesting budget only produces
+      // errors nobody is allowed to fix.
+      {
+        files: ['**/tests/design/**'],
+        rules: {
+          complexity: 'off',
+          'max-depth': 'off',
+          'max-lines-per-function': 'off',
+        },
+      },
+    ],
+  },
+  // Vitest must not collect the Playwright specs. The design audit and the e2e
+  // suite are Playwright tests (`test.describe`), and vitest dies on them with
+  // "Playwright Test did not expect test.describe() to be called here" -- a real
+  // Next run failed the quality gate that way on three files, one of which was the
+  // vendored template under `.specify/templates/`.
+  test: {
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.next/**',
+      '**/.specify/**',
+      '**/tests/design/**',
+      '**/tests/e2e/**',
+      '**/e2e/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+    ],
+  },
+  fmt: {
+    ignorePatterns: IGNORED_GENERATED_PATHS,
+    singleQuote: true,
+    semi: true,
+    trailingComma: 'all',
+    tabWidth: 2,
+    printWidth: 100,
+  },
+};

@@ -1,19 +1,19 @@
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface BlobConfig {
   /** Hex color for the radial gradient center */
-  color: string
+  color: string;
   /** Center X as SVG percentage string, e.g. "20%" */
-  cx: string
+  cx: string;
   /** Center Y as SVG percentage string, e.g. "30%" */
-  cy: string
+  cy: string;
 }
 
 interface GradientConfig {
   /** Dark base fill color for the background rect */
-  baseColor: string
+  baseColor: string;
   /** 2–3 vibrant blob definitions for radialGradient overlays */
-  blobs: BlobConfig[]
+  blobs: BlobConfig[];
 }
 
 const GRADIENT_PATTERNS: GradientConfig[] = [
@@ -53,7 +53,7 @@ const GRADIENT_PATTERNS: GradientConfig[] = [
       { color: '#ff0088', cx: '55%', cy: '50%' },
     ],
   },
-]
+];
 
 /**
  * Returns the gradient configuration for a given seed value.
@@ -61,11 +61,11 @@ const GRADIENT_PATTERNS: GradientConfig[] = [
  * Pure function — deterministic, no side effects.
  */
 export function getGradientConfig(seed: number): GradientConfig {
-  return GRADIENT_PATTERNS[seed % GRADIENT_PATTERNS.length]
+  return GRADIENT_PATTERNS[seed % GRADIENT_PATTERNS.length];
 }
 
 interface FallbackCoverProps {
-  seed?: number
+  seed?: number;
 }
 
 /**
@@ -79,13 +79,11 @@ interface FallbackCoverProps {
  *  1. The turbulence noise pattern (unique per-post texture)
  *  2. The color palette (4 vibrant palettes via seed % 4)
  */
-const blobGradId = (seed: number, index: number) => `blob-${seed}-${index}`
+const blobGradId = (seed: number, index: number) => `blob-${seed}-${index}`;
 
-export default function FallbackCover({
-  seed = 1,
-}: FallbackCoverProps): JSX.Element {
-  const filterId = `grain-${seed}`
-  const { baseColor, blobs } = getGradientConfig(seed)
+export default function FallbackCover({ seed = 1 }: FallbackCoverProps): JSX.Element {
+  const filterId = `grain-${seed}`;
+  const { baseColor, blobs } = getGradientConfig(seed);
 
   return (
     <svg
@@ -98,7 +96,7 @@ export default function FallbackCover({
       <defs>
         {/* Radial gradient blobs — one per palette entry */}
         {blobs.map((blob, i) => {
-          const gradId = blobGradId(seed, i)
+          const gradId = blobGradId(seed, i);
           return (
             <radialGradient
               key={gradId}
@@ -111,7 +109,7 @@ export default function FallbackCover({
               <stop offset="0%" stopColor={blob.color} stopOpacity="1" />
               <stop offset="100%" stopColor={blob.color} stopOpacity="0" />
             </radialGradient>
-          )
+          );
         })}
 
         {/* Noise grain filter */}
@@ -123,18 +121,8 @@ export default function FallbackCover({
             seed={seed}
             result="noise"
           />
-          <feColorMatrix
-            type="saturate"
-            values="0"
-            in="noise"
-            result="greyNoise"
-          />
-          <feBlend
-            in="SourceGraphic"
-            in2="greyNoise"
-            mode="overlay"
-            result="blended"
-          />
+          <feColorMatrix type="saturate" values="0" in="noise" result="greyNoise" />
+          <feBlend in="SourceGraphic" in2="greyNoise" mode="overlay" result="blended" />
           <feComposite in="blended" in2="SourceGraphic" operator="in" />
         </filter>
       </defs>
@@ -144,7 +132,7 @@ export default function FallbackCover({
 
       {/* Vibrant blob overlays — stacked circles with radial gradients */}
       {blobs.map((blob, i) => {
-        const gradId = blobGradId(seed, i)
+        const gradId = blobGradId(seed, i);
         return (
           <circle
             key={gradId}
@@ -154,7 +142,7 @@ export default function FallbackCover({
             fill={`url(#${gradId})`}
             style={{ mixBlendMode: 'screen' }}
           />
-        )
+        );
       })}
 
       {/* Harsh noise overlay — high opacity for pronounced lava grain */}
@@ -166,5 +154,5 @@ export default function FallbackCover({
         opacity="0.85"
       />
     </svg>
-  )
+  );
 }

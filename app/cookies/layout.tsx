@@ -1,12 +1,8 @@
-import {
-  siteConfig,
-  commonMetadata,
-  commonMetaOpenGraph,
-} from 'app/commonMetadata'
-import type { Metadata } from 'next'
-import type { ReactNode, JSX } from 'react'
+import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import type { Metadata } from 'next';
+import type { ReactNode, JSX } from 'react';
 
-const { name, website } = siteConfig
+const { name, website } = siteConfig;
 
 export const metadata: Metadata = {
   ...commonMetadata,
@@ -20,12 +16,8 @@ export const metadata: Metadata = {
     url: `https://${website}/cookies`,
     title: `${name} - Política de Cookies`,
   },
-}
+};
 
-export default function Layout({
-  children,
-}: {
-  children: ReactNode
-}): JSX.Element {
-  return <>{children}</>
+export default function Layout({ children }: { children: ReactNode }): JSX.Element {
+  return <>{children}</>;
 }

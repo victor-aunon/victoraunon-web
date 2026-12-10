@@ -1,1 +1,1 @@
-export { default as CloudTag } from './CloudTag'
+export { default as CloudTag } from './CloudTag';

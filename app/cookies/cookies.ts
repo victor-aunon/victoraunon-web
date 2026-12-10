@@ -1,9 +1,9 @@
 interface Cookie {
-  name: string
-  description: string
-  persistence: string
-  type: string
-  typeSlug: string
+  name: string;
+  description: string;
+  persistence: string;
+  type: string;
+  typeSlug: string;
 }
 
 const cookies: Cookie[] = [
@@ -111,6 +111,6 @@ const cookies: Cookie[] = [
     type: 'Técnica, de terceros',
     typeSlug: 'Functional',
   },
-]
+];
 
-export default cookies
+export default cookies;

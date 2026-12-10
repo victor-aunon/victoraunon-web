@@ -1,4 +1,4 @@
-import { Open_Sans } from 'next/font/google'
+import { Open_Sans } from 'next/font/google';
 
 export const openSans = Open_Sans({
   weight: ['400', '500', '600', '700'],
@@ -7,4 +7,4 @@ export const openSans = Open_Sans({
   fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'],
   variable: '--font-open-sans',
   display: 'swap',
-})
+});

@@ -1,18 +1,14 @@
-import path from 'path'
-import { readFileSync } from 'fs'
-import { AboutMeProfileImage } from 'components/ProfileImage'
-import { ResumeList } from 'components/Resume'
-import {
-  siteConfig,
-  commonMetadata,
-  commonMetaOpenGraph,
-} from 'app/commonMetadata'
-import type { Metadata } from 'next'
-import type { ResumeItemProps } from 'types/ResumeItem'
+import path from 'path';
+import { readFileSync } from 'fs';
+import { AboutMeProfileImage } from 'components/ProfileImage';
+import { ResumeList } from 'components/Resume';
+import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import type { Metadata } from 'next';
+import type { ResumeItemProps } from 'types/ResumeItem';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
-const { name, website } = siteConfig
+const { name, website } = siteConfig;
 
 export const metadata: Metadata = {
   ...commonMetadata,
@@ -25,17 +21,17 @@ export const metadata: Metadata = {
     url: `https://${website}/about`,
     title: `${name} - Sobre mí`,
   },
-}
+};
 
-const aboutDir = path.join(process.cwd(), 'app', 'about')
+const aboutDir = path.join(process.cwd(), 'app', 'about');
 
 function getResume(): ResumeItemProps[] {
-  const resumeRaw = readFileSync(path.join(aboutDir, 'resume.json'))
-  return JSON.parse(resumeRaw.toString()).resume as ResumeItemProps[]
+  const resumeRaw = readFileSync(path.join(aboutDir, 'resume.json'));
+  return JSON.parse(resumeRaw.toString()).resume as ResumeItemProps[];
 }
 
 export default function AboutMe(): JSX.Element {
-  const resumeItems = getResume()
+  const resumeItems = getResume();
 
   return (
     <>
@@ -44,11 +40,11 @@ export default function AboutMe(): JSX.Element {
           <AboutMeProfileImage />
         </div>
         <p>
-          Bienvenid@, mi nombre es Víctor Auñón y me gustaría aprovechar este
-          espacio para que me conozcas un poco más.
+          Bienvenid@, mi nombre es Víctor Auñón y me gustaría aprovechar este espacio para que me
+          conozcas un poco más.
         </p>
       </section>
       <ResumeList resumeItems={resumeItems} />
     </>
-  )
+  );
 }

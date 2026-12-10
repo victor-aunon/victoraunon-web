@@ -1,1 +1,1 @@
-export { default as AboutMeProfileImage } from './AboutMeProfileImage'
+export { default as AboutMeProfileImage } from './AboutMeProfileImage';

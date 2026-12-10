@@ -1,9 +1,9 @@
-import cookies from 'app/cookies/cookies'
+import cookies from 'app/cookies/cookies';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface CookiesTableProps {
-  cookieType?: string
+  cookieType?: string;
 }
 
 export default function CookiesTable(props: CookiesTableProps): JSX.Element {
@@ -20,9 +20,7 @@ export default function CookiesTable(props: CookiesTableProps): JSX.Element {
       <tbody>
         {cookies
           .filter((cookie) =>
-            props.cookieType !== undefined
-              ? cookie.typeSlug === props.cookieType
-              : cookie.typeSlug
+            props.cookieType !== undefined ? cookie.typeSlug === props.cookieType : cookie.typeSlug,
           )
           .map((cookie) => (
             <tr className="even:bg-gray-800" key={cookie.name}>
@@ -34,5 +32,5 @@ export default function CookiesTable(props: CookiesTableProps): JSX.Element {
           ))}
       </tbody>
     </table>
-  )
+  );
 }

@@ -1,25 +1,25 @@
-import Link from 'next/link'
-import type { PostMetadata } from 'types/Post'
-import { Badge } from 'components/ui/badge'
+import Link from 'next/link';
+import type { PostMetadata } from 'types/Post';
+import { Badge } from 'components/ui/badge';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 interface TagsMap {
-  [key: string]: number
+  [key: string]: number;
 }
 
 interface CloudTagProps {
-  posts: PostMetadata[]
+  posts: PostMetadata[];
 }
 
 export default function CloudTag({ posts }: CloudTagProps): JSX.Element {
   // Calculate the number of occurrences of each tag across all posts
   const tags = posts.reduce<TagsMap>((tagsMap, post) => {
     post.tags.forEach((tag) => {
-      tagsMap[tag] = (tagsMap[tag] ?? 0) + 1
-    })
-    return tagsMap
-  }, {})
+      tagsMap[tag] = (tagsMap[tag] ?? 0) + 1;
+    });
+    return tagsMap;
+  }, {});
 
   return (
     <>
@@ -41,5 +41,5 @@ export default function CloudTag({ posts }: CloudTagProps): JSX.Element {
           ))}
       </div>
     </>
-  )
+  );
 }

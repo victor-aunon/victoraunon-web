@@ -1,15 +1,15 @@
-'use client'
-import useCookieConsent from 'hooks/useCookieConsent'
-import CookiesTable from './CookiesTable'
-import Link from 'next/link'
-import { SlClose } from 'react-icons/sl'
+'use client';
+import useCookieConsent from 'hooks/useCookieConsent';
+import CookiesTable from './CookiesTable';
+import Link from 'next/link';
+import { SlClose } from 'react-icons/sl';
 
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 const btnPrimary =
-  'bg-indigo-600 text-white border border-indigo-600 rounded-md px-3 py-1.5 font-semibold text-base hover:bg-indigo-700 active:scale-95 transition-all'
+  'bg-indigo-600 text-white border border-indigo-600 rounded-md px-3 py-1.5 font-semibold text-base hover:bg-indigo-700 active:scale-95 transition-all';
 const btnSecondary =
-  'bg-zinc-950 text-indigo-400 border border-indigo-600 rounded-md px-3 py-1.5 font-semibold text-base hover:text-indigo-300 active:scale-95 transition-all'
+  'bg-zinc-950 text-indigo-400 border border-indigo-600 rounded-md px-3 py-1.5 font-semibold text-base hover:text-indigo-300 active:scale-95 transition-all';
 
 export default function CookieBanner(): JSX.Element {
   const {
@@ -20,7 +20,7 @@ export default function CookieBanner(): JSX.Element {
     acceptConsentAll,
     handleAnalyticsChange,
     allowAnalytics,
-  } = useCookieConsent()
+  } = useCookieConsent();
 
   return (
     <>
@@ -28,20 +28,17 @@ export default function CookieBanner(): JSX.Element {
         <div className="flex flex-col md:flex-row gap-6 fixed bottom-1 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] bg-zinc-950 text-zinc-100 p-4 rounded-2xl border border-zinc-700 items-center z-10 opacity-0 animate-[appear_0.5s_linear_0.8s_forwards]">
           <style>{`@keyframes appear { 0% { opacity:0 } 100% { opacity:1 } }`}</style>
           <div>
-            <h3 className="[word-spacing:0.2rem] text-xl">
-              Esta página utiliza cookies
-            </h3>
+            <h3 className="[word-spacing:0.2rem] text-xl">Esta página utiliza cookies</h3>
             <p>
-              Utilizamos cookies propias y de terceros para fines funcionales
-              dirigidos a permitir la correcta navegación por nuestra página
-              web, guardar información de sus preferencias de usuario, analizar
-              cómo interactúa con nosotros, medir qué uso hace de los servicios
+              Utilizamos cookies propias y de terceros para fines funcionales dirigidos a permitir
+              la correcta navegación por nuestra página web, guardar información de sus preferencias
+              de usuario, analizar cómo interactúa con nosotros, medir qué uso hace de los servicios
               que le proporcionamos y poder mejorarlos.
             </p>
             <p>
-              Para consentir su utilización y confirmar que ha leído la
-              información proporcionada, pulse el botón &quot;Aceptar
-              todas&quot;. Puede obtener más información consultando nuestra{' '}
+              Para consentir su utilización y confirmar que ha leído la información proporcionada,
+              pulse el botón &quot;Aceptar todas&quot;. Puede obtener más información consultando
+              nuestra{' '}
               <Link href="/cookies" className="font-semibold underline">
                 Pólitica de Cookies
               </Link>
@@ -51,10 +48,7 @@ export default function CookieBanner(): JSX.Element {
             <button className={btnPrimary} onClick={() => acceptConsentAll()}>
               Aceptar todas
             </button>
-            <button
-              className={btnSecondary}
-              onClick={() => setIsPreferencesVisible(true)}
-            >
+            <button className={btnSecondary} onClick={() => setIsPreferencesVisible(true)}>
               Configurar
             </button>
           </div>
@@ -64,9 +58,7 @@ export default function CookieBanner(): JSX.Element {
         <div className="flex flex-col fixed top-0 left-0 w-screen h-screen bg-black/80 z-20">
           <div className="w-[90%] max-w-[1000px] m-auto min-h-[600px] max-h-[80vh] flex flex-col bg-zinc-950 rounded-2xl border border-zinc-700">
             <div className="flex flex-row items-center p-4 pb-2 justify-between border-b border-zinc-700">
-              <h3 className="[word-spacing:0.2rem] text-xl">
-                Preferencias de cookies
-              </h3>
+              <h3 className="[word-spacing:0.2rem] text-xl">Preferencias de cookies</h3>
               <button
                 className="bg-transparent border-none text-indigo-400 text-3xl hover:drop-shadow-[0_0_10px_#818cf8] active:scale-90 transition-all"
                 onClick={() => setIsPreferencesVisible(false)}
@@ -77,8 +69,8 @@ export default function CookieBanner(): JSX.Element {
             <div className="p-4 mb-auto overflow-y-auto">
               <h3 className="[word-spacing:0.2rem] text-xl">Uso de cookies</h3>
               <p>
-                Aquí puede elegir qué categoría de cookies permitir. Puede
-                obtener más información consultando nuestra{' '}
+                Aquí puede elegir qué categoría de cookies permitir. Puede obtener más información
+                consultando nuestra{' '}
                 <Link href="/cookies" className="font-semibold underline">
                   Pólitica de Cookies
                 </Link>
@@ -112,10 +104,9 @@ export default function CookieBanner(): JSX.Element {
                   </label>
                   <div className="max-h-0 px-4 transition-all overflow-hidden peer-checked/required:max-h-[999px]">
                     <p>
-                      Son aquellas que permiten al usuario la navegación a
-                      través de una página web. La página web no puede funcionar
-                      adecuadamente sin estas cookies por lo que se consideran
-                      necesarias y no requieren su consentimiento.
+                      Son aquellas que permiten al usuario la navegación a través de una página web.
+                      La página web no puede funcionar adecuadamente sin estas cookies por lo que se
+                      consideran necesarias y no requieren su consentimiento.
                     </p>
                     <CookiesTable cookieType="Functional" />
                   </div>
@@ -150,13 +141,12 @@ export default function CookieBanner(): JSX.Element {
                   </label>
                   <div className="max-h-0 px-4 transition-all overflow-hidden peer-checked/analytics:max-h-[999px]">
                     <p>
-                      Son aquellas que permiten comprender cómo interactúan los
-                      visitantes con las páginas web y así realizar el análisis
-                      estadístico del uso que hacen los usuarios de la web de
-                      los servicios prestados. La información recogida se
-                      utiliza en la medición de la actividad de los sitios web o
-                      aplicación con el fin de introducir mejoras en los
-                      productos y servicios ofrecidos por el responsable.
+                      Son aquellas que permiten comprender cómo interactúan los visitantes con las
+                      páginas web y así realizar el análisis estadístico del uso que hacen los
+                      usuarios de la web de los servicios prestados. La información recogida se
+                      utiliza en la medición de la actividad de los sitios web o aplicación con el
+                      fin de introducir mejoras en los productos y servicios ofrecidos por el
+                      responsable.
                     </p>
                     <CookiesTable cookieType="Analytics" />
                   </div>
@@ -167,16 +157,10 @@ export default function CookieBanner(): JSX.Element {
               <button className={btnPrimary} onClick={() => acceptConsentAll()}>
                 Aceptar todas
               </button>
-              <button
-                className={btnSecondary}
-                onClick={() => acceptConsent(true)}
-              >
+              <button className={btnSecondary} onClick={() => acceptConsent(true)}>
                 Aceptar necesarias
               </button>
-              <button
-                className={`${btnSecondary} ml-auto`}
-                onClick={() => acceptConsent()}
-              >
+              <button className={`${btnSecondary} ml-auto`} onClick={() => acceptConsent()}>
                 Guardar preferencias
               </button>
             </div>
@@ -184,5 +168,5 @@ export default function CookieBanner(): JSX.Element {
         </div>
       )}
     </>
-  )
+  );
 }

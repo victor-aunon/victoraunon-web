@@ -1,1 +1,1 @@
-export { default as CommentsBox } from './CommentsBox'
+export { default as CommentsBox } from './CommentsBox';
