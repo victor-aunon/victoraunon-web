@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-14T21:27:37.811Z",
+  "gate": "check-quality-gate",
+  "status": "failed",
+  "failed_step": "blast_radius",
+  "scope": ".",
+  "feature_dir": "specs/001-atelier-digital-home",
+  "project_root": "/Users/angel.aunon/Documents/PERSONAL/Projects/victoraunon-web",
+  "git_toplevel": "/Users/angel.aunon/Documents/PERSONAL/Projects/victoraunon-web",
+  "tree_fingerprint": "d4d9d2629dc5c65825d29cce94577b583788e6527d73355c09640ae1e71fdbc1",
+  "cached": false,
+  "checks": {
+    "circuit_breaker": "healthy",
+    "git_root": "passed",
+    "dependencies": "passed",
+    "anti_tampering": "passed",
+    "blast_radius": "failed",
+    "env_config": "unreached",
+    "code_quality": "unreached",
+    "regression_tests": "unreached",
+    "build": "unreached"
+  },
+  "evidence_type": "deterministic_quality_gate"
+}
