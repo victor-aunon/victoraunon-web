@@ -17,6 +17,9 @@ vi.mock('next/font/google', () => {
   return new Proxy(
     {
       Open_Sans: createFontMock,
+      Newsreader: createFontMock,
+      Epilogue: createFontMock,
+      JetBrains_Mono: createFontMock,
     },
     {
       get: (target, prop) => {

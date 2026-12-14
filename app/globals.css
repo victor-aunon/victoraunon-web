@@ -2,31 +2,74 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  /* Atelier Digital — Typography */
+  --font-sans: var(--font-epilogue), var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, ui-serif, serif;
+  --font-display: var(--font-newsreader), Georgia, ui-serif, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Atelier Digital — Surfaces */
+  --color-background: #111317;
+  --color-surface: #111317;
+  --color-surface-dim: #111317;
+  --color-surface-bright: #37393e;
+  --color-surface-variant: #333539;
+  --color-surface-container-lowest: #0c0e12;
+  --color-surface-container-low: #1a1c20;
+  --color-surface-container: #1e2024;
+  --color-surface-container-high: #282a2e;
+  --color-surface-container-highest: #333539;
+
+  /* Atelier Digital — Ink & Borders */
+  --color-on-background: #e2e2e8;
+  --color-on-surface: #e2e2e8;
+  --color-on-surface-variant: #d3c4b5;
+  --color-outline: #9c8f80;
+  --color-outline-variant: #4f4539;
+
+  /* Atelier Digital — Primary (Burnished Ochre / Amber) */
+  --color-primary: #ffcd8b;
+  --color-primary-container: #e2b170;
+  --color-on-primary: #452b00;
+  --color-on-primary-container: #291800;
+  --color-primary-fixed: #ffddb4;
+  --color-primary-fixed-dim: #f0be7b;
+  --color-surface-tint: #f0be7b;
+
+  /* Atelier Digital — Secondary (Herbal Sage) */
+  --color-secondary: #becca3;
+  --color-secondary-container: #414d2e;
+  --color-on-secondary: #293417;
+  --color-on-secondary-container: #b0be96;
+
+  /* Atelier Digital — Tertiary (Warm Clay) */
+  --color-tertiary: #ffcc9b;
+  --color-tertiary-container: #e2b07f;
+  --color-on-tertiary: #482904;
+  --color-on-tertiary-container: #66421b;
 }
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    --background: 220 16% 8%;
+    --foreground: 240 12% 90%;
+    --card: 220 11% 11%;
+    --card-foreground: 240 12% 90%;
+    --popover: 220 9% 13%;
+    --popover-foreground: 240 12% 90%;
+    --primary: 34 65% 66%;
+    --primary-foreground: 35 100% 8%;
+    --secondary: 82 25% 24%;
+    --secondary-foreground: 82 28% 72%;
+    --muted: 220 9% 13%;
+    --muted-foreground: 30 22% 77%;
+    --accent: 220 8% 17%;
+    --accent-foreground: 34 100% 77%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --border: 33 16% 27%;
+    --input: 33 16% 27%;
+    --ring: 34 65% 66%;
     --radius: 0.5rem;
   }
 
@@ -40,26 +83,29 @@
     margin: 0;
     padding: 0;
     font: inherit;
-    border-color: hsl(var(--border));
+    border-color: var(--color-outline-variant);
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 50px;
+    scroll-padding-top: 6rem;
     color-scheme: dark;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
   }
 
   body {
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
     font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
   }
 
   img,
@@ -80,13 +126,12 @@
   h4,
   h5,
   h6 {
-    font-family: 'Clash Display', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.04em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
     text-wrap: balance;
     line-height: 1.2;
-    word-spacing: 0.45rem;
-    color: hsl(var(--foreground));
+    color: var(--color-on-surface);
   }
 
   .prose h1,
@@ -95,14 +140,16 @@
   .prose h4,
   .prose h5,
   .prose h6 {
-    font-family: 'Clash Display', sans-serif !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.04em !important;
+    font-family: var(--font-display) !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em !important;
   }
 
   .prose a {
-    text-decoration: none !important;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(226, 177, 112, 0.45) !important;
+    text-underline-offset: 4px !important;
   }
 
   .prose pre {
@@ -112,11 +159,30 @@
 
   li {
     list-style: none;
-    max-width: 65ch;
-    text-wrap: pretty;
+  }
+}
 
-    a {
-      display: block;
-    }
+.atelier-ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 40% at 50% -10%,
+    rgba(226, 177, 112, 0.08),
+    rgba(17, 19, 23, 0)
+  );
+}
+
+.atelier-card-fallback {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(226, 177, 112, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(190, 204, 163, 0.12), transparent 55%), #1e2024;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

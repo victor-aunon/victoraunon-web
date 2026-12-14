@@ -1,15 +1,11 @@
 import './globals.css';
 import Script from 'next/script';
-import { getAllPostsMetadata } from 'lib/mdx';
 import { env } from 'src/config/env';
 import Providers from './Providers';
-import { openSans } from './fonts';
+import { epilogue, jetbrainsMono, newsreader, openSans } from './fonts';
 import { CookieBanner } from 'components/Cookies';
 import { Footer } from 'components/Footer';
 import { Header } from 'components/Header';
-import { SearchBar } from 'components/SearchBar';
-import { SideBar } from 'components/SideBar';
-import { Social } from 'components/Social';
 import { commonMetadata, siteConfig } from './commonMetadata';
 import type { LayoutProps } from 'types/Layout';
 
@@ -19,19 +15,18 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = commonMetadata;
 
 export default async function RootLayout({ children }: LayoutProps): Promise<JSX.Element> {
-  const allPosts = await getAllPostsMetadata();
   const { siteImage, website } = siteConfig;
+  const fontVariables = [
+    newsreader.variable,
+    epilogue.variable,
+    jetbrainsMono.variable,
+    openSans.variable,
+  ].join(' ');
 
   return (
-    <html lang="en" className={`dark ${openSans.variable}`}>
+    <html lang="es" className={`dark ${fontVariables}`}>
       <head>
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@1&amp;display=swap"
-          rel="stylesheet"
-        />
-        {/* Meta tags that are not available in Next metadata */}
-        <meta httpEquiv="X-UA-Compatible, refresh" content="IE=edge" />
-        {/* <!-- Google business logo snippet --> */}
+        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -42,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps): Promise<JSX
           "logo": "${siteImage}"
         }`,
           }}
-        ></script>
+        />
         <Script
           id="gtag"
           strategy="afterInteractive"
@@ -67,13 +62,14 @@ export default async function RootLayout({ children }: LayoutProps): Promise<JSX
         />
       </head>
       <Providers>
-        <body className="flex flex-col gap-6 w-full max-w-[1500px] mx-auto bg-zinc-950 text-zinc-100 px-4">
+        <body className="bg-background font-sans text-on-surface antialiased selection:bg-primary/20 selection:text-primary">
+          <div
+            aria-hidden="true"
+            className="atelier-ambient-glow pointer-events-none fixed inset-0 z-0"
+          />
           <Header />
-          <SearchBar parent="main" />
-          <main className="flex flex-col lg:flex-row gap-6">
-            <Social parent="main" />
-            <section>{children}</section>
-            <SideBar allPosts={allPosts} />
+          <main className="relative z-10 w-full flex-1 pt-24 pb-16">
+            <div className="max-w-6xl mx-auto px-5 md:px-12">{children}</div>
           </main>
           <Footer />
           <CookieBanner />
