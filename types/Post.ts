@@ -5,6 +5,8 @@ export interface Post {
   metadata: PostMetadata;
 }
 
+export type PostCategory = 'tutoriales' | 'proyectos' | 'opinion';
+
 export interface PostMetadata {
   slug: string;
   title: string;
@@ -14,6 +16,8 @@ export interface PostMetadata {
   date: string;
   tags: string[];
   readTime: number;
+  category?: PostCategory;
+  status?: string;
   imageUrl?: string;
   imageBlurUrl?: string;
   videoUrl?: string;

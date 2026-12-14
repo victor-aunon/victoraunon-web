@@ -67,6 +67,8 @@ async function processPost(slug: string): Promise<ProcessedPost> {
       tags: (data.tags ?? []).sort(),
       date: data.date,
       readTime,
+      category: data.category,
+      status: data.status,
       imageUrl: data.imageUrl,
       imageBlurUrl: finalImageBlurURL,
       videoUrl: data.videoUrl,
