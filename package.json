@@ -10,7 +10,9 @@
     "test": "vp test",
     "prepare": "vp config",
     "check-quality": "bash .specify/scripts/bash/check-quality-gate.sh",
-    "verify-design": "bash .specify/scripts/bash/verify-stitch-design.sh"
+    "verify-design": "bash .specify/scripts/bash/verify-stitch-design.sh",
+    "seed:posts": "node scripts/seed-posts.mjs",
+    "seed:posts:clean": "node scripts/seed-posts.mjs --clean"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.18",
@@ -42,6 +44,8 @@
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "seed-pipeline-render-canvas",
+    "title": "Construyendo un pipeline de render sin frameworks: del canvas al buffer",
+    "date": "2024-10-15",
+    "author": "Víctor Auñón",
+    "excerpt": "Cómo implementar bucles de renderizado predictivos a 60fps usando Canvas 2D nativo, buffers desacoplados en Web Workers y control manual de memoria sin sobrecarga de capas virtuales.",
+    "category": "tutoriales",
+    "tags": ["JavaScript", "Canvas"],
+    "body": "# Construyendo un pipeline de render sin frameworks\n\nCuando una interfaz necesita responder a 60 cuadros por segundo con cientos de elementos en pantalla, entender el presupuesto real de cada frame importa más que cualquier abstracción.\n\n## 1. Separar estado, escena y dibujo\n\nUn pipeline predecible divide cada frame en tres fases cortas: entrada, actualización determinista y volcado al buffer.\n\n```ts\nexport function createRenderLoop(step: (dt: number) => void, draw: () => void) {\n  let previous = performance.now();\n\n  function frame(now: number) {\n    const dt = Math.min((now - previous) / 1000, 0.05);\n    previous = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(frame);\n  }\n\n  return requestAnimationFrame(frame);\n}\n```\n\n## 2. Evitar asignaciones innecesarias\n\nReutilizar buffers tipados (`Float32Array`) reduce las pausas del recolector de basura y mantiene una cadencia táctil constante."
+  },
+  {
+    "slug": "seed-react-server-components-arquitectura",
+    "title": "React Server Components desde cero con arquitectura mental limpia",
+    "date": "2024-11-12",
+    "author": "Víctor Auñón",
+    "excerpt": "Desmitificando el wire-format de RSC. Una descomposición pragmática de la frontera cliente-servidor para evitar la complejidad innecesaria y mantener componentes predecibles y veloces.",
+    "category": "tutoriales",
+    "tags": ["React", "Node.js"],
+    "body": "# React Server Components con arquitectura mental limpia\n\nLa frontera entre servidor y cliente deja de ser confusa cuando la tratamos como un límite arquitectónico explícito: el servidor compone datos y estructura; el cliente gestiona interacción efímera.\n\n## Regla práctica para las hojas interactivas\n\nMantén los componentes `'use client'` lo más abajo posible en el árbol y pásales datos serializables ya preparados desde el servidor.\n\n```tsx\nexport default async function EditorialPage() {\n  const articles = await loadEditorialCatalog();\n  return <EditorialShell articles={articles} />;\n}\n```\n\n## Menos JavaScript enviado, más claridad\n\nAl mover la lectura de contenido y el formateo al servidor, el navegador recibe HTML útil desde el primer instante."
+  },
+  {
+    "slug": "seed-lumina-audio-sintetizador-webaudio",
+    "title": "Lumina Audio: Retrospectiva técnica de un sintetizador WebAudio interactivo",
+    "date": "2024-11-28",
+    "author": "Víctor Auñón",
+    "excerpt": "Cómo estructuramos un grafo de audio polifónico con latencia inferior a 12ms en navegadores de escritorio y móviles, coordinado con shaders GLSL reactivos al espectro sonoro.",
+    "category": "proyectos",
+    "tags": ["WebAudio API", "GLSL", "TypeScript"],
+    "status": "En producción",
+    "body": "# Lumina Audio: Retrospectiva técnica\n\nLumina Audio nació como un experimento de taller para responder una pregunta concreta: ¿puede un navegador ofrecer una experiencia musical con tacto de instrumento físico?\n\n## Arquitectura del grafo de audio\n\nCada voz polifónica se preasigna en un pool controlado para evitar picos de CPU al disparar acordes rápidos.\n\n## Sincronización visual a 60fps\n\nUn `AnalyserNode` alimenta un uniform ligero en GLSL que modula luz y grano mineral sin bloquear el hilo principal de audio."
+  },
+  {
+    "slug": "seed-atelier-cms-local-first-sqlite-rust",
+    "title": "Atelier CMS: Cómo diseñé un motor de contenidos local-first en SQLite y Rust",
+    "date": "2024-12-05",
+    "author": "Víctor Auñón",
+    "excerpt": "Construcción de un gestor de publicaciones autónomo para redactores independientes: sincronización bidireccional, almacenamiento local y despliegue estático instantáneo con cero latencia.",
+    "category": "proyectos",
+    "tags": ["Rust", "SQLite", "Local-first"],
+    "status": "Código abierto",
+    "body": "# Atelier CMS: Contenidos local-first en SQLite y Rust\n\nEscribir largo y bien requiere herramientas silenciosas que respondan al instante incluso sin conexión.\n\n## Por qué SQLite + archivos planos\n\nSQLite aporta consultas rápidas, búsqueda de texto completo (FTS5) e historial transaccional, mientras que la exportación a MDX garantiza que el autor siempre sea dueño de su archivo.\n\n## Despliegue estático determinista\n\nCada publicación genera artefactos inmutables verificables antes de subir a producción."
+  },
+  {
+    "slug": "seed-webs-con-peso-tactil",
+    "title": "Por qué dejamos de hacer webs con peso táctil (y cómo recuperarlo)",
+    "date": "2024-12-18",
+    "author": "Víctor Auñón",
+    "excerpt": "La homogeneización del diseño empresarial convirtió internet en formularios grises e intercambiables. Una defensa de la textura, el ritmo editorial pausado y el diseño con carácter.",
+    "category": "opinion",
+    "tags": ["Diseño de Interfaz"],
+    "body": "# Por qué dejamos de hacer webs con peso táctil\n\nCuando todas las interfaces comparten las mismas sombras genéricas, los mismos degradados fríos y las mismas tarjetas intercambiables, el software pierde su voz.\n\n## El valor de la materia digital\n\nRecuperar el peso táctil no significa añadir ornamento: significa cuidar el contraste cálido, los márgenes generosos, la tipografía con oficio y los bordes finos que respetan la lectura.\n\n> El buen diseño editorial desaparece cuando lees, pero se recuerda cuando cierras la pestaña."
+  },
+  {
+    "slug": "seed-dilema-desarrollador-independiente",
+    "title": "El dilema del desarrollador independiente: crear herramientas vs. crear productos",
+    "date": "2025-01-10",
+    "author": "Víctor Auñón",
+    "excerpt": "Por qué caemos en la trampa de pulir herramientas internas infinitamente y cómo reconciliar el perfeccionismo técnico con el lanzamiento de utilidades reales al mercado.",
+    "category": "opinion",
+    "tags": ["Cultura Maker"],
+    "body": "# Crear herramientas vs. crear productos\n\nA los ingenieros nos resulta cómodo construir la herramienta que construye la herramienta: ahí tenemos control absoluto y cero fricción con usuarios reales.\n\n## Publicar como acto de aprendizaje\n\nUn producto pequeño en manos de diez personas enseña más en una semana que seis meses de arquitectura especulativa en privado.\n\n## Equilibrio de taller\n\nInvierte en bases sólidas donde importa la durabilidad, y lanza cuanto antes lo que necesita validación en el mundo real."
+  }
+]
