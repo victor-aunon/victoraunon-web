@@ -154,6 +154,12 @@ export default defineConfig({
           'max-lines-per-function': 'off',
         },
       },
+      {
+        files: ['components/ui/BorderGlow.jsx'],
+        rules: {
+          complexity: 'off',
+        },
+      },
     ],
   },
   fmt: {

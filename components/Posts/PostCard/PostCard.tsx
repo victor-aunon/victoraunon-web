@@ -4,7 +4,7 @@ import { useContext, type JSX, ViewTransition } from 'react';
 import { QueryContext } from 'contexts/QueryContext';
 import Image from 'next/image';
 import Link from 'next/link';
-import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
+import BorderGlow from 'components/ui/BorderGlow';
 import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
 import type { PostMetadata } from 'types/Post';

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
+import BorderGlow from 'components/ui/BorderGlow';
 import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
 import type { PostMetadata } from 'types/Post';
