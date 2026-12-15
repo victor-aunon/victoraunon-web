@@ -8,11 +8,11 @@ import {
   type EditorialFilter,
 } from 'src/features/home/domain/editorialCategory';
 import type { PostMetadata } from 'types/Post';
+import ReadingHorizon from 'components/ui/ReadingHorizon';
+import ScrollReveal from 'components/ui/ScrollReveal';
 import EditorialCategorySection from './EditorialCategorySection';
 import EditorialHero from './EditorialHero';
 import PeriodicDispatch from './PeriodicDispatch';
-import ReadingHorizon from './ReadingHorizon';
-import ScrollReveal from './ScrollReveal';
 import ServicesShowcase from './ServicesShowcase';
 
 interface EditorialHomeProps {
