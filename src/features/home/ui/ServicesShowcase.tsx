@@ -30,49 +30,69 @@ export default function ServicesShowcase(): JSX.Element {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-2">
-          <div className="p-4 rounded-lg bg-surface-container border border-outline-variant/20">
-            <Rocket className="w-5 h-5 text-primary mb-2" aria-hidden="true" />
-            <p className="font-sans text-sm font-semibold text-on-surface">
-              Prototipado rápido a producción
-            </p>
-            <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
-              De idea abstracta a producto funcional en semanas.
-            </p>
+          <div className="atelier-hover-shell group">
+            <div className="atelier-hover-surface h-full p-4 rounded-lg bg-surface-container border border-outline-variant/20 group-hover:border-primary/40">
+              <Rocket
+                className="w-5 h-5 text-primary mb-2 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                aria-hidden="true"
+              />
+              <p className="font-sans text-sm font-semibold text-on-surface">
+                Prototipado rápido a producción
+              </p>
+              <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
+                De idea abstracta a producto funcional en semanas.
+              </p>
+            </div>
           </div>
 
-          <div className="p-4 rounded-lg bg-surface-container border border-outline-variant/20">
-            <Gauge className="w-5 h-5 text-secondary mb-2" aria-hidden="true" />
-            <p className="font-sans text-sm font-semibold text-on-surface">
-              Auditorías de rendimiento
-            </p>
-            <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
-              Optimización de latencia, bundle y Core Web Vitals.
-            </p>
+          <div className="atelier-hover-shell group">
+            <div className="atelier-hover-surface h-full p-4 rounded-lg bg-surface-container border border-outline-variant/20 group-hover:border-secondary/40">
+              <Gauge
+                className="w-5 h-5 text-secondary mb-2 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                aria-hidden="true"
+              />
+              <p className="font-sans text-sm font-semibold text-on-surface">
+                Auditorías de rendimiento
+              </p>
+              <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
+                Optimización de latencia, bundle y Core Web Vitals.
+              </p>
+            </div>
           </div>
 
-          <div className="p-4 rounded-lg bg-surface-container border border-outline-variant/20">
-            <PenTool className="w-5 h-5 text-primary-container mb-2" aria-hidden="true" />
-            <p className="font-sans text-sm font-semibold text-on-surface">
-              Diseño de interfaces a medida
-            </p>
-            <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
-              Sistemas visuales refinados sin plantillas genéricas.
-            </p>
+          <div className="atelier-hover-shell group">
+            <div className="atelier-hover-surface h-full p-4 rounded-lg bg-surface-container border border-outline-variant/20 group-hover:border-primary/40">
+              <PenTool
+                className="w-5 h-5 text-primary-container mb-2 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                aria-hidden="true"
+              />
+              <p className="font-sans text-sm font-semibold text-on-surface">
+                Diseño de interfaces a medida
+              </p>
+              <p className="font-sans text-xs text-on-surface-variant mt-1 leading-relaxed">
+                Sistemas visuales refinados sin plantillas genéricas.
+              </p>
+            </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-mono text-xs font-medium hover:bg-primary transition-colors duration-200 shadow-sm"
+            className="atelier-pressable group/cta inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-mono text-xs font-medium hover:bg-primary shadow-sm"
           >
             <span>Ver servicios y disponibilidad</span>
-            <span aria-hidden="true">→</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-150 group-hover/cta:translate-x-0.5 motion-reduce:transform-none"
+            >
+              →
+            </span>
           </Link>
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface font-mono text-xs transition-colors"
+            className="atelier-pressable inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface font-mono text-xs"
           >
             <Coffee className="w-4 h-4" aria-hidden="true" />
             <span>Agendar café virtual / Charla previa</span>

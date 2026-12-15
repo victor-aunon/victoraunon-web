@@ -60,7 +60,7 @@ export default function PeriodicDispatch(): JSX.Element {
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant/50 text-primary hover:bg-surface-bright font-mono text-xs whitespace-nowrap transition-colors cursor-pointer"
+              className="atelier-pressable px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant/50 text-primary hover:bg-surface-bright hover:border-primary/40 font-mono text-xs whitespace-nowrap cursor-pointer"
             >
               Suscribirme
             </button>

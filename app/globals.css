@@ -300,6 +300,106 @@
   animation: atelier-target-arrive 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Atelier Digital — Home Canvas 2D Drafting Field */
+.atelier-drafting-canvas {
+  mask-image: radial-gradient(ellipse 88% 92% at 50% 45%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 45%, #000 45%, transparent 100%);
+}
+
+/* Scroll-driven brass reading horizon (progressive enhancement) */
+@keyframes atelier-horizon-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.atelier-scroll-horizon {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .atelier-scroll-horizon {
+    display: block;
+    position: fixed;
+    top: 5rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 45;
+    pointer-events: none;
+    transform-origin: left center;
+    background: linear-gradient(
+      90deg,
+      rgba(226, 177, 112, 0.45) 0%,
+      rgba(255, 205, 139, 0.95) 65%,
+      rgba(190, 204, 163, 0.85) 100%
+    );
+    animation: atelier-horizon-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* First-time scroll reveal (default-visible for SSR & no-JS resilience) */
+.atelier-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.atelier-reveal[data-reveal='armed'] {
+  opacity: 0.01;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(2px);
+}
+
+.atelier-reveal[data-reveal='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* View Transitions API — Home catalog filter morph */
+.atelier-catalog-vt {
+  view-transition-name: atelier-catalog;
+}
+
+@keyframes atelier-vt-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes atelier-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(atelier-catalog) {
+  animation: atelier-vt-out 170ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(atelier-catalog) {
+  animation: atelier-vt-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -313,8 +413,16 @@
   .atelier-hover-shell:hover .atelier-hover-surface,
   .atelier-hover-shell:focus-within .atelier-hover-surface,
   .atelier-pressable:active,
-  .atelier-accordion-inner {
+  .atelier-accordion-inner,
+  .atelier-reveal,
+  .atelier-reveal[data-reveal='armed'] {
     transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .atelier-scroll-horizon {
+    display: none !important;
   }
 
   .atelier-accordion-panel,
