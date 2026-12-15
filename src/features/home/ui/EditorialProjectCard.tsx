@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import BorderGlow from 'components/ui/BorderGlow';
+import BorderGlowWrapper from 'components/ui/BorderGlow';
 import type { JSX } from 'react';
 import type {
   EditorialArticle,
@@ -20,46 +20,36 @@ export default function EditorialProjectCard({
   const isProduction = statusLabel.toLowerCase().includes('producción');
 
   return (
-    <BorderGlow
-      className="h-full"
-      edgeSensitivity={30}
-      glowColor="40 80 80"
-      backgroundColor="#120F17"
-      borderRadius={12}
-      glowRadius={40}
-      glowIntensity={1}
-      coneSpread={25}
-      animated={true}
-      colors={['#c084fc', '#f472b6', '#38bdf8']}
-    >
+    <BorderGlowWrapper>
       <article className="h-full flex-1 rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-outline/50 hover:bg-surface-container overflow-hidden group transition-all duration-200">
         <Link href={`/posts/${article.slug}`} className="h-full flex flex-col justify-between">
-          <div className="relative h-48 bg-surface-container-high overflow-hidden border-b border-outline-variant/20">
-            {article.imageUrl ? (
+          {article.imageUrl ? (
+            <div className="relative h-48 bg-surface-container-high overflow-hidden border-b border-outline-variant/20 shrink-0">
               <Image
                 src={article.imageUrl}
                 alt={article.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
+                placeholder={article.imageBlurUrl ? 'blur' : 'empty'}
+                blurDataURL={article.imageBlurUrl}
                 className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
               />
-            ) : (
-              <div className="atelier-card-fallback w-full h-full flex flex-col justify-end p-5">
-                <span className="font-mono text-xs uppercase tracking-widest text-outline">
-                  {article.topicLabel}
-                </span>
-                <span className="font-serif text-xl text-on-surface/80 italic line-clamp-1 mt-1">
-                  {article.title}
-                </span>
+              <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-sm text-primary font-mono text-xs border border-outline-variant/40">
+                {`${section.badgeLabel} · ${article.readTime} min`}
               </div>
-            )}
-            <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-surface-container-lowest/85 backdrop-blur-sm text-primary font-mono text-xs border border-outline-variant/40">
-              {`${section.badgeLabel} · ${article.readTime} min`}
             </div>
-          </div>
+          ) : null}
 
           <div className="p-6 flex flex-col gap-3 flex-1 justify-between">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
+              {!article.imageUrl ? (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-0.5 rounded bg-surface-container-high font-mono text-xs border border-outline-variant/40 text-primary">
+                    {`${section.badgeLabel} · ${article.readTime} min`}
+                  </span>
+                  <span className="font-mono text-xs text-outline">{article.formattedDate}</span>
+                </div>
+              ) : null}
               <h3 className="font-sans text-xl font-semibold leading-snug text-on-surface group-hover:text-primary transition-colors">
                 {article.title}
               </h3>
@@ -94,6 +84,6 @@ export default function EditorialProjectCard({
           </div>
         </Link>
       </article>
-    </BorderGlow>
+    </BorderGlowWrapper>
   );
 }

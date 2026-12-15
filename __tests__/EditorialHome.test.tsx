@@ -92,4 +92,19 @@ describe('EditorialHome', () => {
       'Suscripción confirmada. Bienvenido al taller.',
     );
   });
+
+  it('renders optional cover image on EditorialArticleCard when imageUrl is provided', () => {
+    const postsWithImage: PostMetadata[] = [
+      {
+        ...samplePosts[0],
+        imageUrl: '/images/posts/canvas-cover.jpg',
+      },
+    ];
+    render(<EditorialHome posts={postsWithImage} />);
+
+    const img = screen.getByRole('img', {
+      name: 'Construyendo un pipeline de render sin frameworks',
+    });
+    expect(img).toBeInTheDocument();
+  });
 });
