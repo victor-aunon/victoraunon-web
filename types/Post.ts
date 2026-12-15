@@ -7,10 +7,34 @@ export interface Post {
 
 export type PostCategory = 'tutoriales' | 'proyectos' | 'opinion';
 
+export interface PostArchitectureStage {
+  step: string;
+  label: string;
+  detail: string;
+  metric: string;
+}
+
+export interface PostArchitectureDiagram {
+  title: string;
+  version?: string;
+  caption?: string;
+  stages: PostArchitectureStage[];
+}
+
+export interface PostRepositoryMetadata {
+  name: string;
+  url: string;
+  branch?: string;
+}
+
 export interface PostMetadata {
   slug: string;
   title: string;
+  titleEmphasis?: string;
+  notebookNumber?: string;
   author: string;
+  authorRole?: string;
+  authorAvatar?: string;
   excerpt: string;
   description: string;
   date: string;
@@ -21,4 +45,6 @@ export interface PostMetadata {
   imageUrl?: string;
   imageBlurUrl?: string;
   videoUrl?: string;
+  architectureDiagram?: PostArchitectureDiagram;
+  repository?: PostRepositoryMetadata;
 }

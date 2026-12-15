@@ -20,6 +20,44 @@ function escapeYaml(value) {
   return String(value).replace(/'/g, "''");
 }
 
+function appendOptionalScalars(lines, article) {
+  const scalars = [
+    ['titleEmphasis', article.titleEmphasis],
+    ['notebookNumber', article.notebookNumber],
+    ['authorRole', article.authorRole],
+    ['authorAvatar', article.authorAvatar],
+    ['status', article.status],
+  ];
+  for (const [key, value] of scalars) {
+    if (value) lines.push(`${key}: '${escapeYaml(value)}'`);
+  }
+}
+
+function appendStructuredMetadata(lines, article) {
+  if (article.repository) {
+    lines.push('repository:');
+    lines.push(`  name: '${escapeYaml(article.repository.name)}'`);
+    lines.push(`  url: '${escapeYaml(article.repository.url)}'`);
+    if (article.repository.branch) {
+      lines.push(`  branch: '${escapeYaml(article.repository.branch)}'`);
+    }
+  }
+  if (article.architectureDiagram) {
+    const diagram = article.architectureDiagram;
+    lines.push('architectureDiagram:');
+    lines.push(`  title: '${escapeYaml(diagram.title)}'`);
+    if (diagram.version) lines.push(`  version: '${escapeYaml(diagram.version)}'`);
+    if (diagram.caption) lines.push(`  caption: '${escapeYaml(diagram.caption)}'`);
+    lines.push('  stages:');
+    for (const stage of diagram.stages) {
+      lines.push(`    - step: '${escapeYaml(stage.step)}'`);
+      lines.push(`      label: '${escapeYaml(stage.label)}'`);
+      lines.push(`      detail: '${escapeYaml(stage.detail)}'`);
+      lines.push(`      metric: '${escapeYaml(stage.metric)}'`);
+    }
+  }
+}
+
 function renderMdx(article) {
   const tagsYaml = article.tags.map((tag) => `'${escapeYaml(tag)}'`).join(', ');
   const lines = [
@@ -32,9 +70,8 @@ function renderMdx(article) {
     `tags: [${tagsYaml}]`,
     `author: '${escapeYaml(article.author)}'`,
   ];
-  if (article.status) {
-    lines.push(`status: '${escapeYaml(article.status)}'`);
-  }
+  appendOptionalScalars(lines, article);
+  appendStructuredMetadata(lines, article);
   lines.push('---', '', article.body, '');
   return lines.join('\n');
 }

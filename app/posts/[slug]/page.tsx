@@ -1,31 +1,26 @@
-import { getPostBySlug, getAllPostsSlug, GetAllPostsSlug } from 'lib/mdx';
-import { env } from 'src/config/env';
-import ClientArticle from './ClientArticle';
-import type { ParsedUrlQuery } from 'querystring';
-import type { Post } from 'types/Post';
-
+import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
-
-async function getPost(slug: string): Promise<Post> {
-  const post = await getPostBySlug(slug);
-
-  return post;
-}
-
-interface Params extends ParsedUrlQuery {
-  slug: string;
-}
+import { getAllPostsSlug, type GetAllPostsSlug } from 'lib/mdx';
+import { loadPostDetail } from 'lib/postDetail';
+import EditorialPostDetail from 'src/features/post-detail/ui/EditorialPostDetail';
 
 interface PostPageProps {
-  params: Promise<Params>;
+  params: Promise<{ slug: string }>;
 }
 
 export default async function PostPage(props: PostPageProps): Promise<JSX.Element> {
-  const params = await props.params;
-  const { slug } = params;
-  const { content, metadata } = await getPost(slug);
-  const commentsBoxShortname = env.DISQUS_SHORTNAME;
-  return <ClientArticle {...{ content, metadata, commentsBoxShortname }} />;
+  const { slug } = await props.params;
+  const result = await loadPostDetail(slug);
+
+  if (result.status === 'not_found') {
+    notFound();
+  }
+
+  if (result.status === 'storage_error') {
+    throw new Error(result.message);
+  }
+
+  return <EditorialPostDetail detail={result.detail} content={result.content} />;
 }
 
 export function generateStaticParams(): GetAllPostsSlug[] {

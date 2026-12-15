@@ -2,12 +2,46 @@
   {
     "slug": "seed-pipeline-render-canvas",
     "title": "Construyendo un pipeline de render sin frameworks: del canvas al buffer",
+    "titleEmphasis": "del canvas al buffer",
+    "notebookNumber": "Cuaderno #04",
     "date": "2024-10-15",
     "author": "Víctor Auñón",
+    "authorRole": "Ingeniero de Software & Arquitecto Web",
+    "authorAvatar": "https://github.com/victor-aunon.png?size=160",
     "excerpt": "Cómo implementar bucles de renderizado predictivos a 60fps usando Canvas 2D nativo, buffers desacoplados en Web Workers y control manual de memoria sin sobrecarga de capas virtuales.",
     "category": "tutoriales",
-    "tags": ["JavaScript", "Canvas"],
-    "body": "# Construyendo un pipeline de render sin frameworks\n\nCuando una interfaz necesita responder a 60 cuadros por segundo con cientos de elementos en pantalla, entender el presupuesto real de cada frame importa más que cualquier abstracción.\n\n## 1. Separar estado, escena y dibujo\n\nUn pipeline predecible divide cada frame en tres fases cortas: entrada, actualización determinista y volcado al buffer.\n\n```ts\nexport function createRenderLoop(step: (dt: number) => void, draw: () => void) {\n  let previous = performance.now();\n\n  function frame(now: number) {\n    const dt = Math.min((now - previous) / 1000, 0.05);\n    previous = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(frame);\n  }\n\n  return requestAnimationFrame(frame);\n}\n```\n\n## 2. Evitar asignaciones innecesarias\n\nReutilizar buffers tipados (`Float32Array`) reduce las pausas del recolector de basura y mantiene una cadencia táctil constante."
+    "tags": ["JavaScript", "Canvas", "Arquitectura"],
+    "repository": {
+      "name": "victor-aunon/canvas-render-pipeline",
+      "url": "https://github.com/victor-aunon/canvas-render-pipeline",
+      "branch": "main"
+    },
+    "architectureDiagram": {
+      "title": "Pipeline de Renderizado Predictivo — Canvas 2D + Offscreen Buffer",
+      "version": "v2.4 · 60 FPS",
+      "caption": "Flujo determinista por frame (16.6 ms): separación estricta entre captura de entrada, simulación en Worker y volcado único al lienzo.",
+      "stages": [
+        {
+          "step": "01",
+          "label": "Entrada & Escena",
+          "detail": "Captura de eventos de puntero y snapshot inmutable empaquetado en buffer tipado.",
+          "metric": "< 1.8 ms"
+        },
+        {
+          "step": "02",
+          "label": "Simulación Worker",
+          "detail": "Integración física, culling espacial y ordenación por capas fuera del hilo principal.",
+          "metric": "< 4.2 ms"
+        },
+        {
+          "step": "03",
+          "label": "Volcado Canvas 2D",
+          "detail": "Transferencia zero-copy y pintado agrupado por estado en una única pasada.",
+          "metric": "< 3.5 ms"
+        }
+      ]
+    },
+    "body": "Cuando una interfaz interactiva necesita responder a 60 cuadros por segundo con miles de elementos en movimiento, entender el presupuesto real de cada frame importa más que cualquier abstracción de moda. En este ensayo desmontamos la magia de los motores gráficos de navegador y construimos un pipeline sobrio, medible y sin dependencias.\n\n## 1. El presupuesto real de 16.6 milisegundos\n\nA 60 Hz el navegador nos concede exactamente **16.67 ms** por cuadro, pero descontando la composición del sistema y el trabajo interno del motor de pintado nuestro presupuesto útil rara vez supera los **10 ms**. Cada objeto efímero creado dentro de `requestAnimationFrame` presiona al recolector de basura y termina manifestándose como micro-tirones imposibles de disimular con animaciones CSS.\n\n> El rendimiento táctil no consiste en hacer el código más críptico, sino en dejar de pedirle al navegador trabajo que nunca necesitó hacer.\n\n## 2. Separar estado, escena y dibujo\n\nUn pipeline predecible divide cada frame en tres fases cortas con responsabilidades intransferibles: leer la entrada acumulada, avanzar la simulación con paso temporal acotado (`dt <= 0.05s`) y volcar el resultado a un buffer contiguo.\n\n<CodeBlock filename=\"src/engine/renderLoop.ts\">\n\n```ts\nexport interface FrameCallbacks {\n  step: (dt: number) => void;\n  draw: (alpha: number) => void;\n}\n\nexport function createRenderLoop({ step, draw }: FrameCallbacks): () => void {\n  const FIXED_STEP = 1 / 60;\n  let accumulator = 0;\n  let previous = performance.now();\n  let rafId = 0;\n\n  function tick(now: number): void {\n    const frameDelta = Math.min((now - previous) / 1000, 0.05);\n    previous = now;\n    accumulator += frameDelta;\n\n    while (accumulator >= FIXED_STEP) {\n      step(FIXED_STEP);\n      accumulator -= FIXED_STEP;\n    }\n\n    draw(accumulator / FIXED_STEP);\n    rafId = requestAnimationFrame(tick);\n  }\n\n  rafId = requestAnimationFrame(tick);\n  return () => cancelAnimationFrame(rafId);\n}\n```\n\n</CodeBlock>\n\n## 3. Buffers tipados y transferencia zero-copy\n\nEn lugar de enviar matrices de objetos JSON entre el hilo principal y el Web Worker, reservamos dos `Float32Array` fijos al inicializar la escena (doble buffer). Cada entidad ocupa un bloque fijo de 4 flotantes (`x`, `y`, `radius`, `opacity`), lo que permite transferir la propiedad del `ArrayBuffer` en microsegundos sin copias intermedias.\n\n<FieldNote title=\"Nota de campo · Presupuesto de memoria\">\n  En nuestras pruebas con 2.500 nodos activos, sustituir objetos `{ x, y, vx, vy }` por un único `Float32Array` preasignado eliminó el 94% de las pausas menores del recolector de basura en Chrome y Safari móvil.\n</FieldNote>\n\n<CodeBlock filename=\"src/engine/bufferTransfer.ts\">\n\n```ts\nconst STRIDE = 4; // x, y, radius, opacity\n\nexport function writeEntity(\n  buffer: Float32Array,\n  index: number,\n  x: number,\n  y: number,\n  radius: number,\n  opacity: number,\n): void {\n  const offset = index * STRIDE;\n  buffer[offset] = x;\n  buffer[offset + 1] = y;\n  buffer[offset + 2] = radius;\n  buffer[offset + 3] = opacity;\n}\n\nexport function swapAndTransfer(worker: Worker, buffer: Float32Array): void {\n  worker.postMessage({ kind: 'FRAME_BUFFER', data: buffer }, [buffer.buffer]);\n}\n```\n\n</CodeBlock>\n\n## 4. Agrupación por estado en Canvas 2D\n\nCambiar `fillStyle`, `strokeStyle` o `globalAlpha` miles de veces por frame invalida los lotes internos de la GPU. Ordenar previamente las entidades visibles por estilo y trazarlas dentro de un mismo `beginPath()` reduce drásticamente las llamadas nativas entre JavaScript y el motor gráfico.\n\n## 5. Resultados medidos en producción\n\nAl comparar la escena de 2.500 entidades frente a una implementación declarativa convencional en el mismo portátil de gama media, la estabilidad del frame time cambió por completo la sensación física del lienzo:\n\n<MetricsPanel title=\"Benchmarks en escena de 2.500 entidades (p95)\">\n  <MetricCard label=\"Tiempo por frame (p95)\" value=\"8.4 ms\" previous=\"24.1 ms\" improvement=\"-65% latencia\" />\n  <MetricCard label=\"Pausas GC por minuto\" value=\"0.4\" previous=\"14.2\" improvement=\"-97% pausas\" />\n  <MetricCard label=\"Memoria heap estable\" value=\"11.2 MB\" previous=\"46.8 MB\" improvement=\"-76% RAM\" />\n</MetricsPanel>\n\nTrabajar cerca del metal en la web moderna no significa renunciar a la mantenibilidad: cuando separas el bucle determinista, el contrato de memoria y el volcado visual en módulos pequeños, obtienes interfaces con un peso táctil que ningún framework oculta ni iguala."
   },
   {
     "slug": "seed-react-server-components-arquitectura",

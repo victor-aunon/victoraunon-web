@@ -1,81 +1,93 @@
-import { ReactNode, type JSX } from 'react';
+import type { ReactNode, JSX } from 'react';
 import Script from 'next/script';
-import { getPostMetadataBySlug } from 'lib/mdx';
-import { ParsedUrlQuery } from 'querystring';
-import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
 import type { Metadata } from 'next';
+import { loadPostMetadataSafe } from 'lib/postDetail';
+import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
 
 const { website, name, siteImage } = siteConfig;
 
-interface Params extends ParsedUrlQuery {
-  slug: string;
-}
-
 interface LayoutPostProps {
-  params: Promise<Params>;
+  params: Promise<{ slug: string }>;
   children: ReactNode;
 }
 
-export async function generateMetadata(props: LayoutPostProps): Promise<Metadata> {
-  const params = await props.params;
-  const { slug } = params;
-  const { title, imageUrl, description, author, tags, date, videoUrl } =
-    await getPostMetadataBySlug(slug);
+function safeIsoDate(dateValue: string): string | undefined {
+  const parsed = new Date(dateValue);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+}
 
+export async function generateMetadata(props: LayoutPostProps): Promise<Metadata> {
+  const { slug } = await props.params;
+  const post = await loadPostMetadataSafe(slug);
+
+  if (!post) {
+    return {
+      ...commonMetadata,
+      title: `${name} - Artículo no encontrado`,
+      robots: 'noindex, follow',
+    };
+  }
+
+  const publishedTime = safeIsoDate(post.date);
   const metadata: Metadata = {
     ...commonMetadata,
-    title: `${name} - ${title}`,
+    title: `${name} - ${post.title}`,
     alternates: {
       canonical: `https://${website}/posts/${slug}`,
     },
-    description,
+    description: post.description || post.excerpt,
     openGraph: {
       ...commonMetaOpenGraph,
       type: 'article',
-      title: `${name} - ${title}`,
+      title: `${name} - ${post.title}`,
       url: `https://${website}/posts/${slug}`,
-      authors: [author],
-      publishedTime: new Date(date).toISOString(),
-      description,
-      tags,
-      images: [{ url: !imageUrl ? siteImage : `https://${website}${imageUrl}` }],
+      authors: [post.author],
+      publishedTime,
+      description: post.description || post.excerpt,
+      tags: post.tags,
+      images: [{ url: !post.imageUrl ? siteImage : `https://${website}${post.imageUrl}` }],
     },
   };
 
-  if (videoUrl && metadata.openGraph) metadata.openGraph.videos = [{ url: videoUrl }];
+  if (post.videoUrl && metadata.openGraph) {
+    metadata.openGraph.videos = [{ url: post.videoUrl }];
+  }
 
   return metadata;
 }
 
 export default async function Layout(props: LayoutPostProps): Promise<JSX.Element> {
-  const params = await props.params;
+  const { slug } = await props.params;
+  const post = await loadPostMetadataSafe(slug);
 
-  const { children } = props;
+  if (!post) {
+    return <section>{props.children}</section>;
+  }
 
-  const { title, imageUrl, author, date } = await getPostMetadataBySlug(params.slug);
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    ...(post.imageUrl ? { image: [`https://${website}${post.imageUrl}`] } : {}),
+    ...(safeIsoDate(post.date) ? { datePublished: safeIsoDate(post.date) } : {}),
+    author: [
+      {
+        '@type': 'Person',
+        name: post.author,
+        url: `https://${website}/about`,
+      },
+    ],
+  };
+
   return (
     <>
-      {/* <!-- Article rich snippet --> */}
       <Script
         id="article-rich-snippet"
         type="application/ld+json"
         strategy="lazyOnload"
-        dangerouslySetInnerHTML={{
-          __html: `{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          "headline": "${title}",
-          ${imageUrl !== undefined ? `"image" : ["https://${website}${imageUrl}"],` : ''}
-          "datePublished": "${new Date(date).toISOString()}",
-          "author": [{
-            "@type": "Person",
-            "name": "${author}",
-            "url" : "https://${website}/about"
-          }]
-        }`,
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <section>{children}</section>
+      <section>{props.children}</section>
     </>
   );
 }

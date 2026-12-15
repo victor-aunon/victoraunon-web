@@ -61,7 +61,11 @@ async function processPost(slug: string): Promise<ProcessedPost> {
     metadata: {
       slug,
       title: data.title ?? slug,
+      titleEmphasis: data.titleEmphasis,
+      notebookNumber: data.notebookNumber,
       author: data.author ?? 'Víctor Auñón',
+      authorRole: data.authorRole,
+      authorAvatar: data.authorAvatar,
       excerpt: data.excerpt ?? '',
       description: data.description ?? '',
       tags: (data.tags ?? []).sort(),
@@ -72,11 +76,17 @@ async function processPost(slug: string): Promise<ProcessedPost> {
       imageUrl: data.imageUrl,
       imageBlurUrl: finalImageBlurURL,
       videoUrl: data.videoUrl,
+      architectureDiagram: data.architectureDiagram,
+      repository: data.repository,
     },
   };
 }
 
-export async function getPostBySlug(slug: string): Promise<Post> {
+export interface RawMdxPost extends Post {
+  rawBody: string;
+}
+
+export async function getRawPostBySlug(slug: string): Promise<RawMdxPost> {
   const { rawContent, metadata } = await processPost(slug);
   const content = await serialize(rawContent, {
     mdxOptions: {
@@ -84,6 +94,11 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     },
   });
 
+  return { rawBody: rawContent, content, metadata };
+}
+
+export async function getPostBySlug(slug: string): Promise<Post> {
+  const { content, metadata } = await getRawPostBySlug(slug);
   return { content, metadata };
 }
 
