@@ -323,4 +323,22 @@ const BorderGlow = ({
   );
 };
 
-export default BorderGlow;
+const BorderGlowWrapper = ({ children, isAnimated = false, ...props }) => {
+  return (
+    <BorderGlow
+      edgeSensitivity={8}
+      glowColor="40 80 80"
+      backgroundColor="#120F17"
+      borderRadius={12}
+      glowRadius={35}
+      glowIntensity={3}
+      coneSpread={25}
+      animated={isAnimated}
+      {...props}
+    >
+      {children}
+    </BorderGlow>
+  );
+};
+
+export default BorderGlowWrapper;

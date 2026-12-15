@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import BorderGlow from 'components/ui/BorderGlow';
+import BorderGlowWrapper from 'components/ui/BorderGlow';
 import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
 import type { PostMetadata } from 'types/Post';
@@ -13,15 +13,7 @@ export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
   return (
     <li className="list-none">
       <Link href={`/posts/${postInfo.slug}`} className="block group h-full px-4">
-        <BorderGlow
-          edgeSensitivity={8}
-          glowColor="40 80 80"
-          backgroundColor="#120F17"
-          borderRadius={8}
-          glowRadius={35}
-          glowIntensity={3}
-          coneSpread={25}
-        >
+        <BorderGlowWrapper>
           <Card className="h-full overflow-hidden border-zinc-800 bg-zinc-900 hover:border-zinc-600 transition-colors flex flex-row items-stretch">
             {/* Cover image or fallback grain SVG — compact for simple list view */}
             <div className="relative w-24 shrink-0 overflow-hidden">
@@ -57,7 +49,7 @@ export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
               </div>
             </CardContent>
           </Card>
-        </BorderGlow>
+        </BorderGlowWrapper>
       </Link>
     </li>
   );
