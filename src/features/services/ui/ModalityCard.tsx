@@ -1,4 +1,5 @@
 import { ArrowDownRight, Check } from 'lucide-react';
+import BorderGlowWrapper from 'components/ui/BorderGlow';
 import type { JSX } from 'react';
 import type { ServiceModality } from '../domain/servicesTypes';
 
@@ -8,17 +9,17 @@ interface ModalityCardProps {
 
 export default function ModalityCard({ modality }: ModalityCardProps): JSX.Element {
   const cardSurfaceClass = modality.featured
-    ? 'bg-surface-container-high border-primary/50 shadow-lg'
-    : 'bg-surface-container-low border-outline-variant/35';
+    ? 'bg-surface-container-high border-primary/50 group-hover:border-primary/80 shadow-lg'
+    : 'bg-surface-container-low border-outline-variant/35 group-hover:border-outline/60 group-hover:bg-surface-container';
 
   const ctaClass = modality.featured
     ? 'bg-primary-container text-on-primary-container hover:bg-primary font-medium'
     : 'bg-surface-container border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary';
 
-  return (
+  const cardBody = (
     <article
       data-featured={modality.featured ? 'true' : 'false'}
-      className={`rounded-xl border p-6 flex flex-col justify-between gap-6 transition-colors duration-200 ${cardSurfaceClass}`}
+      className={`h-full flex-1 rounded-xl border p-6 flex flex-col justify-between gap-6 transition-colors duration-200 ${cardSurfaceClass}`}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -59,11 +60,22 @@ export default function ModalityCard({ modality }: ModalityCardProps): JSX.Eleme
 
       <a
         href="#contacto-directo"
-        className={`inline-flex items-center justify-between gap-2 w-full px-4 py-3 rounded-lg font-mono text-xs tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${ctaClass}`}
+        className={`atelier-pressable group/cta inline-flex items-center justify-between gap-2 w-full px-4 py-3 rounded-lg font-mono text-xs tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${ctaClass}`}
       >
         <span>{modality.ctaLabel}</span>
-        <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <ArrowDownRight
+          className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:translate-y-0.5 motion-reduce:transform-none"
+          aria-hidden="true"
+        />
       </a>
     </article>
+  );
+
+  return (
+    <div className="atelier-hover-shell group h-full">
+      <div className="atelier-hover-surface h-full rounded-xl">
+        {modality.featured ? <BorderGlowWrapper>{cardBody}</BorderGlowWrapper> : cardBody}
+      </div>
+    </div>
   );
 }

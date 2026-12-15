@@ -29,7 +29,7 @@ export default function ServiceModalitiesSection({
         <p className="font-sans text-base text-on-surface-variant leading-relaxed">{intro}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2">
         {modalities.map((modality) => (
           <ModalityCard key={modality.id} modality={modality} />
         ))}

@@ -36,26 +36,25 @@ export default function CraftsmanshipPillars({ pillars }: CraftsmanshipPillarsPr
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {pillars.map((pillar) => (
-          <article
-            key={pillar.id}
-            className="rounded-xl bg-surface-container-low border border-outline-variant/35 p-6 flex flex-col justify-between gap-6"
-          >
-            <div className="flex flex-col gap-4">
-              <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
-                {renderPillarIcon(pillar.icon)}
+          <div key={pillar.id} className="atelier-hover-shell group h-full">
+            <article className="atelier-hover-surface h-full rounded-xl bg-surface-container-low border border-outline-variant/35 group-hover:border-outline/60 group-hover:bg-surface-container p-6 flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-4">
+                <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/30 group-hover:border-primary/40 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
+                  {renderPillarIcon(pillar.icon)}
+                </div>
+                <h3 className="font-serif text-2xl text-on-surface font-normal leading-snug">
+                  {pillar.title}
+                </h3>
+                <p className="font-sans text-sm text-on-surface-variant leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
-              <h3 className="font-serif text-2xl text-on-surface font-normal leading-snug">
-                {pillar.title}
-              </h3>
-              <p className="font-sans text-sm text-on-surface-variant leading-relaxed">
-                {pillar.description}
-              </p>
-            </div>
 
-            <p className="pt-4 border-t border-outline-variant/25 font-mono text-xs uppercase tracking-wider text-outline">
-              {pillar.closingTag}
-            </p>
-          </article>
+              <p className="pt-4 border-t border-outline-variant/25 font-mono text-xs uppercase tracking-wider text-outline group-hover:text-on-surface-variant transition-colors duration-200">
+                {pillar.closingTag}
+              </p>
+            </article>
+          </div>
         ))}
       </div>
     </section>

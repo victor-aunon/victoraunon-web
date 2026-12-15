@@ -44,11 +44,11 @@ export default function FitCriteriaSection({ fitGroups }: FitCriteriaSectionProp
                 <h3 className="font-serif text-2xl text-on-surface font-normal">{group.title}</h3>
               </div>
 
-              <ol className="flex flex-col gap-4">
+              <ol className="flex flex-col gap-2">
                 {group.items.map((item, idx) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed"
+                    className="flex items-start gap-3 font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed rounded-lg px-2.5 py-2 -mx-2.5 hover:bg-surface-container/70 hover:text-on-surface transition-colors duration-150"
                   >
                     <span className={`font-mono text-xs mt-1 shrink-0 ${badgeTone}`}>
                       {String(idx + 1).padStart(2, '0')}

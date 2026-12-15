@@ -49,7 +49,12 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps): JSX.Element {
           const buttonId = `faq-trigger-${faq.id}`;
 
           return (
-            <div key={faq.id} className="flex flex-col">
+            <div
+              key={faq.id}
+              className={`flex flex-col transition-colors duration-200 ${
+                isOpen ? 'bg-surface-container/50' : ''
+              }`}
+            >
               <h3 className="font-sans">
                 <button
                   id={buttonId}
@@ -59,7 +64,11 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps): JSX.Element {
                   onClick={() => toggleFaq(faq.id)}
                   className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surface-container transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <span className="font-serif text-lg sm:text-xl text-on-surface font-normal">
+                  <span
+                    className={`font-serif text-lg sm:text-xl font-normal transition-colors duration-150 ${
+                      isOpen ? 'text-primary' : 'text-on-surface'
+                    }`}
+                  >
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -75,10 +84,15 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps): JSX.Element {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                hidden={!isOpen}
-                className="px-6 pb-6 pt-1 font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed"
+                aria-hidden={!isOpen}
+                data-open={isOpen ? 'true' : 'false'}
+                className="atelier-accordion-panel"
               >
-                {faq.answer}
+                <div className="atelier-accordion-inner">
+                  <p className="px-6 pb-6 pt-1 font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
               </div>
             </div>
           );
