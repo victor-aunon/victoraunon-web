@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Social } from 'components/Social';
 import { Sheet, SheetContent, SheetFooter, SheetTrigger } from 'components/ui/sheet';
+import HeaderNav from './HeaderNav';
 
 import type { JSX } from 'react';
 
@@ -36,23 +37,7 @@ export default function Header(): JSX.Element {
           </span>
         </Link>
 
-        <nav
-          aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-8 font-sans text-sm text-on-surface-variant"
-        >
-          <Link href="/" className="text-primary font-medium transition-colors">
-            Artículos
-          </Link>
-          <Link href="/#proyectos" className="hover:text-on-surface transition-colors">
-            Proyectos
-          </Link>
-          <Link href="/#servicios" className="hover:text-on-surface transition-colors">
-            Servicios
-          </Link>
-          <Link href="/about" className="hover:text-on-surface transition-colors">
-            Sobre mí
-          </Link>
-        </nav>
+        <HeaderNav variant="desktop" />
 
         <div className="flex items-center gap-3">
           <Link
@@ -73,45 +58,7 @@ export default function Header(): JSX.Element {
               </button>
             </SheetTrigger>
             <SheetContent className="flex flex-col bg-surface border-l border-outline-variant/40 w-72 px-6">
-              <ul className="flex flex-col gap-6 flex-1 items-start py-10 font-serif text-2xl">
-                <li>
-                  <Link href="/" className="text-on-surface hover:text-primary transition-colors">
-                    Artículos
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#proyectos"
-                    className="text-on-surface-variant hover:text-primary transition-colors"
-                  >
-                    Proyectos
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#servicios"
-                    className="text-on-surface-variant hover:text-primary transition-colors"
-                  >
-                    Servicios
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className="text-on-surface-variant hover:text-primary transition-colors"
-                  >
-                    Sobre mí
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-primary hover:text-primary-fixed transition-colors"
-                  >
-                    Contáctame
-                  </Link>
-                </li>
-              </ul>
+              <HeaderNav variant="mobile" />
               <SheetFooter>
                 <Social parent="navbar" />
               </SheetFooter>

@@ -63,7 +63,7 @@ export default function ServicesShowcase(): JSX.Element {
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
-            href="/contact"
+            href="/services"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-mono text-xs font-medium hover:bg-primary transition-colors duration-200 shadow-sm"
           >
             <span>Ver servicios y disponibilidad</span>

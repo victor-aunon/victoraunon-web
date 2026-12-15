@@ -11,6 +11,7 @@ describe('src/config/env', () => {
       RECAPTCHA_SITE_KEY: '',
       DISQUS_SHORTNAME: '',
       GOOGLE_TAG_ID: '',
+      SERVICES_BOOKING_URL: '',
       IS_VERCEL: false,
     });
   });
@@ -23,6 +24,7 @@ describe('src/config/env', () => {
       REACT_APP_RECAPTCHA_SITE_KEY: 'site-key-abc',
       REACT_APP_DISQUS_SHORTNAME: 'victoraunon',
       REACT_APP_GOOGLE_TAG_ID: 'GTM-XXXX',
+      NEXT_PUBLIC_SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',
       VERCEL: '1',
     });
 
@@ -33,6 +35,7 @@ describe('src/config/env', () => {
       RECAPTCHA_SITE_KEY: 'site-key-abc',
       DISQUS_SHORTNAME: 'victoraunon',
       GOOGLE_TAG_ID: 'GTM-XXXX',
+      SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',
       IS_VERCEL: true,
     });
   });

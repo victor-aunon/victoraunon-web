@@ -7,6 +7,7 @@ export interface Env {
   readonly RECAPTCHA_SITE_KEY: string;
   readonly DISQUS_SHORTNAME: string;
   readonly GOOGLE_TAG_ID: string;
+  readonly SERVICES_BOOKING_URL: string;
   readonly IS_VERCEL: boolean;
 }
 
@@ -42,6 +43,8 @@ export function parseEnv(source: RawEnv): Env {
     RECAPTCHA_SITE_KEY: pick(source.REACT_APP_RECAPTCHA_SITE_KEY) ?? '',
     DISQUS_SHORTNAME: pick(source.REACT_APP_DISQUS_SHORTNAME) ?? '',
     GOOGLE_TAG_ID: pick(source.REACT_APP_GOOGLE_TAG_ID) ?? '',
+    SERVICES_BOOKING_URL:
+      pick(source.NEXT_PUBLIC_SERVICES_BOOKING_URL, source.SERVICES_BOOKING_URL) ?? '',
     IS_VERCEL: Boolean(pick(source.VERCEL)),
   };
 }
