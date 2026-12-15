@@ -16,7 +16,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { href: '/', label: 'Artículos', matchPath: '/' },
-  { href: '/#proyectos', label: 'Proyectos', matchPath: null },
+  { href: '/proyectos', label: 'Proyectos', matchPath: '/proyectos' },
   { href: '/services', label: 'Servicios', matchPath: '/services' },
   { href: '/about', label: 'Sobre mí', matchPath: '/about' },
 ];
