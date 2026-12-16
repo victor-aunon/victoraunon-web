@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
 import { getAllPostsSlug, type GetAllPostsSlug } from 'lib/mdx';
 import { loadPostDetail } from 'lib/postDetail';
+import { env } from 'src/config/env';
 import { isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import EditorialPostDetail from 'src/features/post-detail/ui/EditorialPostDetail';
@@ -23,7 +24,13 @@ export default async function PostPage(props: PostPageProps): Promise<JSX.Elemen
     throw new Error(result.message);
   }
 
-  return <EditorialPostDetail detail={result.detail} content={result.content} />;
+  return (
+    <EditorialPostDetail
+      detail={result.detail}
+      content={result.content}
+      disqusShortname={env.DISQUS_SHORTNAME}
+    />
+  );
 }
 
 export function generateStaticParams(): GetAllPostsSlug[] {

@@ -1,5 +1,6 @@
 import { Globe } from 'lucide-react';
 import type { JSX } from 'react';
+import { CommentsBox } from 'components/CommentsBox';
 import { getDictionary } from 'src/i18n/getDictionary';
 import { DEFAULT_LOCALE } from 'src/i18n/types';
 import type { Post } from 'types/Post';
@@ -16,11 +17,13 @@ import SocialShareBar from './SocialShareBar';
 interface EditorialPostDetailProps {
   detail: EditorialPostDetailModel;
   content: Post['content'];
+  disqusShortname?: string;
 }
 
 export default function EditorialPostDetail({
   detail,
   content,
+  disqusShortname = '',
 }: EditorialPostDetailProps): JSX.Element {
   const hasSidebar = detail.toc.length > 0 || Boolean(detail.repository);
   const headerGradient = generateHeaderGradient(detail.slug);
@@ -81,6 +84,9 @@ export default function EditorialPostDetail({
                 targets={detail.socialShareTargets}
                 canonicalUrl={detail.canonicalUrl}
               />
+              {disqusShortname ? (
+                <CommentsBox slug={detail.slug} title={detail.title} shortname={disqusShortname} />
+              ) : null}
             </div>
           </div>
 

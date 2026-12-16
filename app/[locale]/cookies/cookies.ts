@@ -10,19 +10,19 @@ export interface CookieEntry {
 
 const cookiesEs: CookieEntry[] = [
   {
-    name: 'theme',
-    description:
-      'Variable que se almacena en el almacenamiento local del navegador y guarda las preferencias del tema (claro u oscuro) al ser definido por el usuario',
-    persistence: 'Hasta ser eliminada por el usuario',
-    type: 'Técnica, del dominio',
-    typeSlug: 'Functional',
-  },
-  {
     name: 'cookieConsent',
     description:
       'Cookie propia que guarda las preferencias del usuario relativas al consentimiento del uso de cookies',
     persistence: '3 meses',
     type: 'Técnica, del dominio',
+    typeSlug: 'Functional',
+  },
+  {
+    name: '_GRECAPTCHA',
+    description:
+      'Cookie de Google reCAPTCHA para proteger el formulario de contacto frente a envíos automatizados y spam. Sólo se carga al visitar la página de contacto',
+    persistence: '6 meses',
+    type: 'Técnica, de terceros',
     typeSlug: 'Functional',
   },
   {
@@ -117,18 +117,18 @@ const cookiesEs: CookieEntry[] = [
 
 const cookiesEn: CookieEntry[] = [
   {
-    name: 'theme',
-    description:
-      'Value stored in the browser local storage that saves the user theme preference (light or dark) once set',
-    persistence: 'Until cleared by the user',
-    type: 'Technical, first-party',
-    typeSlug: 'Functional',
-  },
-  {
     name: 'cookieConsent',
     description: 'First-party cookie that stores the user cookie consent preferences',
     persistence: '3 months',
     type: 'Technical, first-party',
+    typeSlug: 'Functional',
+  },
+  {
+    name: '_GRECAPTCHA',
+    description:
+      'Google reCAPTCHA cookie used to protect the contact form against automated abuse and spam. Only loaded when visiting the contact page',
+    persistence: '6 months',
+    type: 'Technical, third-party',
     typeSlug: 'Functional',
   },
   {
