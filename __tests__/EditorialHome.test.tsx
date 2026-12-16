@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import EditorialHome from 'src/features/home/ui/EditorialHome';
 import type { PostMetadata } from 'types/Post';
 
@@ -49,6 +49,10 @@ const samplePosts: PostMetadata[] = [
 ];
 
 describe('EditorialHome', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('renders hero, all three editorial sections, services showcase, and periodic dispatch', () => {
     render(<EditorialHome posts={samplePosts} />);
 
@@ -79,18 +83,65 @@ describe('EditorialHome', () => {
   });
 
   it('validates and confirms periodic dispatch email submission', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ status: 'subscribed', alreadySubscribed: false }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
     const user = userEvent.setup();
     render(<EditorialHome posts={samplePosts} />);
 
     await user.click(screen.getByRole('button', { name: 'Suscribirme' }));
     expect(screen.getByRole('alert')).toHaveTextContent(/correo electrónico válido/i);
+    expect(fetchSpy).not.toHaveBeenCalled();
 
     await user.type(screen.getByPlaceholderText('tu@correo.com'), 'atelier@example.com');
     await user.click(screen.getByRole('button', { name: 'Suscribirme' }));
 
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/newsletter',
+      expect.objectContaining({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'atelier@example.com',
+          locale: 'es',
+          website: '',
+        }),
+      }),
+    );
+    expect(await screen.findByRole('status')).toHaveTextContent(
       'Suscripción confirmada. Bienvenido al taller.',
     );
+  });
+
+  it('shows rate-limit error message when /api/newsletter responds with 429', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ code: 'RATE_LIMITED' }), {
+        status: 429,
+        headers: { 'Content-Type': 'application/json', 'Retry-After': '60' },
+      }),
+    );
+    const user = userEvent.setup();
+    render(<EditorialHome posts={samplePosts} />);
+
+    await user.type(screen.getByPlaceholderText('tu@correo.com'), 'atelier@example.com');
+    await user.click(screen.getByRole('button', { name: 'Suscribirme' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/demasiados intentos/i);
+  });
+
+  it('shows network error message when /api/newsletter fetch rejects', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network down'));
+    const user = userEvent.setup();
+    render(<EditorialHome posts={samplePosts} />);
+
+    await user.type(screen.getByPlaceholderText('tu@correo.com'), 'atelier@example.com');
+    await user.click(screen.getByRole('button', { name: 'Suscribirme' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/error de conexión/i);
   });
 
   it('renders optional cover image on EditorialArticleCard when imageUrl is provided', () => {
