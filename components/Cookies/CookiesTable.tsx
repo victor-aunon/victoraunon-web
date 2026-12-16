@@ -30,29 +30,40 @@ export default function CookiesTable(props: CookiesTableProps): JSX.Element {
   const entries = getCookiesForLocale(locale);
 
   return (
-    <table className="w-full my-4">
-      <thead className="text-indigo-400 text-xl font-semibold">
-        <tr>
-          <th>{headers.cookie}</th>
-          <th>{headers.purpose}</th>
-          <th>{headers.expiry}</th>
-          <th>{headers.type}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries
-          .filter((cookie) =>
-            props.cookieType !== undefined ? cookie.typeSlug === props.cookieType : cookie.typeSlug,
-          )
-          .map((cookie) => (
-            <tr className="even:bg-gray-800" key={cookie.name}>
-              <td className="p-[0.5rem]">{cookie.name}</td>
-              <td className="p-[0.5rem]">{cookie.description}</td>
-              <td className="p-[0.5rem]">{cookie.persistence}</td>
-              <td className="p-[0.5rem]">{cookie.type}</td>
-            </tr>
-          ))}
-      </tbody>
-    </table>
+    <div className="my-6 overflow-x-auto rounded-xl border border-outline-variant/35 bg-surface-container-lowest">
+      <table className="w-full text-left border-collapse">
+        <thead className="bg-surface-container-high border-b border-outline-variant/35 font-mono text-xs uppercase tracking-wider text-primary">
+          <tr>
+            <th className="px-4 py-3 font-medium w-40">{headers.cookie}</th>
+            <th className="px-4 py-3 font-medium w-1/2 min-w-64">{headers.purpose}</th>
+            <th className="px-4 py-3 font-medium w-36">{headers.expiry}</th>
+            <th className="px-4 py-3 font-medium w-36">{headers.type}</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-outline-variant/20 font-sans text-sm text-on-surface-variant">
+          {entries
+            .filter((cookie) =>
+              props.cookieType !== undefined
+                ? cookie.typeSlug === props.cookieType
+                : cookie.typeSlug,
+            )
+            .map((cookie) => (
+              <tr
+                className="even:bg-surface-container/40 hover:bg-surface-container-high/40 transition-colors"
+                key={cookie.name}
+              >
+                <td className="px-4 py-3 align-top font-mono text-xs text-on-surface break-words">
+                  {cookie.name}
+                </td>
+                <td className="px-4 py-3 align-top leading-relaxed">{cookie.description}</td>
+                <td className="px-4 py-3 align-top font-mono text-xs leading-relaxed">
+                  {cookie.persistence}
+                </td>
+                <td className="px-4 py-3 align-top text-xs leading-relaxed">{cookie.type}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

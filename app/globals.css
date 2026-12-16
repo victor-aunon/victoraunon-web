@@ -430,3 +430,86 @@
     transition: opacity 140ms ease-out !important;
   }
 }
+
+.atelier-legal-prose {
+  color: var(--color-on-surface-variant);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.atelier-legal-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--color-on-surface);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent);
+}
+
+.atelier-legal-prose > h2:first-child {
+  margin-top: 0;
+}
+
+.atelier-legal-prose p {
+  margin-bottom: 1rem;
+  text-wrap: pretty;
+}
+
+.atelier-legal-prose strong {
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.atelier-legal-prose a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
+}
+
+.atelier-legal-prose a:hover {
+  color: var(--color-primary-fixed);
+  text-decoration: underline;
+}
+
+.atelier-legal-prose ol,
+.atelier-legal-prose ul {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.atelier-legal-prose > ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+}
+
+.atelier-legal-prose > ol > li {
+  margin-top: 1.75rem;
+}
+
+.atelier-legal-prose > ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-primary);
+}
+
+.atelier-legal-prose ul {
+  list-style-type: disc;
+}
+
+.atelier-legal-prose ol ol,
+.atelier-legal-prose ul ul {
+  list-style-type: disc;
+}
+
+.atelier-legal-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.atelier-legal-prose li::marker {
+  color: var(--color-primary-container);
+}

@@ -1,4 +1,5 @@
 import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import LegalDocumentShell from 'components/Legal/LegalDocumentShell';
 import { getDictionary } from 'src/i18n/getDictionary';
 import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
@@ -41,29 +42,33 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
 
   if (resolvedLocale === 'en') {
     return (
-      <section className="mt-8">
-        <h1 className="text-4xl pb-1.5">Legal Notice</h1>
-        <h2 className="text-2xl">INFORMATION SOCIETY SERVICES ACT (LSSI-CE)</h2>
-        <p className="max-w-[65ch] text-pretty">
+      <LegalDocumentShell
+        eyebrow="Legal Document · LSSI-CE"
+        referenceCode="POLICY N° 01"
+        title="Legal Notice"
+        subtitle="Terms of use, ownership identification, intellectual property, and liability provisions under Spanish Law 34/2002 (LSSI-CE)."
+      >
+        <h2>INFORMATION SOCIETY SERVICES ACT (LSSI-CE)</h2>
+        <p>
           <strong>{name}</strong>, owner of this website (hereinafter the &ldquo;Owner&rdquo;),
           makes this document available to users in order to comply with Spanish Law 34/2002 of July
           11 on Information Society Services and Electronic Commerce (LSSICE), and to inform all
           website users about its terms of use.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           Any person accessing this website assumes the role of user and agrees to strictly observe
           and comply with the provisions set forth herein, as well as any other applicable legal
           provisions.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           <strong>{name}</strong> reserves the right to modify any information appearing on the
           website without prior notice, publication on <strong>{website}</strong> being deemed
           sufficient notice.
         </p>
 
-        <ol className="py-4">
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Identifying Information</h2>
+        <ol>
+          <li>
+            <h2>Identifying Information</h2>
             <p>
               Owner: <strong>{holder}</strong>
             </p>
@@ -71,25 +76,25 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               Email: <strong>{email}</strong>
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Purpose</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Purpose</h2>
+            <p>
               Through this Website, we offer Users access to information about our services,
               articles, and technical projects.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Privacy and Data Processing</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Privacy and Data Processing</h2>
+            <p>
               Where personal data is required to access certain content or services, Users guarantee
               its truthfulness, accuracy, authenticity, and currency. The Owner will process such
               data in accordance with its nature and purpose under the terms set forth in our{' '}
               <strong>Privacy Policy</strong>.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Industrial and Intellectual Property</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Industrial and Intellectual Property</h2>
+            <p>
               The User acknowledges and accepts that all content displayed on the Website —
               including designs, texts, images, logos, icons, buttons, software, trade names,
               trademarks, or any other distinctive signs — is subject to Intellectual and Industrial
@@ -98,30 +103,30 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               or modify such content without prior express written authorization, except where
               explicitly permitted by open-source licenses in linked repositories.
             </p>
-            <p className="max-w-[65ch] text-pretty">
+            <p>
               Removing, evading, or manipulating copyright notices or technical protection measures
               incorporated into the content is strictly prohibited.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">User Obligations and Responsibilities</h2>
+          <li>
+            <h2>User Obligations and Responsibilities</h2>
             <p>The User agrees to:</p>
             <ol>
-              <li className="list-disc marker:text-xl ml-6">
-                <p className="max-w-[65ch] text-pretty">
+              <li>
+                <p>
                   Make appropriate and lawful use of the Website and its content in accordance with
                   applicable law, these Terms of Use, generally accepted good faith, and public
                   order.
                 </p>
               </li>
-              <li className="list-disc marker:text-xl ml-6">
-                <p className="max-w-[65ch] text-pretty">
+              <li>
+                <p>
                   Provide truthful information when completing forms on the Website and keep it
                   accurate and up to date.
                 </p>
               </li>
-              <li className="list-disc marker:text-xl ml-6">
-                <p className="max-w-[65ch] text-pretty">
+              <li>
+                <p>
                   Refrain from unauthorized or fraudulent use, introducing malware or viruses,
                   attempting to access restricted areas, scraping or imposing unreasonable loads on
                   the Website, or infringing third-party rights.
@@ -129,9 +134,9 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               </li>
             </ol>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Liability</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Liability</h2>
+            <p>
               Continuous access, uninterrupted availability, or error-free display of the Website is
               not guaranteed where prevented by circumstances beyond the Owner&rsquo;s control. The
               Owner is not liable for decisions made based on the informational or educational
@@ -139,54 +144,54 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               third-party malware, improper use of the site, or outdated browsers.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Hyperlinks</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Hyperlinks</h2>
+            <p>
               The Website may include links to third-party sites solely for user convenience. The
               Owner does not control and is not responsible for the content, products, or services
               offered on external websites.
             </p>
-            <p className="max-w-[65ch] text-pretty">
+            <p>
               Users are granted a limited, revocable, non-exclusive right to link to this Website
               provided they do not misrepresent any affiliation, frame the Website as their own, or
               link from unlawful or offensive content.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Data Protection</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Data Protection</h2>
+            <p>
               Personal data provided by Users is processed in compliance with Regulation (EU)
               2016/679 (GDPR), Spanish Organic Law 3/2018 (LOPDGDD), and LSSI-CE, as detailed in our{' '}
               <strong>Privacy Policy</strong>.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Cookies</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Cookies</h2>
+            <p>
               This Website uses technical and, subject to your consent, analytics cookies to measure
               aggregate traffic and remember preferences. You can review all details and manage your
               consent in our <strong>Cookies Policy</strong> or via your browser settings.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Warranties</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Warranties</h2>
+            <p>
               All articles, tutorials, and content on this Website are provided strictly for
               informational and educational purposes without warranties of any kind, except to the
               extent required by law.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Force Majeure</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Force Majeure</h2>
+            <p>
               The Owner shall not be liable for any inability to provide service due to force
               majeure events, including prolonged power or telecommunications outages, strikes,
               natural disasters, or governmental actions.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-2xl">
-            <h2 className="text-2xl">Governing Law and Jurisdiction</h2>
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <h2>Governing Law and Jurisdiction</h2>
+            <p>
               These Terms of Use and access to the Website are governed by Spanish law. Any dispute
               shall be submitted to the Courts and Tribunals of the Owner&rsquo;s domicile. If any
               clause is held invalid or unenforceable, the remaining provisions shall remain in full
@@ -194,35 +199,39 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             </p>
           </li>
         </ol>
-      </section>
+      </LegalDocumentShell>
     );
   }
   return (
-    <section className="mt-8">
-      <h1 className="text-4xl pb-1.5">Aviso legal</h1>
-      <h2 className="text-2xl">LEY DE LOS SERVICIOS DE LA SOCIEDAD DE LA INFORMACIÓN (LSSI)</h2>
-      <p className="max-w-[65ch] text-pretty">
+    <LegalDocumentShell
+      eyebrow="Documento Legal · LSSI-CE"
+      referenceCode="POLÍTICA N° 01"
+      title="Aviso legal"
+      subtitle="Condiciones generales de uso, datos identificativos, propiedad intelectual y régimen de responsabilidades conforme a la Ley 34/2002 (LSSI-CE)."
+    >
+      <h2>LEY DE LOS SERVICIOS DE LA SOCIEDAD DE LA INFORMACIÓN (LSSI)</h2>
+      <p>
         <strong>{name}</strong>, responsable del sitio web, en adelante Titular, pone a disposición
         de los usuarios el presente documento, con el que pretende dar cumplimiento a las
         obligaciones dispuestas en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la
         Información y del Comercio Electrónico (LSSICE), así como informar a todos los usuarios del
         sitio web respecto a cuáles son las condiciones de uso.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         Toda persona que acceda a este sitio web asume el papel de usuario, comprometiéndose a la
         observancia y cumplimiento riguroso de las disposiciones aquí dispuestas, así como a
         cualquier otra disposición legal que fuera de aplicación.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         <strong>{name}</strong> se reserva el derecho de modificar cualquier tipo de información que
         pudiera aparecer en el sitio web, sin que exista obligación de preavisar o poner en
         conocimiento de los usuarios dichas obligaciones, entendiéndose como suficiente con la
         publicación en el sitio web de <strong>{website}</strong>.
       </p>
 
-      <ol className="py-4">
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Datos identificativos</h2>
+      <ol>
+        <li>
+          <h2>Datos identificativos</h2>
           <p>
             Titular: <strong>{holder}</strong>
           </p>
@@ -230,16 +239,16 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             Correo electrónico: <strong>{email}</strong>
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Objeto</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Objeto</h2>
+          <p>
             A través del Sitio Web, les ofrecemos a los Usuarios la posibilidad de acceder a la
             información sobre nuestros servicios.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Privacidad y tratamiento de datos</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Privacidad y tratamiento de datos</h2>
+          <p>
             Cuando para el acceso a determinados contenidos o servicio sea necesario facilitar datos
             de carácter personal, los Usuarios garantizarán su veracidad, exactitud, autenticidad y
             vigencia. El Titular dará a dichos datos el tratamiento automatizado que corresponda en
@@ -247,9 +256,9 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             <strong>Política de Privacidad</strong>.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Propiedad industrial e intelectual</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Propiedad industrial e intelectual</h2>
+          <p>
             El Usuario reconoce y acepta que todos los contenidos que se muestran en el Sitio Web y
             en especial, diseños, textos, imágenes, logos, iconos, botones, software, nombres
             comerciales, marcas, o cualesquiera otros signos susceptibles de utilización industrial
@@ -271,7 +280,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             específicamente otorgada a tal efecto por el Titular o el tercero titular de los
             derechos afectados.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Los contenidos, textos, fotografías, diseños, logotipos, imágenes, programas de
             ordenador, códigos fuente y, en general, cualquier creación intelectual existente en
             este Sitio Web, así como el propio Sitio Web en su conjunto, como obra artística
@@ -285,7 +294,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             información, en ninguna forma ni en ningún medio, a menos que se cuente con la
             autorización previa, por escrito, de la citada Entidad.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Asimismo, queda prohibido suprimir, eludir y/o manipular el «copyright» así como los
             dispositivos técnicos de protección, o cualesquiera mecanismos de información que
             pudieren contener los contenidos. El Usuario de este Sitio Web se compromete a respetar
@@ -295,26 +304,26 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             industrial.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Obligaciones y responsabilidades del usuario del Sitio Web</h2>
+        <li>
+          <h2>Obligaciones y responsabilidades del usuario del Sitio Web</h2>
           <p>El Usuario se compromete a:</p>
           <ol>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Hacer un uso adecuado y lícito del Sitio Web, así como de los contenidos y
                 servicios, de conformidad con: (i) la legislación aplicable en cada momento; (ii)
                 las Condiciones Generales de Uso del Sitio Web; (iii) la moral y buenas costumbres
                 generalmente aceptadas y (iv) el orden público.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Proveerse de todos los medios y requerimientos técnicos que se precisen para acceder
                 al Sitio Web.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Facilitar información veraz al cumplimentar con sus datos de carácter personal los
                 formularios contenidos en el Sitio Web y a mantenerlos actualizados en todo momento
                 de forma que responda, en cada momento, a la situación real del Usuario. El Usuario
@@ -328,8 +337,8 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             abstenerse de:
           </p>
           <ol>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Hacer un uso no autorizado o fraudulento del Sitio Web y/o de los contenidos con
                 fines o efectos ilícitos, prohibidos en las presentes Condiciones Generales de Uso,
                 lesivos de los derechos e intereses de terceros, o que de cualquier forma puedan
@@ -338,49 +347,49 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
                 cualquier equipo informático.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Acceder o intentar acceder a recursos o áreas restringidas del Sitio Web, sin
                 cumplir las condiciones exigidas para dicho acceso.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Provocar daños en los sistemas físicos o lógicos del Sitio Web, de sus proveedores o
                 de terceros.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Introducir o difundir en la red virus informáticos o cualesquiera otros sistemas
                 físicos o lógicos que sean susceptibles de provocar daños en los sistemas físicos o
                 lógicos del Titular, proveedores o de terceros.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Intentar acceder, utilizar y/o manipular los datos del Titular, terceros proveedores
                 y otros Usuarios.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Reproducir o copiar, distribuir, permitir el acceso del público a través de
                 cualquier modalidad de comunicación pública, transformar o modificar los contenidos,
                 a menos que se cuente con la autorización del titular de los correspondientes
                 derechos o ello resulte legalmente permitido.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Suprimir, ocultar o manipular las notas sobre derechos de propiedad intelectual o
                 industrial y demás datos identificativos de los derechos del Titular o de terceros
                 incorporados a los contenidos, así como los dispositivos técnicos de protección o
                 cualesquiera mecanismos de información que puedan insertarse en los contenidos.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Obtener e intentar obtener los contenidos empleando para ello medios o
                 procedimientos distintos de los que, según los casos, se hayan puesto a su
                 disposición a este efecto o se hayan indicado expresamente en las páginas web donde
@@ -389,8 +398,8 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
                 contenidos.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 En particular, y a título meramente indicativo y no exhaustivo, el Usuario se
                 compromete a no transmitir, difundir o poner a disposición de terceros
                 informaciones, datos, contenidos, mensajes, gráficos, dibujos, archivos de sonido
@@ -398,63 +407,61 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
                 material que:
               </p>
               <ul>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     De cualquier forma, sea contrario, menosprecie o atente contra los derechos
                     fundamentales y las libertades públicas reconocidas constitucionalmente, en los
                     Tratados Internacionales y en el resto de la legislación vigente.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Induzca, incite o promueva actuaciones delictivas, denigratorias, difamatorias,
                     violentas o, en general, contrarias a la ley, a la moral, a las buenas
                     costumbres generalmente aceptadas o al orden público.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Induzca, incite o promueva actuaciones, actitudes o pensamientos
                     discriminatorios por razón de sexo, raza, religión, creencias, edad o condición.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Incorpore, ponga a disposición o permita acceder a productos, elementos,
                     mensajes y/o servicios delictivos, violentos, ofensivos, nocivos, degradantes o,
                     en general, contrarios a la ley, a la moral y a las buenas costumbres
                     generalmente aceptadas o al orden público.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
-                    Induzca o pueda inducir a un estado inaceptable de ansiedad o temor.
-                  </p>
+                <li>
+                  <p>Induzca o pueda inducir a un estado inaceptable de ansiedad o temor.</p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Induzca o incite a involucrarse en prácticas peligrosas, de riesgo o nocivas
                     para la salud y el equilibrio psíquico.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Se encuentra protegido por la legislación en materia de protección intelectual o
                     industrial perteneciente al Titular o a terceros sin que haya sido autorizado el
                     uso que se pretenda realizar.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Sea contrario al honor, a la intimidad personal y familiar o a la propia imagen
                     de las personas.
                   </p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
+                <li>
                   <p>Constituya cualquier tipo de publicidad.</p>
                 </li>
-                <li className="list-disc marker:text-xl ml-6">
-                  <p className="max-w-[65ch] text-pretty">
+                <li>
+                  <p>
                     Incluya cualquier tipo de virus o programa que impida el normal funcionamiento
                     del Sitio Web.
                   </p>
@@ -462,7 +469,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               </ul>
             </li>
           </ol>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Si para acceder a algunos de los servicios y/o contenidos del Sitio Web, se le
             proporcionara una contraseña, se obliga a usarla de manera diligente, manteniéndola en
             todo momento en secreto. En consecuencia, será responsable de su adecuada custodia y
@@ -480,48 +487,48 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             incumplimiento pudieran derivarse para el Titular.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Responsabilidades</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Responsabilidades</h2>
+          <p>
             No se garantiza el acceso continuado, ni la correcta visualización, descarga o utilidad
             de los elementos e informaciones contenidas en la web que puedan verse impedidos,
             dificultados o interrumpidos por factores o circunstancias que están fuera de su
             control. No se hace responsable de las decisiones que pudieran adoptarse como
             consecuencia del acceso a los contenidos o informaciones ofrecidas.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Se podrá interrumpir el servicio, o resolver de modo inmediato la relación con el
             Usuario, si se detecta que un uso de su Sitio Web, o de cualquiera de los servicios
             ofertados en el mismo, es contrario a las presentes Condiciones Generales de Uso. El
             Titular no se hace responsable por daños, perjuicios, pérdidas, reclamaciones o gastos
             derivados del uso del Sitio Web.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Únicamente será responsable de eliminar, lo antes posible, los contenidos que puedan
             generar tales perjuicios, siempre que así se notifique. En especial no seremos
             responsables de los perjuicios que se pudieran derivar, entre otros, de:
           </p>
           <ol>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Interferencias, interrupciones, fallos, omisiones, averías telefónicas, retrasos,
                 bloqueos o desconexiones en el funcionamiento del sistema electrónico, motivadas por
                 deficiencias, sobrecargas y errores en las líneas y redes de telecomunicaciones, o
                 por cualquier otra causa ajena al control del Titular.{' '}
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Intromisiones ilegítimas mediante el uso de programas malignos de cualquier tipo y a
                 través de cualquier medio de comunicación, tales como virus informáticos o
                 cualesquiera otros.
               </p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
+            <li>
               <p>Abuso indebido o inadecuado del Sitio Web.</p>
             </li>
-            <li className="list-disc marker:text-xl ml-6">
-              <p className="max-w-[65ch] text-pretty">
+            <li>
+              <p>
                 Errores de seguridad o navegación producidos por un mal funcionamiento del navegador
                 o por el uso de versiones no actualizadas del mismo. El administrador del Sitio web
                 se reservan el derecho de retirar, total o parcialmente, cualquier contenido o
@@ -529,7 +536,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
               </p>
             </li>
           </ol>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             El Titular declina cualquier responsabilidad por los daños y perjuicios de toda
             naturaleza que pudieran deberse a la mala utilización de los servicios de libre
             disposición y uso por parte de los Usuarios de Sitio Web. Asimismo, queda exonerado de
@@ -539,7 +546,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             daños y perjuicios por un uso ilícito o incorrecto de dichos servicios, podrá ser el
             Usuario reclamado por los daños o perjuicios causados.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Usted mantendrá al Titular indemne frente a cualesquiera daños y perjuicios que se
             deriven de reclamaciones, acciones o demandas de terceros como consecuencia de su acceso
             o uso del Sitio Web. Asimismo, usted se obliga a indemnizar frente a cualesquiera daños
@@ -549,14 +556,14 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             del Sitio Web.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Hipervínculos</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Hipervínculos</h2>
+          <p>
             El Usuario se obliga a no reproducir de ningún modo, ni siquiera mediante un hiperenlace
             o hipervínculo, el Sitio Web, así como ninguno de sus contenidos, salvo autorización
             expresa y por escrito del responsable del fichero.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             El Sitio Web puede incluir enlaces a otros sitios web, gestionados por terceros, con
             objeto de facilitar el acceso del Usuario a la información de empresas colaboradoras y/o
             patrocinadoras. Conforme con ello, el Titular no se responsabiliza del contenido de
@@ -564,7 +571,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             servicios y/o información que se puedan ofrecer a terceros a través de los enlaces de
             terceros.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Se concede al Usuario un derecho limitado, revocable y no exclusivo a crear enlaces a la
             página principal del Sitio Web exclusivamente para uso privado y no comercial. Los
             sitios web que incluyan enlace a nuestro Sitio Web (i) no podrán falsear su relación ni
@@ -580,15 +587,15 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             momento, que elimine cualquier enlace al Sitio Web, después de lo cual deberá proceder
             de inmediato a su eliminación.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             El Titular del Sitio Web no puede controlar la información, contenidos, productos o
             servicios facilitados por otros sitios web que tengan establecidos enlaces con destino
             al Sitio Web.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Protección de datos</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Protección de datos</h2>
+          <p>
             Para utilizar algunos de los Servicios, el Usuario debe proporcionar previamente ciertos
             datos de carácter personal. El Titular tratará de manera automatizada estos datos y
             aplicará las correspondientes medidas de seguridad, todo ello en cumplimiento del RGPD,
@@ -598,18 +605,18 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             .
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Cookies</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Cookies</h2>
+          <p>
             El Titular se reserva el derecho de utilizar la tecnología “cookie” en el Sitio Web, a
             fin de reconocerlo como Usuario frecuente y personalizar el uso que realice del Sitio
             Web mediante la preselección de su idioma, o contenidos más deseados o específicos.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Las cookies recopilan la dirección IP del usuario siendo Google el responsable del
             tratamiento de esta información.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Las cookies son ficheros enviados a un navegador, por medio de un servidor Web, para
             registrar la navegación del Usuario en el Sitio Web, cuando el Usuario permita su
             recepción. Si usted lo desea puede configurar su navegador para ser avisado en pantalla
@@ -617,7 +624,7 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             Por favor consulte las instrucciones y manuales de su navegador para ampliar esta
             información.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             Gracias a las cookies, resulta posible que se pueda reconocer el navegador del ordenador
             utilizado por el Usuario con la finalidad de facilitar contenidos y ofrecer las
             preferencias de navegación u publicitarias que el Usuario, a los perfiles demográficos
@@ -625,9 +632,9 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             progreso y número de entradas.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Declaraciones y garantías</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Declaraciones y garantías</h2>
+          <p>
             En general, los contenidos y servicios ofrecidos en el Sitio Web tienen carácter
             meramente informativo. Por consiguiente, al ofrecerlos, no se otorga garantía ni
             declaración alguna en relación con los contenidos y servicios ofrecidos en el Sitio web,
@@ -636,9 +643,9 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             tales declaraciones y garantías.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Fuerza mayor</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Fuerza mayor</h2>
+          <p>
             El Titular no será responsable en todo en caso de imposibilidad de prestar servicio, si
             ésta se debe a interrupciones prolongadas del suministro eléctrico, líneas de
             telecomunicaciones, conflictos sociales, huelgas, rebelión, explosiones, inundaciones,
@@ -646,14 +653,14 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
             caso fortuito.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-2xl">
-          <h2 className="text-2xl">Resolución de controversias. Ley aplicable y jurisdicción</h2>
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <h2>Resolución de controversias. Ley aplicable y jurisdicción</h2>
+          <p>
             Las presentes Condiciones Generales de Uso, así como el uso del Sitio Web, se regirán
             por la legislación española. Para la resolución de cualquier controversia las partes se
             someterán a los Juzgados y Tribunales del domicilio social del Titular del Sitio Web.
           </p>
-          <p className="max-w-[65ch] text-pretty">
+          <p>
             En el supuesto de que cualquier estipulación de las presentes Condiciones Generales de
             Uso resultara inexigible o nula en virtud de la legislación aplicable o como
             consecuencia de una resolución judicial o administrativa, dicha inexigibilidad o nulidad
@@ -664,6 +671,6 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
           </p>
         </li>
       </ol>
-    </section>
+    </LegalDocumentShell>
   );
 }

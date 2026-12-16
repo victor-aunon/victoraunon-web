@@ -1,49 +1,55 @@
 'use client';
+
 import { siteConfig } from 'app/commonMetadata';
-import useCookieConsent from 'hooks/useCookieConsent';
 import { CookiesTable } from 'components/Cookies';
+import LegalDocumentShell from 'components/Legal/LegalDocumentShell';
+import useCookieConsent from 'hooks/useCookieConsent';
 import { useI18n } from 'src/i18n/I18nProvider';
 
 import type { JSX } from 'react';
+
+const REVOKE_BTN_CLASS =
+  'atelier-pressable mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/50 text-primary hover:bg-surface-bright hover:border-primary/40 font-mono text-xs tracking-wide transition-colors cursor-pointer';
 
 export default function Cookies(): JSX.Element {
   const { name } = siteConfig;
   const { locale } = useI18n();
   const { denyConsent } = useCookieConsent();
 
-  const btnSecondary =
-    'my-2 bg-zinc-950 text-indigo-400 border border-indigo-600 rounded-md px-3 py-1.5 font-semibold text-base hover:text-indigo-300 active:scale-95 transition-all';
-
   if (locale === 'en') {
     return (
-      <section className="mt-8">
-        <h1 className="text-4xl pb-1.5">Cookies Policy</h1>
-        <p className="max-w-[65ch] text-pretty">
+      <LegalDocumentShell
+        eyebrow="Transparency · Cookies"
+        referenceCode="POLICY N° 03"
+        title="Cookies Policy"
+        subtitle="Clear information about the technical and analytics cookies used on this website and how to manage or revoke your consent."
+      >
+        <p>
           On <strong>{name}</strong> we use cookies or other files with similar functionality
           (hereinafter, &ldquo;cookies&rdquo;) to understand how you use our services and improve
           them. <strong>{name}</strong> is responsible for these cookies and for processing the data
           obtained through them, whether first-party or third-party, deciding on the purpose,
           content, and use of the collected information.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           The purpose of this policy is to inform you clearly and in detail about what a cookie is,
           what it is used for, what types of cookies we use, and how you can configure or disable
           them.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           A cookie is a small text file stored in your browser when you visit our website that
           records information about your browsing session. Some cookies are essential for the proper
           functioning of websites — such as technical or user-interface customization cookies —
           whereas others, like analytics or behavioral advertising cookies, require us to inform you
           and obtain your consent before using them.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           Below, so that you can give fully informed consent, we explain what each category of
           cookie consists of and its purpose:
         </p>
-        <ul className="py-4">
-          <li className="list-[square] ml-6 marker:text-1xl">
-            <p className="max-w-[65ch] text-pretty">
+        <ul>
+          <li>
+            <p>
               <strong>Technical cookies</strong> allow users to browse a website, platform, or
               application and use its different options or services — including site management and
               operation, identifying sessions, accessing restricted areas, or managing security. The
@@ -51,8 +57,8 @@ export default function Cookies(): JSX.Element {
               essential and do not require your consent.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <p>
               <strong>Preference or customization cookies</strong> allow the website to remember
               information that changes the way the site behaves or looks so that users access the
               service with specific features (such as language, search result counts, or region).
@@ -60,135 +66,139 @@ export default function Cookies(): JSX.Element {
               service and do not require prior consent.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <p>
               <strong>Analytics or measurement cookies</strong> help us understand how visitors
               interact with the website and perform statistical analysis of how users use our
               services. The information collected is used to measure site activity and introduce
               improvements to the products and services offered.
             </p>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
-            <p className="max-w-[65ch] text-pretty">
+          <li>
+            <p>
               <strong>Marketing or behavioral advertising cookies</strong> store information about
               user behavior obtained through continuous observation of browsing habits, enabling the
               creation of a specific profile to display relevant advertisements.
             </p>
           </li>
         </ul>
-        <p className="max-w-[65ch] text-pretty">
+
+        <h2>Cookie Declaration</h2>
+        <p>
           <strong>{name}</strong> uses first-party and third-party technical, customization, and
           analytics cookies for the purposes detailed in the following cookie declaration:
         </p>
         <CookiesTable />
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           For analytics cookies we require your consent, which you can provide by clicking the
           &ldquo;Accept all&rdquo; button in the information banner displayed when visiting our
           website.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           If you disable cookies, you will still be able to access the website, though browsing may
           not be optimal and some services might not work properly.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+        <p>
           If in the future <strong>{name}</strong> uses cookie types other than those listed in this
           Cookies Policy to provide new services or comply with new legal requirements, we will
           notify you.
         </p>
-        <p className="max-w-[65ch] text-pretty">
+
+        <h2>Browser Configuration</h2>
+        <p>
           You can allow, block, or delete cookies installed on your device through your browser
           settings. The following links provide instructions on how to configure or disable cookies
           in the main browsers:
         </p>
         <ul>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Firefox: Settings &gt; Privacy &amp; Security &gt; Cookies and Site Data
             </a>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Microsoft Edge: Settings and more &gt; Settings &gt; Privacy, search, and services
             </a>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.google.com/accounts/answer/61416?hl=en"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Google Chrome: Settings &gt; Privacy and security &gt; Cookies and other site data
             </a>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.apple.com/en-us/guide/safari/sfri11471/mac"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Safari: Safari &gt; Settings &gt; Privacy
             </a>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DAndroid&hl=en"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Chrome for Android: Settings &gt; Site settings &gt; Cookies
             </a>
           </li>
-          <li className="list-[square] ml-6 marker:text-1xl">
+          <li>
             <a
               href="https://support.apple.com/en-us/HT201265"
               target="_blank"
               rel="noreferrer noopener nofollow"
-              className="font-semibold hover:underline"
             >
               Safari for iOS: Settings &gt; Safari &gt; Advanced &gt; Website Data
             </a>
           </li>
         </ul>
-        <p className="max-w-[65ch] text-pretty">
+
+        <h2>Manage Preferences</h2>
+        <p>
           You can manage or revoke your cookie preferences on this website by clicking the button
           below:
         </p>
-        <button className={btnSecondary} onClick={denyConsent}>
+        <button type="button" className={REVOKE_BTN_CLASS} onClick={denyConsent}>
           Revoke consent
         </button>
-      </section>
+      </LegalDocumentShell>
     );
   }
 
   return (
-    <section className="mt-8">
-      <h1 className="text-4xl pb-1.5">Política de cookies</h1>
-      <p className="max-w-[65ch] text-pretty">
+    <LegalDocumentShell
+      eyebrow="Transparencia · Cookies"
+      referenceCode="POLÍTICA N° 03"
+      title="Política de cookies"
+      subtitle="Información detallada sobre las cookies técnicas y de análisis utilizadas en este sitio web y cómo configurar o revocar tu consentimiento."
+    >
+      <p>
         En <strong>{name}</strong> utilizamos las cookies u otros archivos de funcionalidad similar
-        (en adelante, “cookies”) para saber cómo utilizas nuestros servicios y poder mejorarlos.
+        (en adelante, “cookies”) para saber cómo utilizas nuestros servicios y poder mejorarlos.{' '}
         <strong>{name}</strong> es responsable de las cookies y del tratamiento de los datos
         obtenidos a través de estas, ya sean propias o de terceros, decidiendo sobre la finalidad,
         contenido y uso del tratamiento de la información recabada.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         El objetivo de esta política es informarle de manera clara y detallada de qué es una cookie,
         cuál es su finalidad, qué tipo de cookies utilizamos y cómo configurarlas o en su caso
         deshabilitarlas.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         Una cookie es un pequeño archivo de texto que se almacena en su navegador cuando visita
         nuestra página web y que guarda información sobre la navegación que realiza. Algunas cookies
         resultan esenciales para el buen funcionamiento de las páginas web, como es el caso de las
@@ -196,14 +206,14 @@ export default function Cookies(): JSX.Element {
         cookies de análisis o las de publicidad comportamental, requieren que le informemos y
         recabar su consentimiento para ser utilizadas por nuestra parte.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         A continuación, y con el objetivo de que pueda prestar un consentimiento plenamente
         informado, le detallamos la información de en qué consiste y cuál es la finalidad de cada
         tipo de cookie.
       </p>
-      <ul className="py-4">
-        <li className="list-[square] ml-6 marker:text-1xl">
-          <p className="max-w-[65ch] text-pretty">
+      <ul>
+        <li>
+          <p>
             Las <strong>Cookies técnicas</strong> son aquellas que permiten al usuario la navegación
             a través de una página web, plataforma o aplicación y la utilización de las diferentes
             opciones o servicios que en ella existan, incluyendo la gestión y operativa de la página
@@ -214,8 +224,8 @@ export default function Cookies(): JSX.Element {
             requieren su consentimiento.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <p>
             Las <strong>Cookies de preferencias o personalización</strong> permiten a la página web
             recordar información que cambia la forma en que la página se comporta o el aspecto que
             tiene de modo que el usuario acceda al servicio con determinadas características que
@@ -228,8 +238,8 @@ export default function Cookies(): JSX.Element {
             requieren su consentimiento.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
-          <p className="max-w-[65ch] text-pretty">
+        <li>
+          <p>
             Las <strong>Cookies de análisis o medición</strong> son aquellas que permiten comprender
             cómo interactúan los visitantes con las páginas web y así realizar el análisis
             estadístico del uso que hacen los usuarios de la web de los servicios prestados. La
@@ -238,9 +248,9 @@ export default function Cookies(): JSX.Element {
             el responsable.
           </p>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
-          <p className="max-w-[65ch] text-pretty">
-            Las <strong>Cookies de márketing o publicidad comportamental </strong> almacenan
+        <li>
+          <p>
+            Las <strong>Cookies de márketing o publicidad comportamental</strong> almacenan
             información del comportamiento de los usuarios obtenida a través de la observación
             continuada de sus hábitos de navegación, lo que permite desarrollar un perfil específico
             para mostrar anuncios relevantes y atractivos para el usuario individual, y por lo
@@ -248,27 +258,31 @@ export default function Cookies(): JSX.Element {
           </p>
         </li>
       </ul>
-      <p className="max-w-[65ch] text-pretty">
+
+      <h2>Declaración de cookies</h2>
+      <p>
         <strong>{name}</strong> está utilizando cookies propias y de terceros de tipo técnicas,
-        personalización, análisis, para las finalidades que a continuación se exponen en la
+        personalización y análisis, para las finalidades que a continuación se exponen en la
         siguiente declaración de cookies:
       </p>
       <CookiesTable />
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         Para las cookies de análisis necesitamos su consentimiento que podremos obtener si pulsa en
-        el botón “Acepto” en el mensaje de información que se muestra al acceder a nuestra página
-        web.
+        el botón “Aceptar todas” en el mensaje de información que se muestra al acceder a nuestra
+        página web.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         Si desactiva las cookies, podrá seguir accediendo a la web pero puede que la navegación por
         esta no sea óptima y alguno de los servicios ofrecidos no funcionen correctamente.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+      <p>
         Si en un futuro <strong>{name}</strong> llegara a utilizar tipos de cookies diferentes a las
         contempladas en esta Política de Cookies para prestar nuevos servicios o fuera necesario
         adaptarla a nuevas exigencias legislativas, se lo notificaremos.
       </p>
-      <p className="max-w-[65ch] text-pretty">
+
+      <h2>Configuración en navegadores</h2>
+      <p>
         Puede permitir, bloquear o eliminar las cookies instaladas en su dispositivo a través del
         menú de configuración de su navegador de internet, pudiendo configurarlo para que bloquee
         las cookies o alerte al usuario cuando un servidor quiera guardarla. Los siguientes enlaces
@@ -277,86 +291,79 @@ export default function Cookies(): JSX.Element {
         acepta o no el uso de cookies.
       </p>
       <ul>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.mozilla.org/es/kb/proteccion-antirrastreo-mejorada-en-firefox-para-e"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
-            Firefox: menú Ajustes &gt; Privacidad & Seguridad &gt; Cookies y datos del sitio
+            Firefox: menú Ajustes &gt; Privacidad &amp; Seguridad &gt; Cookies y datos del sitio
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.microsoft.com/es-es/help/4468242/microsoft-edge-browsing-data-and-privacy-microsoft-privacy"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Microsoft Edge: menú Configuración y más &gt; Configuración &gt; Privacidad, búsqueda y
             servicios
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.google.com/accounts/answer/61416?hl=es"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Google Chrome: menú Ajustes &gt; Configuración &gt; Seguridad y privacidad
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.microsoft.com/es-es/help/17442/windows-internet-explorer-delete-manage-cookies"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Microsoft Internet Explorer: menú Herramientas &gt; Opciones de Internet &gt; Privacidad
             &gt; Configuración
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.apple.com/es-es/guide/safari/sfri11471/mac"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Safari: Safari &gt; Preferencias &gt; Privacidad
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DAndroid&hl=es-419"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Chrome para Android: menú Ajustes &gt; Configuración &gt; Configuración de sitios web
             &gt; Cookies
           </a>
         </li>
-        <li className="list-[square] ml-6 marker:text-1xl">
+        <li>
           <a
             href="https://support.apple.com/es-es/HT201265"
             target="_blank"
             rel="noreferrer noopener nofollow"
-            className="font-semibold hover:underline"
           >
             Safari para iOS: menú Ajustes &gt; Safari &gt; Avanzado &gt; Datos de sitios web
           </a>
         </li>
       </ul>
-      <p className="max-w-[65ch] text-pretty">
-        Puede gestionar sus preferencias de cookies en esta web pulsando el siguiente botón
-      </p>
-      <button className={btnSecondary} onClick={denyConsent}>
+
+      <h2>Gestión de preferencias</h2>
+      <p>Puede gestionar sus preferencias de cookies en esta web pulsando el siguiente botón:</p>
+      <button type="button" className={REVOKE_BTN_CLASS} onClick={denyConsent}>
         Revocar consentimiento
       </button>
-    </section>
+    </LegalDocumentShell>
   );
 }
