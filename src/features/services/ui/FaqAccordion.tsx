@@ -2,6 +2,7 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useState, type JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 import type { FaqEntry } from '../domain/servicesTypes';
 
 interface FaqAccordionProps {
@@ -9,6 +10,8 @@ interface FaqAccordionProps {
 }
 
 export default function FaqAccordion({ faqs }: FaqAccordionProps): JSX.Element {
+  const { locale } = useI18n();
+  const isEn = locale === 'en';
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(
     () => new Set(faqs.filter((faq) => faq.defaultOpen).map((faq) => faq.id)),
   );
@@ -32,13 +35,13 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps): JSX.Element {
     >
       <div className="flex flex-col gap-2">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          05 / Claridad Operativa
+          {isEn ? '05 / Operational Clarity' : '05 / Claridad Operativa'}
         </p>
         <h2
           id="claridad-operativa-heading"
           className="font-serif text-3xl sm:text-4xl text-on-surface font-normal"
         >
-          Preguntas Frecuentes
+          {isEn ? 'Frequently Asked Questions' : 'Preguntas Frecuentes'}
         </h2>
       </div>
 

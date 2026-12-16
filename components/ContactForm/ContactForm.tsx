@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import ReCAPTCHA from 'react-google-recaptcha';
 import useFormValidation from 'hooks/useFormValidation';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 import type { JSX } from 'react';
 
@@ -16,6 +17,8 @@ const labelClass =
   'absolute left-3 top-1 text-zinc-400 text-sm rounded bg-zinc-900 px-1 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-base peer-focus:top-1 peer-focus:text-sm peer-not-placeholder-shown:top-1 peer-not-placeholder-shown:text-sm';
 
 export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormProps): JSX.Element {
+  const { locale, pathFor } = useI18n();
+  const isEn = locale === 'en';
   const { message, handleSubmit, verifyCaptcha } = useFormValidation(formId);
 
   return (
@@ -34,7 +37,7 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
             className={inputClass}
           />
           <label htmlFor="name" className={labelClass}>
-            Tu nombre
+            {isEn ? 'Your name' : 'Tu nombre'}
           </label>
         </div>
         <div className="w-full my-4 flex flex-col relative">
@@ -47,7 +50,7 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
             className={inputClass}
           />
           <label htmlFor="email" className={labelClass}>
-            Tu email
+            {isEn ? 'Your email' : 'Tu email'}
           </label>
         </div>
         <div className="w-full my-4 flex flex-col relative">
@@ -61,18 +64,18 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
             className="border border-zinc-600 rounded-xl px-3 py-2 font-sans text-base text-zinc-100 bg-zinc-900 w-full resize-y focus:outline-none focus:border-indigo-500 transition-colors placeholder-transparent peer"
           />
           <label htmlFor="message" className={labelClass}>
-            Cuéntame
+            {isEn ? 'Tell me more' : 'Cuéntame'}
           </label>
         </div>
         <div className="flex flex-row-reverse items-center justify-start gap-3 w-full my-2">
           <label htmlFor="privacy">
-            Sí, he leído y acepto la{' '}
+            {isEn ? 'Yes, I have read and accept the ' : 'Sí, he leído y acepto la '}
             <Link
               target="_blank"
-              href="/privacy"
+              href={pathFor('privacy')}
               className="text-indigo-400 font-bold hover:underline"
             >
-              Política de privacidad
+              {isEn ? 'Privacy Policy' : 'Política de privacidad'}
             </Link>
           </label>
           <input
@@ -89,7 +92,9 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
             <ReCAPTCHA sitekey={reCaptchaSiteKey} onChange={verifyCaptcha} />
           ) : (
             <p role="status" className="text-sm text-zinc-400">
-              reCAPTCHA no configurado (define REACT_APP_RECAPTCHA_SITE_KEY en .env.local).
+              {isEn
+                ? 'reCAPTCHA is not configured (set REACT_APP_RECAPTCHA_SITE_KEY in .env.local).'
+                : 'reCAPTCHA no configurado (define REACT_APP_RECAPTCHA_SITE_KEY en .env.local).'}
             </p>
           )}
           <p>{message}</p>
@@ -97,7 +102,7 @@ export default function ContactForm({ formId, reCaptchaSiteKey }: ContactFormPro
         <div className="w-full my-4 flex flex-col items-center">
           <input
             type="submit"
-            value="Enviar"
+            value={isEn ? 'Send' : 'Enviar'}
             className="w-1/2 max-w-[300px] my-4 py-2 text-zinc-100 font-semibold text-xl border-2 border-zinc-600 rounded-xl bg-transparent cursor-pointer hover:text-indigo-400 hover:border-indigo-400 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 transition-all"
           />
         </div>

@@ -1,7 +1,16 @@
 import { getServicesView } from 'src/features/services/application/getServicesView';
 import type { GetServicesViewResult } from 'src/features/services/application/servicesRepository';
-import { staticServicesRepository } from 'src/features/services/infrastructure/staticServicesRepository';
+import {
+  createStaticServicesRepository,
+  staticServicesRepository,
+} from 'src/features/services/infrastructure/staticServicesRepository';
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 
-export async function loadServicesView(): Promise<GetServicesViewResult> {
-  return getServicesView(staticServicesRepository);
+const enServicesRepository = createStaticServicesRepository(undefined, 'en');
+
+export async function loadServicesView(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<GetServicesViewResult> {
+  const repository = locale === 'en' ? enServicesRepository : staticServicesRepository;
+  return getServicesView(repository);
 }

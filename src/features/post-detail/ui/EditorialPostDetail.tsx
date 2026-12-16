@@ -1,4 +1,7 @@
+import { Globe } from 'lucide-react';
 import type { JSX } from 'react';
+import { getDictionary } from 'src/i18n/getDictionary';
+import { DEFAULT_LOCALE } from 'src/i18n/types';
 import type { Post } from 'types/Post';
 import { generateHeaderGradient } from '../domain/headerGradient';
 import type { EditorialPostDetail as EditorialPostDetailModel } from '../domain/postDetailTypes';
@@ -21,6 +24,8 @@ export default function EditorialPostDetail({
 }: EditorialPostDetailProps): JSX.Element {
   const hasSidebar = detail.toc.length > 0 || Boolean(detail.repository);
   const headerGradient = generateHeaderGradient(detail.slug);
+  const uiLocale = detail.isFallbackLocale ? 'en' : (detail.locale ?? DEFAULT_LOCALE);
+  const dict = getDictionary(uiLocale);
 
   return (
     <div className="min-h-screen pb-24 overflow-x-clip">
@@ -32,11 +37,21 @@ export default function EditorialPostDetail({
           className="pt-24 px-5 md:px-12 border-b border-outline-variant/35"
         >
           <div className="max-w-6xl mx-auto">
-            <PostHeader detail={detail} />
+            <PostHeader detail={detail} locale={uiLocale} />
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto px-5 md:px-12">
+          {detail.isFallbackLocale ? (
+            <div
+              role="note"
+              className="mt-8 flex items-center gap-2.5 rounded-xl border border-outline-variant/40 bg-surface-container-low px-4 py-3 font-mono text-xs text-on-surface-variant"
+            >
+              <Globe className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <span>{dict.postDetail.fallbackNotice}</span>
+            </div>
+          ) : null}
+
           <ArchitectureVisual
             diagram={detail.architectureDiagram}
             coverImage={detail.coverImage}
@@ -52,7 +67,11 @@ export default function EditorialPostDetail({
           >
             {hasSidebar ? (
               <div className="lg:col-span-3 min-w-0">
-                <PostSidebarToc entries={detail.toc} repository={detail.repository} />
+                <PostSidebarToc
+                  entries={detail.toc}
+                  repository={detail.repository}
+                  locale={uiLocale}
+                />
               </div>
             ) : null}
 
@@ -65,8 +84,8 @@ export default function EditorialPostDetail({
             </div>
           </div>
 
-          <RecommendedReadings articles={detail.recommendedArticles} />
-          <ConsultancyCta />
+          <RecommendedReadings articles={detail.recommendedArticles} locale={uiLocale} />
+          <ConsultancyCta locale={uiLocale} />
         </div>
       </article>
     </div>

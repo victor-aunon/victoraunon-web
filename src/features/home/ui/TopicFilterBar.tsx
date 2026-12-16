@@ -3,9 +3,10 @@
 import { motion, MotionConfig } from 'framer-motion';
 import type { JSX } from 'react';
 import {
-  EDITORIAL_FILTERS,
+  getEditorialFilters,
   type EditorialFilter,
 } from 'src/features/home/domain/editorialCategory';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 interface TopicFilterBarProps {
   activeFilter: EditorialFilter;
@@ -23,14 +24,17 @@ export default function TopicFilterBar({
   activeFilter,
   onSelectFilter,
 }: TopicFilterBarProps): JSX.Element {
+  const { locale, t } = useI18n();
+  const filters = getEditorialFilters(locale);
+
   return (
     <MotionConfig reducedMotion="user">
       <div
         role="group"
-        aria-label="Filtrar artículos por categoría"
+        aria-label={t.home.filterAriaLabel}
         className="flex flex-wrap items-center gap-2 pt-2 pb-4"
       >
-        {EDITORIAL_FILTERS.map((filter) => {
+        {filters.map((filter) => {
           const isActive = activeFilter === filter.id;
           return (
             <button

@@ -1,8 +1,19 @@
 import Link from 'next/link';
-
 import type { JSX } from 'react';
+import { getDictionary } from 'src/i18n/getDictionary';
+import { getLocalizedPath } from 'src/i18n/routing';
+import { DEFAULT_LOCALE, type Dictionary, type Locale } from 'src/i18n/types';
 
-export default function Footer(): JSX.Element {
+interface FooterProps {
+  readonly locale?: Locale;
+  readonly dictionary?: Dictionary;
+}
+
+export default function Footer({
+  locale = DEFAULT_LOCALE,
+  dictionary,
+}: FooterProps = {}): JSX.Element {
+  const t = dictionary ?? getDictionary(locale);
   const year = new Date().getFullYear();
 
   return (
@@ -10,13 +21,15 @@ export default function Footer(): JSX.Element {
       <div className="max-w-6xl mx-auto px-5 md:px-12 flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-col gap-1.5 max-w-md">
-            <span className="font-sans text-lg font-semibold text-on-surface">Víctor Auñón</span>
+            <span className="font-sans text-lg font-semibold text-on-surface">
+              {t.common.siteName}
+            </span>
             <p className="font-sans text-sm text-on-surface-variant leading-relaxed">
-              Arquitectura de software, artesanía digital y diseño de interfaces con peso táctil.
+              {t.footer.tagline}
             </p>
           </div>
 
-          <nav aria-label="Enlaces del pie de página">
+          <nav aria-label={t.footer.ariaLabel}>
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-outline">
               <li>
                 <a
@@ -30,7 +43,7 @@ export default function Footer(): JSX.Element {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/angelaunon/?locale=es-ES"
+                  href={`https://www.linkedin.com/in/angelaunon/?locale=${t.footer.linkedinLocale}`}
                   rel="noopener noreferrer"
                   target="_blank"
                   className="hover:text-primary transition-colors"
@@ -39,28 +52,43 @@ export default function Footer(): JSX.Element {
                 </a>
               </li>
               <li>
-                <Link href="/posts" className="hover:text-primary transition-colors">
-                  Archivo
+                <Link
+                  href={getLocalizedPath('posts', locale)}
+                  className="hover:text-primary transition-colors"
+                >
+                  {t.footer.archive}
                 </Link>
               </li>
               <li>
-                <Link href="/sobre-mi" className="hover:text-primary transition-colors">
-                  Sobre mí
+                <Link
+                  href={getLocalizedPath('about', locale)}
+                  className="hover:text-primary transition-colors"
+                >
+                  {t.footer.about}
                 </Link>
               </li>
               <li>
-                <Link href="/legal" className="hover:text-primary transition-colors">
-                  Aviso legal
+                <Link
+                  href={getLocalizedPath('legal', locale)}
+                  className="hover:text-primary transition-colors"
+                >
+                  {t.footer.legal}
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-primary transition-colors">
-                  Política de privacidad
+                <Link
+                  href={getLocalizedPath('privacy', locale)}
+                  className="hover:text-primary transition-colors"
+                >
+                  {t.footer.privacy}
                 </Link>
               </li>
               <li>
-                <Link href="/cookies" className="hover:text-primary transition-colors">
-                  Política de cookies
+                <Link
+                  href={getLocalizedPath('cookies', locale)}
+                  className="hover:text-primary transition-colors"
+                >
+                  {t.footer.cookies}
                 </Link>
               </li>
             </ul>
@@ -68,10 +96,8 @@ export default function Footer(): JSX.Element {
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-5 border-t border-outline-variant/20 font-mono text-xs text-outline">
-          <p>
-            Tipografía compuesta en Newsreader &amp; Epilogue. Alojado de forma sobria y ligera.
-          </p>
-          <p>{`Víctor Auñón © ${year}`}</p>
+          <p>{t.footer.colophon}</p>
+          <p>{`${t.common.siteName} © ${year}`}</p>
         </div>
       </div>
     </footer>

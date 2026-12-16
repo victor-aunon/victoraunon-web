@@ -1,6 +1,9 @@
+'use client';
+
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 import type { FeaturedProject, ProjectActionLink } from '../domain/projectsTypes';
 import ProjectMetricsGrid from './ProjectMetricsGrid';
 import ProjectVisualPanel from './ProjectVisualPanel';
@@ -51,6 +54,8 @@ function renderActionLink(action: ProjectActionLink): JSX.Element {
 }
 
 export default function FeaturedProjectCard({ project }: FeaturedProjectCardProps): JSX.Element {
+  const { locale } = useI18n();
+  const isEn = locale === 'en';
   const disciplineBadgeClass =
     project.disciplineTone === 'primary'
       ? 'bg-primary-container/20 text-primary'
@@ -89,7 +94,7 @@ export default function FeaturedProjectCard({ project }: FeaturedProjectCardProp
               <div className="space-y-4">
                 <div className="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/20">
                   <span className="font-mono text-xs text-primary uppercase tracking-wider block mb-1.5">
-                    Desafío de ingeniería
+                    {isEn ? 'Engineering challenge' : 'Desafío de ingeniería'}
                   </span>
                   <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
                     {project.engineeringChallenge}
@@ -98,7 +103,7 @@ export default function FeaturedProjectCard({ project }: FeaturedProjectCardProp
 
                 <div className="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/20">
                   <span className="font-mono text-xs text-secondary uppercase tracking-wider block mb-1.5">
-                    Solución arquitectónica
+                    {isEn ? 'Architectural solution' : 'Solución arquitectónica'}
                   </span>
                   <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
                     {project.architecturalSolution}

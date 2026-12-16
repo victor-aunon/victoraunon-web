@@ -7,6 +7,8 @@ import {
   groupArticlesByCategory,
   type EditorialFilter,
 } from 'src/features/home/domain/editorialCategory';
+import { useI18n } from 'src/i18n/I18nProvider';
+import type { Locale } from 'src/i18n/types';
 import type { PostMetadata } from 'types/Post';
 import ReadingHorizon from 'components/ui/ReadingHorizon';
 import ScrollReveal from 'components/ui/ScrollReveal';
@@ -17,13 +19,20 @@ import ServicesShowcase from './ServicesShowcase';
 
 interface EditorialHomeProps {
   posts: PostMetadata[];
+  locale?: Locale;
 }
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (updateCallback: () => void) => unknown;
 };
 
-export default function EditorialHome({ posts }: EditorialHomeProps): JSX.Element {
+export default function EditorialHome({
+  posts,
+  locale: propLocale,
+}: EditorialHomeProps): JSX.Element {
+  const { locale: contextLocale } = useI18n();
+  const locale = propLocale ?? contextLocale;
+  const isEn = locale === 'en';
   const [activeFilter, setActiveFilter] = useState<EditorialFilter>('all');
 
   const handleSelectFilter = useCallback((nextFilter: EditorialFilter): void => {
@@ -44,11 +53,13 @@ export default function EditorialHome({ posts }: EditorialHomeProps): JSX.Elemen
     setActiveFilter(nextFilter);
   }, []);
 
-  const groupedArticles = useMemo(() => groupArticlesByCategory(posts), [posts]);
+  const groupedArticles = useMemo(() => groupArticlesByCategory(posts, locale), [posts, locale]);
   const visibleSections = useMemo(
     () =>
-      getVisibleSections(activeFilter).filter((section) => groupedArticles[section.id].length > 0),
-    [activeFilter, groupedArticles],
+      getVisibleSections(activeFilter, locale).filter(
+        (section) => groupedArticles[section.id].length > 0,
+      ),
+    [activeFilter, groupedArticles, locale],
   );
 
   return (
@@ -57,17 +68,20 @@ export default function EditorialHome({ posts }: EditorialHomeProps): JSX.Elemen
       <EditorialHero activeFilter={activeFilter} onSelectFilter={handleSelectFilter} />
 
       <section
-        aria-label="Artículos categorizados"
+        aria-label={isEn ? 'Categorized articles' : 'Artículos categorizados'}
         className="atelier-catalog-vt flex flex-col gap-12"
       >
         {visibleSections.length === 0 ? (
           <div className="rounded-xl bg-surface-container-low border border-outline-variant/30 p-10 text-center flex flex-col items-center gap-4">
             <p className="font-serif text-2xl text-on-surface">
-              Todavía no hay publicaciones en esta sección del taller.
+              {isEn
+                ? 'There are no publications in this workshop section yet.'
+                : 'Todavía no hay publicaciones en esta sección del taller.'}
             </p>
             <p className="font-sans text-sm text-on-surface-variant max-w-md">
-              Explora todas las categorías o ejecuta el script de artículos semilla en desarrollo
-              para poblar la portada editorial.
+              {isEn
+                ? 'Explore all categories or run the seed articles script in development to populate the editorial home.'
+                : 'Explora todas las categorías o ejecuta el script de artículos semilla en desarrollo para poblar la portada editorial.'}
             </p>
             {activeFilter !== 'all' && (
               <button
@@ -75,7 +89,7 @@ export default function EditorialHome({ posts }: EditorialHomeProps): JSX.Elemen
                 onClick={() => handleSelectFilter('all')}
                 className="atelier-pressable px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-mono text-xs font-medium hover:bg-primary cursor-pointer"
               >
-                Ver todos los artículos
+                {isEn ? 'View all articles' : 'Ver todos los artículos'}
               </button>
             )}
           </div>

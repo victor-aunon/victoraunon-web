@@ -1,18 +1,23 @@
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import type { JSX } from 'react';
+import { getLocalizedPath } from 'src/i18n/routing';
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { RecommendedArticle } from '../domain/postDetailTypes';
 
 interface RecommendedReadingsProps {
   articles: readonly RecommendedArticle[];
+  locale?: Locale;
 }
 
 export default function RecommendedReadings({
   articles,
+  locale = DEFAULT_LOCALE,
 }: RecommendedReadingsProps): JSX.Element | null {
   if (articles.length === 0) {
     return null;
   }
+  const isEn = locale === 'en';
 
   return (
     <section
@@ -22,21 +27,21 @@ export default function RecommendedReadings({
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">
-            Cuaderno de Taller
+            {isEn ? 'Workshop Notebook' : 'Cuaderno de Taller'}
           </p>
           <h2
             id="recommended-readings-heading"
             className="font-serif text-3xl md:text-4xl text-on-surface"
           >
-            Lecturas recomendadas para continuar
+            {isEn ? 'Recommended readings to continue' : 'Lecturas recomendadas para continuar'}
           </h2>
         </div>
 
         <Link
-          href="/"
+          href={getLocalizedPath('home', locale)}
           className="inline-flex items-center gap-2 font-mono text-xs tracking-wide text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
         >
-          <span>Explorar todos los ensayos</span>
+          <span>{isEn ? 'Explore all essays' : 'Explorar todos los ensayos'}</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>
@@ -57,7 +62,7 @@ export default function RecommendedReadings({
 
               <h3 className="font-serif text-2xl text-on-surface group-hover:text-primary transition-colors duration-200 mb-3">
                 <Link
-                  href={`/posts/${article.slug}`}
+                  href={getLocalizedPath('posts', locale, article.slug)}
                   className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
                 >
                   {article.title}
@@ -77,10 +82,10 @@ export default function RecommendedReadings({
                 <span>{article.readTime} min</span>
               </span>
               <Link
-                href={`/posts/${article.slug}`}
+                href={getLocalizedPath('posts', locale, article.slug)}
                 className="inline-flex items-center gap-1.5 text-primary hover:text-primary-fixed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
               >
-                <span>Leer ensayo →</span>
+                <span>{isEn ? 'Read essay →' : 'Leer ensayo →'}</span>
               </Link>
             </div>
           </article>

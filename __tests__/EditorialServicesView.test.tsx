@@ -134,7 +134,7 @@ describe('EditorialServicesView', () => {
     render(<HeaderNav variant="desktop" />);
 
     const servicesLink = screen.getByRole('link', { name: 'Servicios' });
-    expect(servicesLink).toHaveAttribute('href', '/services');
+    expect(servicesLink).toHaveAttribute('href', '/servicios');
     expect(servicesLink).toHaveAttribute('aria-current', 'page');
   });
 });

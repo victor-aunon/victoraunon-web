@@ -2,6 +2,7 @@
 
 import { useRef, type JSX } from 'react';
 import type { EditorialFilter } from 'src/features/home/domain/editorialCategory';
+import { useI18n } from 'src/i18n/I18nProvider';
 import HeroDraftingCanvas from './HeroDraftingCanvas';
 import TopicFilterBar from './TopicFilterBar';
 
@@ -15,6 +16,8 @@ export default function EditorialHero({
   onSelectFilter,
 }: EditorialHeroProps): JSX.Element {
   const heroRef = useRef<HTMLElement>(null);
+  const { locale } = useI18n();
+  const isEn = locale === 'en';
 
   return (
     <section ref={heroRef} className="relative overflow-hidden pt-8 pb-4 flex flex-col gap-7">
@@ -26,20 +29,27 @@ export default function EditorialHero({
             <span className="absolute inline-flex h-full w-full rounded-full bg-secondary/50 opacity-75 animate-ping motion-reduce:animate-none" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
           </span>
-          <span>Bitácora de Ingeniería &amp; Cuaderno de Taller</span>
+          <span>
+            {isEn
+              ? 'Engineering Logbook & Workshop Notebook'
+              : 'Bitácora de Ingeniería & Cuaderno de Taller'}
+          </span>
         </div>
 
         <h1 className="font-serif text-4xl md:text-5xl text-on-surface leading-tight tracking-tight font-normal">
-          Explorando la intersección entre ingeniería web,{' '}
+          {isEn
+            ? 'Exploring the intersection of web engineering, '
+            : 'Explorando la intersección entre ingeniería web, '}
           <span className="atelier-editorial-focus text-primary italic font-normal">
-            diseño sensible
+            {isEn ? 'thoughtful design' : 'diseño sensible'}
           </span>{' '}
-          y software artesanal.
+          {isEn ? 'and artisanal software.' : 'y software artesanal.'}
         </h1>
 
         <p className="font-sans text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-          Notas de campo, tutoriales paso a paso y proyectos independientes por un desarrollador
-          full stack. Construyendo cosas útiles con paciencia, sobriedad y rigor.
+          {isEn
+            ? 'Field notes, step-by-step tutorials, and independent projects by a full-stack developer. Building useful software with patience, sobriety, and rigor.'
+            : 'Notas de campo, tutoriales paso a paso y proyectos independientes por un desarrollador full stack. Construyendo cosas útiles con paciencia, sobriedad y rigor.'}
         </p>
       </div>
 

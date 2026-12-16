@@ -1,3 +1,4 @@
+import type { Locale } from 'src/i18n/types';
 import type { EditorialPostDetail, RawPostMetadata } from '../domain/postDetailTypes';
 
 export interface RawPostRecord<TContent = unknown> {
@@ -13,8 +14,8 @@ export type RepositoryReadResult<TContent = unknown> =
   | { kind: 'error'; reason: string };
 
 export interface PostDetailRepository<TContent = unknown> {
-  findBySlug(slug: string): Promise<RepositoryReadResult<TContent>>;
-  listAllSummaries(): Promise<readonly RawPostMetadata[]>;
+  findBySlug(slug: string, locale?: Locale): Promise<RepositoryReadResult<TContent>>;
+  listAllSummaries(locale?: Locale): Promise<readonly RawPostMetadata[]>;
 }
 
 export type GetPostDetailResult<TContent = unknown> =

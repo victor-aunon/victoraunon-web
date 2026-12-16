@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import type { JSX } from 'react';
+import { getLocalizedPath } from 'src/i18n/routing';
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { EditorialPostDetail } from '../domain/postDetailTypes';
 import AuthorAvatar from './AuthorAvatar';
 import ShareArticleButton from './ShareArticleButton';
 
 interface PostHeaderProps {
   detail: EditorialPostDetail;
+  locale?: Locale;
 }
 
 function renderHeadline(title: string, emphasis?: string): JSX.Element {
@@ -25,7 +28,11 @@ function renderHeadline(title: string, emphasis?: string): JSX.Element {
   );
 }
 
-export default function PostHeader({ detail }: PostHeaderProps): JSX.Element {
+export default function PostHeader({
+  detail,
+  locale = DEFAULT_LOCALE,
+}: PostHeaderProps): JSX.Element {
+  const isEn = locale === 'en';
   const badgeTone =
     detail.category === 'opinion'
       ? 'bg-secondary-container/40 text-secondary border-secondary/30'
@@ -35,11 +42,11 @@ export default function PostHeader({ detail }: PostHeaderProps): JSX.Element {
     <header className="pt-8 pb-10 md:pt-12 md:pb-12">
       <div className="mb-8">
         <Link
-          href="/"
+          href={getLocalizedPath('home', locale)}
           className="inline-flex items-center gap-2 font-mono text-xs tracking-wide text-on-surface-variant hover:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Volver a todos los artículos</span>
+          <span>{isEn ? 'Back to all articles' : 'Volver a todos los artículos'}</span>
         </Link>
       </div>
 
@@ -85,7 +92,9 @@ export default function PostHeader({ detail }: PostHeaderProps): JSX.Element {
             ) : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-outline" aria-hidden="true" />
-              <span>{detail.readTime} min de lectura</span>
+              <span>
+                {detail.readTime} {isEn ? 'min read' : 'min de lectura'}
+              </span>
             </span>
           </div>
           <ShareArticleButton canonicalUrl={detail.canonicalUrl} />

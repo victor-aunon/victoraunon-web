@@ -1,4 +1,7 @@
+'use client';
+
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 import type { ServiceModality } from '../domain/servicesTypes';
 import ModalityCard from './ModalityCard';
 
@@ -11,6 +14,8 @@ export default function ServiceModalitiesSection({
   intro,
   modalities,
 }: ServiceModalitiesSectionProps): JSX.Element {
+  const { locale } = useI18n();
+  const isEn = locale === 'en';
   return (
     <section
       aria-labelledby="tarifas-transparentes-heading"
@@ -18,13 +23,13 @@ export default function ServiceModalitiesSection({
     >
       <div className="flex flex-col gap-3 max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          02 / Tarifas Transparentes
+          {isEn ? '02 / Transparent Pricing' : '02 / Tarifas Transparentes'}
         </p>
         <h2
           id="tarifas-transparentes-heading"
           className="font-serif text-3xl sm:text-4xl text-on-surface font-normal"
         >
-          Modelos de Contratación
+          {isEn ? 'Engagement Models' : 'Modelos de Contratación'}
         </h2>
         <p className="font-sans text-base text-on-surface-variant leading-relaxed">{intro}</p>
       </div>

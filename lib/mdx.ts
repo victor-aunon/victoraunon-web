@@ -11,6 +11,7 @@ import 'highlight.js/styles/atom-one-dark.css';
 import 'highlight.js/lib/common';
 import { Post, PostMetadata } from 'types/Post';
 import { env } from 'src/config/env';
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 
 const postsDir = path.join(process.cwd(), 'mdposts');
 
@@ -41,8 +42,32 @@ async function resolveBlurPlaceholder(
   }
 }
 
-async function processPost(slug: string): Promise<ProcessedPost> {
-  const fullPath = path.join(postsDir, `${slug}.mdx`);
+const LOCALE_FILE_SUFFIX_PATTERN = /\.(en|es)\.mdx$/;
+
+function resolvePostFile(
+  slug: string,
+  locale: Locale,
+): {
+  readonly fullPath: string;
+  readonly resolvedLocale: Locale;
+  readonly isFallbackLocale: boolean;
+} {
+  if (locale !== DEFAULT_LOCALE) {
+    const localizedPath = path.join(postsDir, `${slug}.${locale}.mdx`);
+    if (fs.existsSync(localizedPath)) {
+      return { fullPath: localizedPath, resolvedLocale: locale, isFallbackLocale: false };
+    }
+  }
+
+  return {
+    fullPath: path.join(postsDir, `${slug}.mdx`),
+    resolvedLocale: DEFAULT_LOCALE,
+    isFallbackLocale: locale !== DEFAULT_LOCALE,
+  };
+}
+
+async function processPost(slug: string, locale: Locale = DEFAULT_LOCALE): Promise<ProcessedPost> {
+  const { fullPath, resolvedLocale, isFallbackLocale } = resolvePostFile(slug, locale);
   const fileContent = fs.readFileSync(fullPath, 'utf-8');
   const { data, content } = matter(fileContent);
 
@@ -78,6 +103,8 @@ async function processPost(slug: string): Promise<ProcessedPost> {
       videoUrl: data.videoUrl,
       architectureDiagram: data.architectureDiagram,
       repository: data.repository,
+      locale: resolvedLocale,
+      isFallbackLocale,
     },
   };
 }
@@ -86,8 +113,11 @@ export interface RawMdxPost extends Post {
   rawBody: string;
 }
 
-export async function getRawPostBySlug(slug: string): Promise<RawMdxPost> {
-  const { rawContent, metadata } = await processPost(slug);
+export async function getRawPostBySlug(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<RawMdxPost> {
+  const { rawContent, metadata } = await processPost(slug, locale);
   const content = await serialize(rawContent, {
     mdxOptions: {
       rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }], rehypeHighlight],
@@ -97,22 +127,31 @@ export async function getRawPostBySlug(slug: string): Promise<RawMdxPost> {
   return { rawBody: rawContent, content, metadata };
 }
 
-export async function getPostBySlug(slug: string): Promise<Post> {
-  const { content, metadata } = await getRawPostBySlug(slug);
+export async function getPostBySlug(slug: string, locale: Locale = DEFAULT_LOCALE): Promise<Post> {
+  const { content, metadata } = await getRawPostBySlug(slug, locale);
   return { content, metadata };
 }
 
-export async function getPostMetadataBySlug(slug: string): Promise<PostMetadata> {
-  const { metadata } = await processPost(slug);
+export async function getPostMetadataBySlug(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<PostMetadata> {
+  const { metadata } = await processPost(slug, locale);
   return { ...metadata };
 }
 
-export async function getAllPostsMetadata(): Promise<PostMetadata[]> {
+function isBasePostFile(file: string): boolean {
+  return file.endsWith('.mdx') && !LOCALE_FILE_SUFFIX_PATTERN.test(file);
+}
+
+export async function getAllPostsMetadata(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<PostMetadata[]> {
   const postFiles = fs.readdirSync(postsDir);
   const postsMetaDatas = await Promise.all(
     postFiles
-      .filter((file) => file.match(/.mdx$/))
-      .map((postName) => getPostMetadataBySlug(postName.replace(/\.mdx/g, ''))),
+      .filter(isBasePostFile)
+      .map((postName) => getPostMetadataBySlug(postName.replace(/\.mdx$/, ''), locale)),
   );
 
   return postsMetaDatas.sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
@@ -124,11 +163,7 @@ export interface GetAllPostsSlug {
 
 export function getAllPostsSlug(): GetAllPostsSlug[] {
   const postFiles = fs.readdirSync(postsDir);
-  return postFiles
-    .filter((file) => file.match(/.mdx$/))
-    .map((post) => {
-      return {
-        slug: post.replace('.mdx', ''),
-      };
-    });
+  return postFiles.filter(isBasePostFile).map((post) => ({
+    slug: post.replace(/\.mdx$/, ''),
+  }));
 }

@@ -1,3 +1,5 @@
+import type { Locale } from 'src/i18n/types';
+
 export type PostDetailCategory = 'tutoriales' | 'proyectos' | 'opinion';
 
 export interface AuthorProfile {
@@ -86,6 +88,8 @@ export interface RawPostMetadata {
     url?: string;
     branch?: string;
   };
+  locale?: Locale;
+  isFallbackLocale?: boolean;
 }
 
 export interface EditorialPostDetail {
@@ -107,4 +111,6 @@ export interface EditorialPostDetail {
   canonicalUrl: string;
   socialShareTargets: readonly SocialShareTarget[];
   recommendedArticles: readonly RecommendedArticle[];
+  locale?: Locale;
+  isFallbackLocale?: boolean;
 }

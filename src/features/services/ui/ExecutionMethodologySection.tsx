@@ -1,4 +1,7 @@
+'use client';
+
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 import type { ExecutionStep } from '../domain/servicesTypes';
 
 interface ExecutionMethodologySectionProps {
@@ -8,6 +11,8 @@ interface ExecutionMethodologySectionProps {
 export default function ExecutionMethodologySection({
   steps,
 }: ExecutionMethodologySectionProps): JSX.Element {
+  const { locale } = useI18n();
+  const isEn = locale === 'en';
   return (
     <section
       aria-labelledby="metodologia-ejecucion-heading"
@@ -15,13 +20,13 @@ export default function ExecutionMethodologySection({
     >
       <div className="flex flex-col gap-2">
         <p className="font-mono text-xs uppercase tracking-widest text-primary">
-          03 / Metodología de Ejecución
+          {isEn ? '03 / Execution Methodology' : '03 / Metodología de Ejecución'}
         </p>
         <h2
           id="metodologia-ejecucion-heading"
           className="font-serif text-3xl sm:text-4xl text-on-surface font-normal"
         >
-          Qué esperar al trabajar conmigo
+          {isEn ? 'What to expect when working with me' : 'Qué esperar al trabajar conmigo'}
         </h2>
       </div>
 

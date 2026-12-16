@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import {
   buildEditorialPostDetail,
   isValidPostSlug,
@@ -9,9 +10,10 @@ import type { GetPostDetailResult, PostDetailRepository } from './postDetailRepo
 
 async function loadSafeSummaries<TContent>(
   repository: PostDetailRepository<TContent>,
+  locale: Locale,
 ): Promise<ReturnType<PostDetailRepository<TContent>['listAllSummaries']>> {
   try {
-    return await repository.listAllSummaries();
+    return await repository.listAllSummaries(locale);
   } catch {
     return [];
   }
@@ -20,13 +22,14 @@ async function loadSafeSummaries<TContent>(
 export async function getPostDetail<TContent>(
   slug: string,
   repository: PostDetailRepository<TContent>,
+  locale: Locale = DEFAULT_LOCALE,
 ): Promise<GetPostDetailResult<TContent>> {
   const normalizedSlug = slug.trim();
   if (!isValidPostSlug(normalizedSlug)) {
     return { status: 'not_found', slug: normalizedSlug };
   }
 
-  const readResult = await repository.findBySlug(normalizedSlug);
+  const readResult = await repository.findBySlug(normalizedSlug, locale);
   if (readResult.kind === 'not_found') {
     return { status: 'not_found', slug: normalizedSlug };
   }
@@ -37,7 +40,7 @@ export async function getPostDetail<TContent>(
   const { record } = readResult;
   const toc = extractTableOfContents(record.rawBody);
   const category = resolvePostCategory(record.metadata.category, record.metadata.tags ?? []);
-  const allSummaries = await loadSafeSummaries(repository);
+  const allSummaries = await loadSafeSummaries(repository, locale);
   const recommendedArticles = selectRecommendedArticles(allSummaries, normalizedSlug, category);
 
   const detail = buildEditorialPostDetail({
@@ -45,6 +48,7 @@ export async function getPostDetail<TContent>(
     rawBody: record.rawBody,
     toc,
     recommendedArticles,
+    locale,
   });
 
   if (!detail) {

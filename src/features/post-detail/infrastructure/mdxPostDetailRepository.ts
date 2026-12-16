@@ -1,4 +1,5 @@
 import { getAllPostsMetadata, getRawPostBySlug, type RawMdxPost } from 'lib/mdx';
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { Post, PostMetadata } from 'types/Post';
 import type { RawPostMetadata } from '../domain/postDetailTypes';
 import type {
@@ -16,8 +17,8 @@ function isFileNotFoundError(error: unknown): boolean {
 }
 
 export interface MdxLoaderDeps {
-  readRawPost: (slug: string) => Promise<RawMdxPost>;
-  readAllMetadata: () => Promise<PostMetadata[]>;
+  readRawPost: (slug: string, locale?: Locale) => Promise<RawMdxPost>;
+  readAllMetadata: (locale?: Locale) => Promise<PostMetadata[]>;
 }
 
 const defaultDeps: MdxLoaderDeps = {
@@ -29,9 +30,12 @@ export function createMdxPostDetailRepository(
   deps: MdxLoaderDeps = defaultDeps,
 ): PostDetailRepository<Post['content']> {
   return {
-    async findBySlug(slug: string): Promise<RepositoryReadResult<Post['content']>> {
+    async findBySlug(
+      slug: string,
+      locale: Locale = DEFAULT_LOCALE,
+    ): Promise<RepositoryReadResult<Post['content']>> {
       try {
-        const post = await deps.readRawPost(slug);
+        const post = await deps.readRawPost(slug, locale);
         return {
           kind: 'found',
           record: {
@@ -47,13 +51,16 @@ export function createMdxPostDetailRepository(
         }
         return {
           kind: 'error',
-          reason: 'No se pudo leer el contenido del artículo en este momento.',
+          reason:
+            locale === 'en'
+              ? 'Could not read the article content right now.'
+              : 'No se pudo leer el contenido del artículo en este momento.',
         };
       }
     },
 
-    async listAllSummaries(): Promise<readonly RawPostMetadata[]> {
-      const posts = await deps.readAllMetadata();
+    async listAllSummaries(locale: Locale = DEFAULT_LOCALE): Promise<readonly RawPostMetadata[]> {
+      const posts = await deps.readAllMetadata(locale);
       return posts as RawPostMetadata[];
     },
   };

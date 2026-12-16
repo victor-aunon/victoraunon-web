@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import BorderGlowWrapper from 'components/ui/BorderGlow';
@@ -6,6 +8,7 @@ import type {
   EditorialArticle,
   EditorialSectionConfig,
 } from 'src/features/home/domain/editorialCategory';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 interface EditorialProjectCardProps {
   article: EditorialArticle;
@@ -16,6 +19,7 @@ export default function EditorialProjectCard({
   article,
   section,
 }: EditorialProjectCardProps): JSX.Element {
+  const { pathFor } = useI18n();
   const statusLabel = article.status ?? article.formattedDate;
   const isProduction = statusLabel.toLowerCase().includes('producción');
 
@@ -24,7 +28,10 @@ export default function EditorialProjectCard({
       <div className="atelier-hover-surface h-full rounded-xl">
         <BorderGlowWrapper>
           <article className="h-full flex-1 rounded-xl bg-surface-container-low border border-outline-variant/30 group-hover:border-outline/50 group-hover:bg-surface-container overflow-hidden transition-colors duration-200">
-            <Link href={`/posts/${article.slug}`} className="h-full flex flex-col justify-between">
+            <Link
+              href={pathFor('posts', article.slug)}
+              className="h-full flex flex-col justify-between"
+            >
               {article.imageUrl ? (
                 <div className="relative h-48 bg-surface-container-high overflow-hidden border-b border-outline-variant/20 shrink-0">
                   <Image

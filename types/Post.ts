@@ -1,4 +1,5 @@
 import { MDXRemoteSerializeResult } from 'next-mdx-remote';
+import type { Locale } from 'src/i18n/types';
 
 export interface Post {
   content: MDXRemoteSerializeResult<Record<string, unknown>, Record<string, unknown>>;
@@ -47,4 +48,6 @@ export interface PostMetadata {
   videoUrl?: string;
   architectureDiagram?: PostArchitectureDiagram;
   repository?: PostRepositoryMetadata;
+  locale?: Locale;
+  isFallbackLocale?: boolean;
 }

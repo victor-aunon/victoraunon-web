@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
+
 export type EditorialCategory = 'tutoriales' | 'proyectos' | 'opinion';
 
 export type EditorialFilter = 'all' | EditorialCategory;
@@ -66,6 +68,70 @@ export const EDITORIAL_FILTERS: readonly { id: EditorialFilter; label: string }[
   { id: 'opinion', label: 'Ensayos & Opinión' },
 ];
 
+const EDITORIAL_SECTIONS_BY_LOCALE: Record<Locale, readonly EditorialSectionConfig[]> = {
+  es: EDITORIAL_SECTIONS,
+  en: [
+    {
+      id: 'tutoriales',
+      title: 'Technical Tutorials',
+      subtitle: 'Step-by-step guides',
+      badgeLabel: 'Tutorial',
+      ctaLabel: 'Read guide',
+      accentTone: 'primary',
+    },
+    {
+      id: 'proyectos',
+      title: 'Projects & Architecture Breakdowns',
+      subtitle: 'Case studies',
+      badgeLabel: 'Project',
+      ctaLabel: 'Read case study',
+      accentTone: 'primary',
+    },
+    {
+      id: 'opinion',
+      title: 'Opinion & Critical Essays',
+      subtitle: 'Short essays',
+      badgeLabel: 'Opinion',
+      ctaLabel: 'Read essay',
+      accentTone: 'secondary',
+    },
+  ],
+};
+
+const EDITORIAL_FILTERS_BY_LOCALE: Record<
+  Locale,
+  readonly { id: EditorialFilter; label: string }[]
+> = {
+  es: EDITORIAL_FILTERS,
+  en: [
+    { id: 'all', label: 'All' },
+    { id: 'tutoriales', label: 'Tutorials' },
+    { id: 'proyectos', label: 'Project Breakdowns' },
+    { id: 'opinion', label: 'Essays & Opinion' },
+  ],
+};
+
+export function getEditorialFilters(
+  locale: Locale = DEFAULT_LOCALE,
+): readonly { id: EditorialFilter; label: string }[] {
+  return EDITORIAL_FILTERS_BY_LOCALE[locale];
+}
+
+const ENGLISH_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
 const PROJECT_KEYWORDS = ['proyecto', 'arquitectura', 'case-study', 'rust', 'webaudio', 'sqlite'];
 const OPINION_KEYWORDS = ['opinion', 'opinión', 'ensayo', 'reflexion', 'cultura', 'diseño'];
 const SPANISH_MONTHS = [
@@ -102,32 +168,36 @@ export function resolveEditorialCategory(
   return 'tutoriales';
 }
 
-export function formatEditorialDate(isoDate: string): string {
+export function formatEditorialDate(isoDate: string, locale: Locale = DEFAULT_LOCALE): string {
   const parts = isoDate.split('-');
   if (parts.length < 2) return isoDate;
   const year = parts[0];
   const monthIndex = Number.parseInt(parts[1], 10) - 1;
-  const monthName = SPANISH_MONTHS[monthIndex];
+  const monthName = (locale === 'en' ? ENGLISH_MONTHS : SPANISH_MONTHS)[monthIndex];
   if (!monthName || !year) return isoDate;
   return `${monthName} ${year}`;
 }
 
-export function deriveTopicLabel(tags: readonly string[]): string {
-  if (tags.length === 0) return 'Ingeniería Web';
+export function deriveTopicLabel(tags: readonly string[], locale: Locale = DEFAULT_LOCALE): string {
+  if (tags.length === 0) return locale === 'en' ? 'Web Engineering' : 'Ingeniería Web';
   return tags.slice(0, 2).join(' / ');
 }
 
-export function toEditorialArticle(post: EditorialPostInput): EditorialArticle {
+export function toEditorialArticle(
+  post: EditorialPostInput,
+  locale: Locale = DEFAULT_LOCALE,
+): EditorialArticle {
   return {
     ...post,
     category: resolveEditorialCategory(post.category, post.tags),
-    topicLabel: deriveTopicLabel(post.tags),
-    formattedDate: formatEditorialDate(post.date),
+    topicLabel: deriveTopicLabel(post.tags, locale),
+    formattedDate: formatEditorialDate(post.date, locale),
   };
 }
 
 export function groupArticlesByCategory(
   posts: readonly EditorialPostInput[],
+  locale: Locale = DEFAULT_LOCALE,
 ): Record<EditorialCategory, EditorialArticle[]> {
   const grouped: Record<EditorialCategory, EditorialArticle[]> = {
     tutoriales: [],
@@ -136,14 +206,18 @@ export function groupArticlesByCategory(
   };
 
   for (const post of posts) {
-    const article = toEditorialArticle(post);
+    const article = toEditorialArticle(post, locale);
     grouped[article.category].push(article);
   }
 
   return grouped;
 }
 
-export function getVisibleSections(filter: EditorialFilter): readonly EditorialSectionConfig[] {
-  if (filter === 'all') return EDITORIAL_SECTIONS;
-  return EDITORIAL_SECTIONS.filter((section) => section.id === filter);
+export function getVisibleSections(
+  filter: EditorialFilter,
+  locale: Locale = DEFAULT_LOCALE,
+): readonly EditorialSectionConfig[] {
+  const sections = EDITORIAL_SECTIONS_BY_LOCALE[locale];
+  if (filter === 'all') return sections;
+  return sections.filter((section) => section.id === filter);
 }

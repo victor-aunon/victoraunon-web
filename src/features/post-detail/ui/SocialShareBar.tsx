@@ -2,6 +2,7 @@
 
 import { AlertCircle, Check, Link2, Share2 } from 'lucide-react';
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 import type { SocialSharePlatform, SocialShareTarget } from '../domain/postDetailTypes';
 import { useCopyFeedback } from './useCopyFeedback';
 
@@ -74,10 +75,31 @@ function renderPlatformIcon(platform: SocialSharePlatform): JSX.Element {
   }
 }
 
+const SHARE_COPY = {
+  es: {
+    ariaLabel: 'Compartir este ensayo en redes sociales',
+    title: '¿Te resultó útil este ensayo?',
+    subtitle: 'Compártelo con tu equipo o en tus redes.',
+    copied: '¡Enlace copiado!',
+    error: 'No se pudo copiar automáticamente',
+    idle: 'Copiar enlace',
+  },
+  en: {
+    ariaLabel: 'Share this essay on social networks',
+    title: 'Found this essay useful?',
+    subtitle: 'Share it with your team or on your networks.',
+    copied: 'Link copied!',
+    error: 'Could not copy automatically',
+    idle: 'Copy link',
+  },
+} as const;
+
 export default function SocialShareBar({
   targets,
   canonicalUrl,
 }: SocialShareBarProps): JSX.Element {
+  const { locale } = useI18n();
+  const copy = SHARE_COPY[locale];
   const { status, copyText } = useCopyFeedback();
 
   const handleCopyLink = (): void => {
@@ -88,7 +110,7 @@ export default function SocialShareBar({
 
   return (
     <section
-      aria-label="Compartir este ensayo en redes sociales"
+      aria-label={copy.ariaLabel}
       className="mt-14 pt-8 border-t border-outline-variant/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
     >
       <div className="flex items-start sm:items-center gap-3">
@@ -96,12 +118,8 @@ export default function SocialShareBar({
           <Share2 className="w-4 h-4" aria-hidden="true" />
         </span>
         <div>
-          <p className="font-serif text-lg text-on-surface leading-snug">
-            ¿Te resultó útil este ensayo?
-          </p>
-          <p className="font-sans text-xs text-on-surface-variant">
-            Compártelo con tu equipo o en tus redes.
-          </p>
+          <p className="font-serif text-lg text-on-surface leading-snug">{copy.title}</p>
+          <p className="font-sans text-xs text-on-surface-variant">{copy.subtitle}</p>
         </div>
       </div>
 
@@ -132,13 +150,7 @@ export default function SocialShareBar({
           ) : (
             <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           )}
-          <span aria-live="polite">
-            {status === 'copied'
-              ? '¡Enlace copiado!'
-              : status === 'error'
-                ? 'No se pudo copiar automáticamente'
-                : 'Copiar enlace'}
-          </span>
+          <span aria-live="polite">{copy[status]}</span>
         </button>
       </div>
     </section>

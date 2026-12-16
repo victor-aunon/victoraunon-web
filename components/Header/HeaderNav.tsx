@@ -3,45 +3,59 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
+import type { RouteKey } from 'src/i18n/types';
 
 interface HeaderNavProps {
   readonly variant: 'desktop' | 'mobile';
 }
 
 interface NavItem {
-  readonly href: string;
+  readonly route: RouteKey;
   readonly label: string;
   readonly matchPaths: readonly string[];
 }
 
-const NAV_ITEMS: readonly NavItem[] = [
-  { href: '/', label: 'Artículos', matchPaths: ['/'] },
-  { href: '/proyectos', label: 'Proyectos', matchPaths: ['/proyectos'] },
-  { href: '/services', label: 'Servicios', matchPaths: ['/services'] },
-  { href: '/about', label: 'Sobre mí', matchPaths: ['/about', '/sobre-mi'] },
-];
+function stripLocalePrefix(pathname: string): string {
+  if (pathname === '/en' || pathname === '/es') return '/';
+  if (pathname.startsWith('/en/')) return pathname.slice(3);
+  if (pathname.startsWith('/es/')) return pathname.slice(3);
+  return pathname;
+}
 
 function isItemActive(pathname: string, item: NavItem): boolean {
+  const normalized = stripLocalePrefix(pathname);
   return item.matchPaths.some((matchPath) => {
     if (matchPath === '/') {
-      return pathname === '/' || pathname.startsWith('/posts');
+      return normalized === '/' || normalized.startsWith('/posts');
     }
-    return pathname === matchPath || pathname.startsWith(`${matchPath}/`);
+    return normalized === matchPath || normalized.startsWith(`${matchPath}/`);
   });
 }
 
 export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {
   const pathname = usePathname() ?? '/';
+  const { t, pathFor } = useI18n();
+
+  const navItems: readonly NavItem[] = [
+    { route: 'home', label: t.nav.articles, matchPaths: ['/'] },
+    { route: 'projects', label: t.nav.projects, matchPaths: ['/proyectos', '/projects'] },
+    { route: 'services', label: t.nav.services, matchPaths: ['/servicios', '/services'] },
+    { route: 'about', label: t.nav.about, matchPaths: ['/sobre-mi', '/about'] },
+  ];
+
+  const normalizedPathname = stripLocalePrefix(pathname);
 
   if (variant === 'mobile') {
     return (
       <ul className="flex flex-col gap-6 flex-1 items-start py-10 font-serif text-2xl">
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const active = isItemActive(pathname, item);
+          const href = pathFor(item.route);
           return (
-            <li key={item.href}>
+            <li key={item.route}>
               <Link
-                href={item.href}
+                href={href}
                 aria-current={active ? 'page' : undefined}
                 className={
                   active
@@ -56,11 +70,11 @@ export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {
         })}
         <li>
           <Link
-            href="/contact"
-            aria-current={pathname === '/contact' ? 'page' : undefined}
+            href={pathFor('contact')}
+            aria-current={normalizedPathname === '/contact' ? 'page' : undefined}
             className="text-primary hover:text-primary-fixed transition-colors"
           >
-            Contáctame
+            {t.nav.contactCta}
           </Link>
         </li>
       </ul>
@@ -69,15 +83,16 @@ export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {
 
   return (
     <nav
-      aria-label="Navegación principal"
+      aria-label={t.nav.ariaLabel}
       className="hidden md:flex items-center gap-8 font-sans text-sm text-on-surface-variant"
     >
-      {NAV_ITEMS.map((item) => {
+      {navItems.map((item) => {
         const active = isItemActive(pathname, item);
+        const href = pathFor(item.route);
         return (
           <Link
-            key={item.href}
-            href={item.href}
+            key={item.route}
+            href={href}
             aria-current={active ? 'page' : undefined}
             className={
               active

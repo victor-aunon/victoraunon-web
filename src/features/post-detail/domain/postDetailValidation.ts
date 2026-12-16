@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type {
   ArchitectureDiagram,
   ArchitectureStage,
@@ -19,10 +20,17 @@ const DEFAULT_SITE_ORIGIN = 'https://victoraunon.com';
 
 const PROJECT_KEYWORDS = ['proyecto', 'arquitectura', 'case-study', 'rust', 'webaudio', 'sqlite'];
 const OPINION_KEYWORDS = ['opinion', 'opinión', 'ensayo', 'reflexion', 'cultura', 'diseño'];
-const CATEGORY_LABELS: Record<PostDetailCategory, string> = {
-  tutoriales: 'Tutorial',
-  proyectos: 'Proyecto',
-  opinion: 'Opinión',
+const CATEGORY_LABELS: Record<Locale, Record<PostDetailCategory, string>> = {
+  es: {
+    tutoriales: 'Tutorial',
+    proyectos: 'Proyecto',
+    opinion: 'Opinión',
+  },
+  en: {
+    tutoriales: 'Tutorial',
+    proyectos: 'Project',
+    opinion: 'Opinion',
+  },
 };
 const SPANISH_MONTHS = [
   'Enero',
@@ -37,6 +45,20 @@ const SPANISH_MONTHS = [
   'Octubre',
   'Noviembre',
   'Diciembre',
+];
+const ENGLISH_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 export function isValidPostSlug(slug: string): boolean {
@@ -91,24 +113,34 @@ export function resolvePostCategory(
   return 'tutoriales';
 }
 
-export function getCategoryLabel(category: PostDetailCategory): string {
-  return CATEGORY_LABELS[category];
+export function getCategoryLabel(
+  category: PostDetailCategory,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
+  return CATEGORY_LABELS[locale][category];
 }
 
-export function formatPostDetailDate(isoDate: string): string {
-  const parts = isoDate.split('-');
-  if (parts.length < 2) return isoDate;
-  const year = parts[0];
-  const monthIndex = Number.parseInt(parts[1], 10) - 1;
-  const monthName = SPANISH_MONTHS[monthIndex];
-  if (!monthName || !year) return isoDate;
-  if (parts.length >= 3) {
-    const day = Number.parseInt(parts[2], 10);
-    if (!Number.isNaN(day) && day >= 1 && day <= 31) {
-      return `${day} de ${monthName.toLowerCase()} de ${year}`;
-    }
-  }
-  return `${monthName} ${year}`;
+const MONTHS_BY_LOCALE: Record<Locale, readonly string[]> = {
+  es: SPANISH_MONTHS,
+  en: ENGLISH_MONTHS,
+};
+
+function parseValidDay(rawDay: string | undefined): number | null {
+  if (!rawDay) return null;
+  const day = Number.parseInt(rawDay, 10);
+  return !Number.isNaN(day) && day >= 1 && day <= 31 ? day : null;
+}
+
+export function formatPostDetailDate(isoDate: string, locale: Locale = DEFAULT_LOCALE): string {
+  const [year, rawMonth, rawDay] = isoDate.split('-');
+  if (!year || !rawMonth) return isoDate;
+  const monthName = MONTHS_BY_LOCALE[locale][Number.parseInt(rawMonth, 10) - 1];
+  if (!monthName) return isoDate;
+  const day = parseValidDay(rawDay);
+  if (day === null) return `${monthName} ${year}`;
+  return locale === 'en'
+    ? `${monthName} ${day}, ${year}`
+    : `${day} de ${monthName.toLowerCase()} de ${year}`;
 }
 
 export function normalizeAuthorProfile(metadata: RawPostMetadata): AuthorProfile {
@@ -171,33 +203,35 @@ export function normalizeArchitectureDiagram(
 export function buildSocialShareTargets(
   canonicalUrl: string,
   title: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): readonly SocialShareTarget[] {
   const encodedUrl = encodeURIComponent(canonicalUrl);
   const encodedTitle = encodeURIComponent(title);
   const encodedCombined = encodeURIComponent(`${title} — ${canonicalUrl}`);
+  const prefix = locale === 'en' ? 'Share on' : 'Compartir en';
 
   return [
     {
       platform: 'x',
-      label: 'Compartir en X',
+      label: `${prefix} X`,
       shortLabel: 'X',
       url: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
     },
     {
       platform: 'linkedin',
-      label: 'Compartir en LinkedIn',
+      label: `${prefix} LinkedIn`,
       shortLabel: 'LinkedIn',
       url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
     },
     {
       platform: 'whatsapp',
-      label: 'Compartir en WhatsApp',
+      label: `${prefix} WhatsApp`,
       shortLabel: 'WhatsApp',
       url: `https://api.whatsapp.com/send?text=${encodedCombined}`,
     },
     {
       platform: 'telegram',
-      label: 'Compartir en Telegram',
+      label: `${prefix} Telegram`,
       shortLabel: 'Telegram',
       url: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
     },
@@ -218,6 +252,7 @@ export interface BuildPostDetailInput {
   toc: readonly TocEntry[];
   recommendedArticles: readonly RecommendedArticle[];
   siteOrigin?: string;
+  locale?: Locale;
 }
 
 function resolveTitleEmphasis(title: string, rawEmphasis: string | undefined): string | undefined {
@@ -233,8 +268,14 @@ function resolveReadTime(readTime: number): number {
   return Math.max(1, Math.round(readTime || 1));
 }
 
+function buildCanonicalPostUrl(siteOrigin: string, slug: string, locale: Locale): string {
+  const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
+  return `${siteOrigin.replace(/\/$/, '')}${prefix}/posts/${slug}`;
+}
+
 export function buildEditorialPostDetail(input: BuildPostDetailInput): EditorialPostDetail | null {
-  const { metadata, rawBody, toc, recommendedArticles, siteOrigin = DEFAULT_SITE_ORIGIN } = input;
+  const { metadata, rawBody, toc, recommendedArticles } = input;
+  const locale = input.locale ?? DEFAULT_LOCALE;
   const slug = trimOptional(metadata.slug) ?? '';
   const title = trimOptional(metadata.title) ?? '';
   if (!isValidPostSlug(slug) || !title || !rawBody.trim()) {
@@ -242,7 +283,7 @@ export function buildEditorialPostDetail(input: BuildPostDetailInput): Editorial
   }
 
   const category = resolvePostCategory(metadata.category, metadata.tags);
-  const canonicalUrl = `${siteOrigin.replace(/\/$/, '')}/posts/${slug}`;
+  const canonicalUrl = buildCanonicalPostUrl(input.siteOrigin ?? DEFAULT_SITE_ORIGIN, slug, locale);
   const isoDate = metadata.date || '';
 
   return {
@@ -251,9 +292,9 @@ export function buildEditorialPostDetail(input: BuildPostDetailInput): Editorial
     titleEmphasis: resolveTitleEmphasis(title, metadata.titleEmphasis),
     excerpt: resolveExcerpt(metadata),
     category,
-    categoryLabel: getCategoryLabel(category),
+    categoryLabel: getCategoryLabel(category, locale),
     notebookNumber: trimOptional(metadata.notebookNumber),
-    formattedDate: formatPostDetailDate(isoDate),
+    formattedDate: formatPostDetailDate(isoDate, locale),
     isoDate,
     readTime: resolveReadTime(metadata.readTime),
     author: normalizeAuthorProfile(metadata),
@@ -262,7 +303,9 @@ export function buildEditorialPostDetail(input: BuildPostDetailInput): Editorial
     toc,
     repository: normalizeRepositoryReference(metadata.repository),
     canonicalUrl,
-    socialShareTargets: buildSocialShareTargets(canonicalUrl, title),
+    socialShareTargets: buildSocialShareTargets(canonicalUrl, title, locale),
     recommendedArticles,
+    locale: metadata.locale ?? locale,
+    isFallbackLocale: Boolean(metadata.isFallbackLocale),
   };
 }

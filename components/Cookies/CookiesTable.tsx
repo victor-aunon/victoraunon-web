@@ -1,4 +1,7 @@
-import cookies from 'app/cookies/cookies';
+'use client';
+
+import { getCookiesForLocale } from 'app/[locale]/cookies/cookies';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 import type { JSX } from 'react';
 
@@ -6,19 +9,38 @@ interface CookiesTableProps {
   cookieType?: string;
 }
 
+const HEADERS = {
+  es: {
+    cookie: 'Cookie',
+    purpose: 'Finalidad',
+    expiry: 'Caducidad',
+    type: 'Tipo',
+  },
+  en: {
+    cookie: 'Cookie',
+    purpose: 'Purpose',
+    expiry: 'Expiry',
+    type: 'Type',
+  },
+} as const;
+
 export default function CookiesTable(props: CookiesTableProps): JSX.Element {
+  const { locale } = useI18n();
+  const headers = HEADERS[locale];
+  const entries = getCookiesForLocale(locale);
+
   return (
     <table className="w-full my-4">
       <thead className="text-indigo-400 text-xl font-semibold">
         <tr>
-          <th>Cookie</th>
-          <th>Finalidad</th>
-          <th>Caducidad</th>
-          <th>Tipo</th>
+          <th>{headers.cookie}</th>
+          <th>{headers.purpose}</th>
+          <th>{headers.expiry}</th>
+          <th>{headers.type}</th>
         </tr>
       </thead>
       <tbody>
-        {cookies
+        {entries
           .filter((cookie) =>
             props.cookieType !== undefined ? cookie.typeSlug === props.cookieType : cookie.typeSlug,
           )

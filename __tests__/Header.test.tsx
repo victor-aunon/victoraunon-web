@@ -31,7 +31,7 @@ describe('Header — Tailwind-based nav', () => {
 
   it('renders the profile image with correct alt text', () => {
     render(<Header />);
-    const img = screen.getByAltText('Photo of Víctor Auñón');
+    const img = screen.getByAltText('Fotografía de Víctor Auñón');
     expect(img).toBeInTheDocument();
   });
 
@@ -39,7 +39,13 @@ describe('Header — Tailwind-based nav', () => {
     render(<Header />);
     const link = screen.getByRole('link', { name: 'Sobre mí' });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute('href', '/about');
+    expect(link).toHaveAttribute('href', '/sobre-mi');
+  });
+
+  it('renders the ES / EN language switcher', () => {
+    render(<Header />);
+    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en');
   });
 
   it('renders the "Contáctame" navigation link', () => {
