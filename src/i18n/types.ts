@@ -175,17 +175,44 @@ export interface Dictionary {
     readonly eyebrow: string;
     readonly title: string;
     readonly subtitle: string;
+    readonly topicLabel: string;
+    readonly topics: {
+      readonly architecture: string;
+      readonly consulting: string;
+      readonly product: string;
+      readonly general: string;
+    };
     readonly nameLabel: string;
     readonly namePlaceholder: string;
     readonly emailLabel: string;
     readonly emailPlaceholder: string;
     readonly messageLabel: string;
     readonly messagePlaceholder: string;
+    readonly privacyPrefix: string;
+    readonly privacyLinkLabel: string;
     readonly submit: string;
     readonly sending: string;
+    readonly successTitle: string;
     readonly successMessage: string;
+    readonly sendAnother: string;
     readonly errorMessage: string;
-    readonly recaptchaRequired: string;
+    readonly rateLimitedMessage: string;
+    readonly validationErrors: {
+      readonly name: string;
+      readonly email: string;
+      readonly message: string;
+      readonly privacy: string;
+    };
+    readonly asideEyebrow: string;
+    readonly asideTitle: string;
+    readonly asideDescription: string;
+    readonly responseSla: string;
+    readonly locationLabel: string;
+    readonly directEmailLabel: string;
+    readonly bookingCtaLabel: string;
+    readonly errorTitle: string;
+    readonly errorDescription: string;
+    readonly errorRetry: string;
   };
   readonly legalPage: {
     readonly metaTitle: string;
