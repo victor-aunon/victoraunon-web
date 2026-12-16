@@ -16,7 +16,7 @@ interface EditorialAboutViewProps {
 
 export default function EditorialAboutView({ data }: EditorialAboutViewProps): JSX.Element {
   return (
-    <div className="relative w-full max-w-6xl mx-auto px-5 md:px-12 pb-20">
+    <div className="relative w-full flex flex-col pb-20">
       <ReadingHorizon />
 
       <AboutHeroSection hero={data.hero} />

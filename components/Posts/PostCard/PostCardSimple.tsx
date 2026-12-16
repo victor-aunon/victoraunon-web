@@ -6,13 +6,16 @@ import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
 import type { PostMetadata } from 'types/Post';
 import { Card, CardContent } from 'components/ui/card';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 import type { JSX } from 'react';
 
 export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
+  const { pathFor } = useI18n();
+
   return (
     <li className="list-none">
-      <Link href={`/posts/${postInfo.slug}`} className="block group h-full px-4">
+      <Link href={pathFor('posts', postInfo.slug)} className="block group h-full px-4">
         <BorderGlowWrapper>
           <Card className="h-full overflow-hidden border-zinc-800 bg-zinc-900 hover:border-zinc-600 transition-colors flex flex-row items-stretch">
             {/* Cover image or fallback grain SVG — compact for simple list view */}

@@ -48,9 +48,9 @@ describe('Header — Tailwind-based nav', () => {
     expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en');
   });
 
-  it('renders the "Contáctame" navigation link', () => {
+  it('renders the "Trabajemos juntos" navigation link', () => {
     render(<Header />);
-    const link = screen.getByRole('link', { name: 'Contáctame' });
+    const link = screen.getByRole('link', { name: 'Trabajemos juntos' });
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute('href', '/contact');
   });

@@ -1,12 +1,16 @@
+'use client';
+
 import Link from 'next/link';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 interface ServicesErrorStateProps {
   readonly onRetry?: () => void;
 }
 
 export default function ServicesErrorState({ onRetry }: ServicesErrorStateProps): JSX.Element {
+  const { pathFor } = useI18n();
   return (
     <section
       role="alert"
@@ -44,7 +48,7 @@ export default function ServicesErrorState({ onRetry }: ServicesErrorStateProps)
         ) : null}
 
         <Link
-          href="/contact"
+          href={pathFor('contact')}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary font-mono text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <span>Ir a contacto directo</span>

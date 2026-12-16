@@ -9,6 +9,7 @@ import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
 import type { PostMetadata } from 'types/Post';
 import { Card, CardContent } from 'components/ui/card';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 interface PostCardParams {
   postInfo: PostMetadata;
@@ -18,10 +19,11 @@ interface PostCardParams {
 export default function PostCard({ postInfo, isAnimated = false }: PostCardParams): JSX.Element {
   // QueryContext kept for any future query-dependent filtering at card level
   const { query: _query } = useContext(QueryContext);
+  const { pathFor } = useI18n();
 
   return (
     <li className="list-none">
-      <Link href={`/posts/${postInfo.slug}`} className="block group h-full px-4">
+      <Link href={pathFor('posts', postInfo.slug)} className="block group h-full px-4">
         <BorderGlowWrapper isAnimated={isAnimated}>
           <Card className="h-full overflow-hidden border-zinc-800 bg-zinc-900 hover:border-zinc-600 transition-colors">
             {/* Cover image or fallback grain SVG */}

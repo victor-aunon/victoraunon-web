@@ -35,7 +35,9 @@ describe('EditorialServicesView', () => {
     render(<EditorialServicesView data={SERVICES_CATALOG_BASE} />);
 
     expect(screen.getByText(/Oferta de Consultoría/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tarifario & Modalidades N° 03/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Para Clientes & Fundadores — Oferta de Consultoría/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Estado del Atelier/i)).toBeInTheDocument();
     expect(screen.getByText(/< 24h laborables/i)).toBeInTheDocument();
     expect(screen.getByText(/Acuerdo NDA previo disponible/i)).toBeInTheDocument();
@@ -133,7 +135,7 @@ describe('EditorialServicesView', () => {
     mockedPathname = '/services';
     render(<HeaderNav variant="desktop" />);
 
-    const servicesLink = screen.getByRole('link', { name: 'Servicios' });
+    const servicesLink = screen.getByRole('link', { name: 'Para clientes/Servicios' });
     expect(servicesLink).toHaveAttribute('href', '/servicios');
     expect(servicesLink).toHaveAttribute('aria-current', 'page');
   });

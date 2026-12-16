@@ -233,7 +233,7 @@ export const ABOUT_PROFILE_DATA: AboutViewModel = {
       tone: 'primary',
       primaryAction: {
         label: 'Ver servicios y cómo trabajo',
-        href: '/services',
+        href: '/servicios',
         external: false,
       },
     },

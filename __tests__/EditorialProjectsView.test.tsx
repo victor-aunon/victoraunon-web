@@ -50,7 +50,7 @@ describe('EditorialProjectsView', () => {
     const servicesLink = screen.getByRole('link', {
       name: /Consultar servicios y modelos de trabajo/i,
     });
-    expect(servicesLink).toHaveAttribute('href', '/services');
+    expect(servicesLink).toHaveAttribute('href', '/servicios');
 
     const contactLink = screen.getByRole('link', {
       name: /Agendar llamada técnica de 20 min/i,

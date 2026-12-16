@@ -9,10 +9,7 @@ interface AboutHeroSectionProps {
 
 export default function AboutHeroSection({ hero }: AboutHeroSectionProps): JSX.Element {
   return (
-    <section
-      aria-labelledby="about-hero-heading"
-      className="relative w-full pt-8 md:pt-12 pb-16 md:pb-20"
-    >
+    <section aria-labelledby="about-hero-heading" className="relative w-full pt-8 pb-16 md:pb-20">
       <div className="flex items-center gap-3 mb-6">
         <span
           aria-hidden="true"
@@ -22,7 +19,6 @@ export default function AboutHeroSection({ hero }: AboutHeroSectionProps): JSX.E
           {hero.sectionTracker}
         </span>
         <span aria-hidden="true" className="atelier-rule-draw h-px flex-1 bg-outline-variant/30" />
-        <span className="font-mono text-xs text-outline shrink-0">{hero.atelierCode}</span>
       </div>
 
       <div className="max-w-4xl mb-12">

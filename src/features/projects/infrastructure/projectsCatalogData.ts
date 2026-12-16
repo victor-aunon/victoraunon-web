@@ -241,7 +241,7 @@ export const PROJECTS_CATALOG_DATA: ProjectsCatalogInput = {
       'Colaboro con fundadores y equipos técnicos que valoran la velocidad, la autonomía y la artesanía en el código. Desde auditorías de renderizado gráfico hasta el desarrollo integral de motores y prototipos fundacionales.',
     primaryCta: {
       label: 'Consultar servicios y modelos de trabajo',
-      href: '/services',
+      href: '/servicios',
       variant: 'primary',
       external: false,
     },

@@ -1,12 +1,16 @@
+'use client';
+
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import Link from 'next/link';
 import type { JSX } from 'react';
+import { useI18n } from 'src/i18n/I18nProvider';
 
 interface ProjectsErrorStateProps {
   readonly onRetry?: () => void;
 }
 
 export default function ProjectsErrorState({ onRetry }: ProjectsErrorStateProps): JSX.Element {
+  const { pathFor } = useI18n();
   return (
     <section
       aria-labelledby="projects-error-heading"
@@ -45,7 +49,7 @@ export default function ProjectsErrorState({ onRetry }: ProjectsErrorStateProps)
         ) : null}
 
         <Link
-          href="/contact"
+          href={pathFor('contact')}
           className="atelier-pressable inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/40 font-sans text-sm font-medium transition-colors"
         >
           Ir a contacto directo

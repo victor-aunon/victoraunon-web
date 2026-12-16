@@ -16,7 +16,7 @@ export default function LegalDocumentShell({
   children,
 }: LegalDocumentShellProps): JSX.Element {
   return (
-    <article className="max-w-4xl mx-auto py-8 md:py-12 flex flex-col gap-8">
+    <article className="max-w-4xl mx-auto pt-8 pb-12 flex flex-col gap-8">
       <header className="flex flex-col gap-4 pb-8 border-b border-outline-variant/35">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest">
           <span className="text-primary">{eyebrow}</span>

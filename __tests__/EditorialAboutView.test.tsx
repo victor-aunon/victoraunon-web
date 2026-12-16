@@ -49,7 +49,7 @@ describe('EditorialAboutView', () => {
     render(<EditorialAboutView data={ABOUT_PROFILE_DATA} />);
 
     const servicesLink = screen.getByRole('link', { name: /Ver servicios y cómo trabajo/i });
-    expect(servicesLink).toHaveAttribute('href', '/services');
+    expect(servicesLink).toHaveAttribute('href', '/servicios');
 
     const githubLink = screen.getByRole('link', { name: /Explorar repositorios en GitHub/i });
     expect(githubLink).toHaveAttribute('href', 'https://github.com/victor-aunon');
