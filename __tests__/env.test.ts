@@ -12,6 +12,12 @@ describe('src/config/env', () => {
       DISQUS_SHORTNAME: '',
       GOOGLE_TAG_ID: '',
       SERVICES_BOOKING_URL: '',
+      RESEND_API_KEY: '',
+      RESEND_AUDIENCE_ID: '',
+      CONTACT_FROM_EMAIL: '',
+      CONTACT_TO_EMAIL: '',
+      NEWSLETTER_FROM_EMAIL: '',
+      HEALTH_CHECK_TOKEN: '',
       IS_VERCEL: false,
     });
   });
@@ -25,6 +31,12 @@ describe('src/config/env', () => {
       REACT_APP_DISQUS_SHORTNAME: 'victoraunon',
       REACT_APP_GOOGLE_TAG_ID: 'GTM-XXXX',
       NEXT_PUBLIC_SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',
+      RESEND_API_KEY: 're_test_123',
+      RESEND_AUDIENCE_ID: 'aud_test_456',
+      CONTACT_FROM_EMAIL: 'contacto@victoraunon.com',
+      CONTACT_TO_EMAIL: 'victor@victoraunon.com',
+      NEWSLETTER_FROM_EMAIL: 'newsletter@victoraunon.com',
+      HEALTH_CHECK_TOKEN: 'health-secret-token',
       VERCEL: '1',
     });
 
@@ -36,6 +48,12 @@ describe('src/config/env', () => {
       DISQUS_SHORTNAME: 'victoraunon',
       GOOGLE_TAG_ID: 'GTM-XXXX',
       SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',
+      RESEND_API_KEY: 're_test_123',
+      RESEND_AUDIENCE_ID: 'aud_test_456',
+      CONTACT_FROM_EMAIL: 'contacto@victoraunon.com',
+      CONTACT_TO_EMAIL: 'victor@victoraunon.com',
+      NEWSLETTER_FROM_EMAIL: 'newsletter@victoraunon.com',
+      HEALTH_CHECK_TOKEN: 'health-secret-token',
       IS_VERCEL: true,
     });
   });

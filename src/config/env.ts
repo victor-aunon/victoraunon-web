@@ -8,6 +8,12 @@ export interface Env {
   readonly DISQUS_SHORTNAME: string;
   readonly GOOGLE_TAG_ID: string;
   readonly SERVICES_BOOKING_URL: string;
+  readonly RESEND_API_KEY: string;
+  readonly RESEND_AUDIENCE_ID: string;
+  readonly CONTACT_FROM_EMAIL: string;
+  readonly CONTACT_TO_EMAIL: string;
+  readonly NEWSLETTER_FROM_EMAIL: string;
+  readonly HEALTH_CHECK_TOKEN: string;
   readonly IS_VERCEL: boolean;
 }
 
@@ -18,6 +24,10 @@ function pick(...candidates: Array<string | undefined>): string | undefined {
     }
   }
   return undefined;
+}
+
+function pickString(...candidates: Array<string | undefined>): string {
+  return pick(...candidates) ?? '';
 }
 
 function asPort(value: string | undefined): number {
@@ -39,12 +49,20 @@ export function parseEnv(source: RawEnv): Env {
   return {
     APP_ENV: asAppEnv(pick(source.APP_ENV, source.NODE_ENV)),
     PORT: asPort(pick(source.PORT)),
-    FORM_ID: pick(source.REACT_APP_FORM_ID) ?? '',
-    RECAPTCHA_SITE_KEY: pick(source.REACT_APP_RECAPTCHA_SITE_KEY) ?? '',
-    DISQUS_SHORTNAME: pick(source.REACT_APP_DISQUS_SHORTNAME) ?? '',
-    GOOGLE_TAG_ID: pick(source.REACT_APP_GOOGLE_TAG_ID) ?? '',
-    SERVICES_BOOKING_URL:
-      pick(source.NEXT_PUBLIC_SERVICES_BOOKING_URL, source.SERVICES_BOOKING_URL) ?? '',
+    FORM_ID: pickString(source.REACT_APP_FORM_ID),
+    RECAPTCHA_SITE_KEY: pickString(source.REACT_APP_RECAPTCHA_SITE_KEY),
+    DISQUS_SHORTNAME: pickString(source.REACT_APP_DISQUS_SHORTNAME),
+    GOOGLE_TAG_ID: pickString(source.REACT_APP_GOOGLE_TAG_ID),
+    SERVICES_BOOKING_URL: pickString(
+      source.NEXT_PUBLIC_SERVICES_BOOKING_URL,
+      source.SERVICES_BOOKING_URL,
+    ),
+    RESEND_API_KEY: pickString(source.RESEND_API_KEY),
+    RESEND_AUDIENCE_ID: pickString(source.RESEND_AUDIENCE_ID),
+    CONTACT_FROM_EMAIL: pickString(source.CONTACT_FROM_EMAIL),
+    CONTACT_TO_EMAIL: pickString(source.CONTACT_TO_EMAIL),
+    NEWSLETTER_FROM_EMAIL: pickString(source.NEWSLETTER_FROM_EMAIL),
+    HEALTH_CHECK_TOKEN: pickString(source.HEALTH_CHECK_TOKEN),
     IS_VERCEL: Boolean(pick(source.VERCEL)),
   };
 }
