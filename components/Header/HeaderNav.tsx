@@ -11,22 +11,23 @@ interface HeaderNavProps {
 interface NavItem {
   readonly href: string;
   readonly label: string;
-  readonly matchPath: string | null;
+  readonly matchPaths: readonly string[];
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: '/', label: 'Artículos', matchPath: '/' },
-  { href: '/proyectos', label: 'Proyectos', matchPath: '/proyectos' },
-  { href: '/services', label: 'Servicios', matchPath: '/services' },
-  { href: '/about', label: 'Sobre mí', matchPath: '/about' },
+  { href: '/', label: 'Artículos', matchPaths: ['/'] },
+  { href: '/proyectos', label: 'Proyectos', matchPaths: ['/proyectos'] },
+  { href: '/services', label: 'Servicios', matchPaths: ['/services'] },
+  { href: '/about', label: 'Sobre mí', matchPaths: ['/about', '/sobre-mi'] },
 ];
 
 function isItemActive(pathname: string, item: NavItem): boolean {
-  if (!item.matchPath) return false;
-  if (item.matchPath === '/') {
-    return pathname === '/' || pathname.startsWith('/posts');
-  }
-  return pathname === item.matchPath || pathname.startsWith(`${item.matchPath}/`);
+  return item.matchPaths.some((matchPath) => {
+    if (matchPath === '/') {
+      return pathname === '/' || pathname.startsWith('/posts');
+    }
+    return pathname === matchPath || pathname.startsWith(`${matchPath}/`);
+  });
 }
 
 export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {

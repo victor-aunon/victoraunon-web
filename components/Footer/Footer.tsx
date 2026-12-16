@@ -30,7 +30,7 @@ export default function Footer(): JSX.Element {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/victoraunon/"
+                  href="https://www.linkedin.com/in/angelaunon/?locale=es-ES"
                   rel="noopener noreferrer"
                   target="_blank"
                   className="hover:text-primary transition-colors"
@@ -44,7 +44,7 @@ export default function Footer(): JSX.Element {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-primary transition-colors">
+                <Link href="/sobre-mi" className="hover:text-primary transition-colors">
                   Sobre mí
                 </Link>
               </li>
