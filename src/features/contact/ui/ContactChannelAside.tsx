@@ -50,6 +50,8 @@ export default function ContactChannelAside({
         <div className="flex flex-col gap-3">
           <a
             href={`mailto:${DIRECT_EMAIL}`}
+            data-umami-event="direct-email-click"
+            data-umami-event-source="contact"
             className="atelier-pressable inline-flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface-container-high border border-outline-variant/40 text-on-surface hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span className="inline-flex items-center gap-2.5 min-w-0">
@@ -64,6 +66,8 @@ export default function ContactChannelAside({
               href={trimmedBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-umami-event="booking-click"
+              data-umami-event-source="contact"
               className="atelier-pressable inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-mono text-xs font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />

@@ -47,6 +47,8 @@ export default function DirectContactSection({
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href={`mailto:${contact.email}`}
+              data-umami-event="direct-email-click"
+              data-umami-event-source="services"
               className="atelier-pressable group/mail inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-mono text-xs font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Mail
@@ -61,6 +63,8 @@ export default function DirectContactSection({
                 href={contact.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="booking-click"
+                data-umami-event-source="services"
                 className="atelier-pressable group/cal inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary font-mono text-xs tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Calendar
@@ -72,6 +76,8 @@ export default function DirectContactSection({
             ) : (
               <Link
                 href={contact.bookingUrl}
+                data-umami-event="booking-click"
+                data-umami-event-source="services"
                 className="atelier-pressable group/cal inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary font-mono text-xs tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Calendar

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { useState, type FormEvent, type JSX } from 'react';
+import { trackEvent } from 'lib/umami';
 import { useI18n } from 'src/i18n/I18nProvider';
 import type { Dictionary } from 'src/i18n/types';
 import { CONTACT_TOPICS, type ContactFieldErrors, type ContactTopic } from '../domain/contactTypes';
@@ -81,6 +82,7 @@ export default function ContactInquiryForm({ copy }: ContactInquiryFormProps): J
       });
 
       if (response.ok) {
+        trackEvent('contact-form-submit', { locale, topic });
         setSubmitted(true);
         return;
       }
