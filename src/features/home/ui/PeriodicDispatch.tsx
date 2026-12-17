@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent, type JSX } from 'react';
+import { trackEvent } from 'lib/umami';
 import { useI18n } from 'src/i18n/I18nProvider';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -85,6 +86,7 @@ export default function PeriodicDispatch(): JSX.Element {
       });
 
       if (response.ok) {
+        trackEvent('newsletter-subscribe', { locale });
         setSubmitted(true);
         return;
       }

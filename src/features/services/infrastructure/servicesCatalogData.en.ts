@@ -200,15 +200,11 @@ export const SERVICES_CATALOG_BASE_EN: ServicesViewModel = {
     bookingUrl: '/en/contact',
     bookingIsExternal: false,
     bookingCtaLabel: 'Book a 20-min call',
-    administrativeNotes: [
-      'Direct EU invoicing',
-      'Payments in EUR / USD / Stablecoins',
-      'Standard NDA available',
-    ],
+    administrativeNotes: [],
     authorName: 'Víctor Auñón',
     authorRole: 'Principal Engineer & Consultant',
     authorQuote:
-      '“I build software with the rigor of a precision workshop: less noise, better decisions, and results that endure.”',
+      '“I prefer clear code and well-thought-out decisions over adding unnecessary complexity to a project.”',
     authorLocation: 'BASE: SPAIN (CET)',
     authorPortraitUrl: 'https://github.com/victor-aunon.png?size=200',
     authorInitials: 'VA',

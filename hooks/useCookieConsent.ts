@@ -9,8 +9,8 @@ interface UseCookieConsent {
   denyConsent: () => void;
   isPreferencesVisible: boolean;
   setIsPreferencesVisible: React.Dispatch<React.SetStateAction<boolean>>;
-  handleAnalyticsChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  allowAnalytics: boolean;
+  handleCommentsChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  allowComments: boolean;
   shouldShowBanner: boolean;
 }
 
@@ -19,97 +19,74 @@ interface CookieConsent {
   categories: string[];
 }
 
-type ConsentState = 'granted' | 'denied';
-
-interface ConsentParams {
-  ad_storage: ConsentState;
-  analytics_storage: ConsentState;
-}
-
-type Gtag = (command: 'consent', action: 'update', params: ConsentParams) => void;
-
-interface GtagEntry {
-  gtagfun: Gtag;
-}
-
 const THREE_MONTHS_SECONDS = 60 * 60 * 24 * 30 * 3;
-
-function isGtagEntry(entry: unknown): entry is GtagEntry {
-  return (
-    typeof entry === 'object' &&
-    entry !== null &&
-    'gtagfun' in entry &&
-    typeof entry.gtagfun === 'function'
-  );
-}
-
-function getGtag(): Gtag | undefined {
-  const entries = window.dataLayer ?? [];
-  const match = entries.find(isGtagEntry);
-  return match?.gtagfun;
-}
-
-function updateAnalyticsConsent(analyticsStorage: ConsentState): void {
-  const gtag = getGtag();
-  gtag?.('consent', 'update', {
-    ad_storage: 'denied',
-    analytics_storage: analyticsStorage,
-  });
-}
+const CONSENT_CHANGED_EVENT = 'cookie-consent-changed';
 
 function readStoredConsent(): CookieConsent | undefined {
   if (!hasCookie('cookieConsent')) return undefined;
   const raw = getCookie('cookieConsent')?.valueOf();
   if (typeof raw !== 'string') return undefined;
-  return JSON.parse(raw) as CookieConsent;
+  try {
+    return JSON.parse(raw) as CookieConsent;
+  } catch {
+    return undefined;
+  }
 }
 
 function writeStoredConsent(consent: CookieConsent): void {
   setCookie('cookieConsent', consent, { maxAge: THREE_MONTHS_SECONDS });
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
+  }
 }
 
-function resolveCategories(includeAnalytics: boolean): string[] {
-  return includeAnalytics ? ['required', 'analytics'] : ['required'];
+function resolveCategories(includeComments: boolean): string[] {
+  return includeComments ? ['required', 'comments'] : ['required'];
 }
 
 export default function useCookieConsent(): UseCookieConsent {
   const [shouldShowBanner, setShouldShowBanner] = useState(true);
   const [isPreferencesVisible, setIsPreferencesVisible] = useState(false);
-  const [allowAnalytics, setAllowAnalytics] = useState(false);
+  const [allowComments, setAllowComments] = useState(false);
 
   useEffect(() => {
-    const stored = readStoredConsent();
-    if (!stored) return;
-    if (stored.accepted) setShouldShowBanner(false);
-    if (!stored.categories.includes('analytics')) return;
-    setAllowAnalytics(true);
-    updateAnalyticsConsent('granted');
-  }, [shouldShowBanner]);
+    const syncFromCookie = (): void => {
+      const stored = readStoredConsent();
+      if (!stored) return;
+      setShouldShowBanner(!stored.accepted);
+      setAllowComments(stored.categories.includes('comments'));
+    };
 
-  const accept = (grantAnalytics: boolean): void => {
-    setAllowAnalytics(grantAnalytics);
-    writeStoredConsent({ accepted: true, categories: resolveCategories(grantAnalytics) });
-    if (grantAnalytics) updateAnalyticsConsent('granted');
+    syncFromCookie();
+    window.addEventListener(CONSENT_CHANGED_EVENT, syncFromCookie);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED_EVENT, syncFromCookie);
+    };
+  }, []);
+
+  const accept = (grantComments: boolean): void => {
+    setAllowComments(grantComments);
+    writeStoredConsent({ accepted: true, categories: resolveCategories(grantComments) });
     setIsPreferencesVisible(false);
     setShouldShowBanner(false);
   };
 
   const denyConsent = (): void => {
     writeStoredConsent({ accepted: false, categories: [] });
+    setAllowComments(false);
     setIsPreferencesVisible(true);
     setShouldShowBanner(true);
-    updateAnalyticsConsent('denied');
     window.location.reload();
   };
 
   return {
     shouldShowBanner,
-    acceptConsent: (onlyRequired = false) => accept(!onlyRequired && allowAnalytics),
+    acceptConsent: (onlyRequired = false) => accept(!onlyRequired && allowComments),
     acceptConsentAll: () => accept(true),
     denyConsent,
     isPreferencesVisible,
     setIsPreferencesVisible,
-    handleAnalyticsChange: (e) => setAllowAnalytics(e.target.checked),
-    allowAnalytics,
+    handleCommentsChange: (e) => setAllowComments(e.target.checked),
+    allowComments,
   };
 }

@@ -22,7 +22,7 @@ export default function Cookies(): JSX.Element {
         eyebrow="Transparency · Cookies"
         referenceCode="POLICY N° 03"
         title="Cookies Policy"
-        subtitle="Clear information about the technical and analytics cookies used on this website and how to manage or revoke your consent."
+        subtitle="Clear information about the technical and third-party comment cookies (Disqus) used on this website, our cookieless Umami analytics, and how to manage your consent."
       >
         <p>
           On <strong>{name}</strong> we use cookies or other files with similar functionality
@@ -85,14 +85,16 @@ export default function Cookies(): JSX.Element {
 
         <h2>Cookie Declaration</h2>
         <p>
-          <strong>{name}</strong> uses first-party and third-party technical, customization, and
-          analytics cookies for the purposes detailed in the following cookie declaration:
+          <strong>{name}</strong> uses a first-party technical cookie to remember your consent
+          choice and, only if you opt in, third-party cookies from <strong>Disqus</strong> to load
+          blog comments. We do <strong>not</strong> use analytics or advertising cookies: aggregate
+          traffic and client-side error metrics are collected via self-hosted <strong>Umami</strong>{' '}
+          without cookies or personal data storage.
         </p>
         <CookiesTable />
         <p>
-          For analytics cookies we require your consent, which you can provide by clicking the
-          &ldquo;Accept all&rdquo; button in the information banner displayed when visiting our
-          website.
+          For third-party comment cookies (Disqus) we require your consent, which you can provide
+          via the cookie banner or directly in the comments section of any article.
         </p>
         <p>
           If you disable cookies, you will still be able to access the website, though browsing may
@@ -184,7 +186,7 @@ export default function Cookies(): JSX.Element {
       eyebrow="Transparencia · Cookies"
       referenceCode="POLÍTICA N° 03"
       title="Política de cookies"
-      subtitle="Información detallada sobre las cookies técnicas y de análisis utilizadas en este sitio web y cómo configurar o revocar tu consentimiento."
+      subtitle="Información detallada sobre las cookies técnicas y de comentarios de terceros (Disqus) utilizadas en este sitio, nuestra analítica sin cookies con Umami y cómo gestionar tu consentimiento."
     >
       <p>
         En <strong>{name}</strong> utilizamos las cookies u otros archivos de funcionalidad similar
@@ -261,15 +263,18 @@ export default function Cookies(): JSX.Element {
 
       <h2>Declaración de cookies</h2>
       <p>
-        <strong>{name}</strong> está utilizando cookies propias y de terceros de tipo técnicas,
-        personalización y análisis, para las finalidades que a continuación se exponen en la
-        siguiente declaración de cookies:
+        <strong>{name}</strong> utiliza únicamente una cookie técnica propia para recordar tus
+        preferencias de consentimiento y, solo si lo aceptas, cookies de terceros de{' '}
+        <strong>Disqus</strong> para cargar los comentarios en los artículos del blog. Este sitio{' '}
+        <strong>no utiliza cookies de análisis ni publicitarias</strong>: la medición agregada de
+        tráfico y errores de navegador se realiza mediante <strong>Umami autoalojado</strong> en
+        servidor propio, sin cookies ni almacenamiento de datos personales.
       </p>
       <CookiesTable />
       <p>
-        Para las cookies de análisis necesitamos su consentimiento que podremos obtener si pulsa en
-        el botón “Aceptar todas” en el mensaje de información que se muestra al acceder a nuestra
-        página web.
+        Para las cookies de comentarios de terceros (Disqus) necesitamos tu consentimiento, que
+        puedes otorgar desde el aviso inicial de cookies o directamente en el bloque de comentarios
+        de cualquier artículo.
       </p>
       <p>
         Si desactiva las cookies, podrá seguir accediendo a la web pero puede que la navegación por

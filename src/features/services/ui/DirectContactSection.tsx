@@ -28,10 +28,6 @@ export default function DirectContactSection({
         />
 
         <div className="lg:col-span-7 relative z-10 flex flex-col gap-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            Atelier Directo
-          </p>
-
           <h2
             id="atelier-directo-heading"
             className="font-serif text-3xl sm:text-4xl lg:text-5xl text-on-surface font-normal leading-tight"
@@ -47,6 +43,8 @@ export default function DirectContactSection({
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href={`mailto:${contact.email}`}
+              data-umami-event="direct-email-click"
+              data-umami-event-source="services"
               className="atelier-pressable group/mail inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-mono text-xs font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Mail
@@ -61,6 +59,8 @@ export default function DirectContactSection({
                 href={contact.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="booking-click"
+                data-umami-event-source="services"
                 className="atelier-pressable group/cal inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary font-mono text-xs tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Calendar
@@ -72,6 +72,8 @@ export default function DirectContactSection({
             ) : (
               <Link
                 href={contact.bookingUrl}
+                data-umami-event="booking-click"
+                data-umami-event-source="services"
                 className="atelier-pressable group/cal inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-surface-container-high border border-outline-variant/50 text-on-surface hover:border-primary/50 hover:text-primary font-mono text-xs tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Calendar
@@ -83,14 +85,16 @@ export default function DirectContactSection({
             )}
           </div>
 
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-outline-variant/25 font-mono text-xs text-outline">
-            {contact.administrativeNotes.map((note) => (
-              <li key={note} className="inline-flex items-center gap-2">
-                <span className="w-1 h-1 rounded-full bg-primary-container" aria-hidden="true" />
-                <span>{note}</span>
-              </li>
-            ))}
-          </ul>
+          {contact.administrativeNotes.length > 0 ? (
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-outline-variant/25 font-mono text-xs text-outline">
+              {contact.administrativeNotes.map((note) => (
+                <li key={note} className="inline-flex items-center gap-2">
+                  <span className="w-1 h-1 rounded-full bg-primary-container" aria-hidden="true" />
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="lg:col-span-5 relative z-10">

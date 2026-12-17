@@ -200,15 +200,11 @@ export const SERVICES_CATALOG_BASE: ServicesViewModel = {
     bookingUrl: '/contact',
     bookingIsExternal: false,
     bookingCtaLabel: 'Agendar llamada de 20 min',
-    administrativeNotes: [
-      'Facturación directa en la UE',
-      'Pagos en EUR / USD / Stablecoins',
-      'Firma de NDA estándar',
-    ],
+    administrativeNotes: [],
     authorName: 'Víctor Auñón',
     authorRole: 'Ingeniero & Consultor Principal',
     authorQuote:
-      '«Construyo software con el rigor de un taller de precisión: menos ruido, mejores decisiones y resultados que perduran.»',
+      '«Prefiero el código claro y las decisiones bien pensadas antes que complicar un proyecto sin necesidad.»',
     authorLocation: 'BASE: ESPAÑA (CET)',
     authorPortraitUrl: 'https://github.com/victor-aunon.png?size=200',
     authorInitials: 'VA',

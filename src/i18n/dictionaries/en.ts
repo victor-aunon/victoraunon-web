@@ -34,7 +34,7 @@ export const enDictionary: Dictionary = {
   },
   cookiesBanner: {
     message:
-      'We use first-party and third-party cookies to analyze traffic and improve your experience.',
+      'We use an essential technical cookie and, only with your consent, Disqus cookies for comments. Our analytics (Umami) does not use cookies.',
     policyLink: 'Cookies policy',
     accept: 'Accept',
     reject: 'Reject',
@@ -216,13 +216,15 @@ export const enDictionary: Dictionary = {
       message: 'Please share a bit more context (at least 10 characters).',
       privacy: 'You must accept the privacy policy before submitting.',
     },
-    asideEyebrow: 'Direct Atelier',
-    asideTitle: 'Direct workshop channels',
+    asideTitle: 'Direct communication channels',
     asideDescription:
       'If you prefer reaching out directly or scheduling an initial technical fit call, here are my direct channels.',
     responseSla: 'Personal reply within 24–48 business hours',
     locationLabel: 'Valencia, Spain · Remote (CET)',
     directEmailLabel: 'Direct email',
+    whatsappLabel: 'Business WhatsApp',
+    whatsappBadge: 'Direct message',
+    whatsappPrefill: 'Hi Víctor, reaching out from victoraunon.com to discuss a project.',
     bookingCtaLabel: 'Book a discovery call',
     errorTitle: 'Could not load the contact page',
     errorDescription:
@@ -286,7 +288,7 @@ export const enDictionary: Dictionary = {
     metaDescription: 'Detailed information about cookies used on victoraunon.com.',
     title: 'Cookies policy',
     intro:
-      'This site uses essential technical cookies and, only with your explicit consent, analytics cookies to measure aggregate traffic.',
+      'This site uses an essential technical cookie and, only with your consent, third-party Disqus cookies for comments. Site analytics (Umami) runs without cookies.',
     tableHeaders: {
       name: 'Name',
       provider: 'Provider',

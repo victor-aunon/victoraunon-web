@@ -4,7 +4,8 @@ export interface Env {
   readonly APP_ENV: 'development' | 'test' | 'production';
   readonly PORT: number;
   readonly DISQUS_SHORTNAME: string;
-  readonly GOOGLE_TAG_ID: string;
+  readonly UMAMI_SCRIPT_URL: string;
+  readonly UMAMI_WEBSITE_ID: string;
   readonly SERVICES_BOOKING_URL: string;
   readonly RESEND_API_KEY: string;
   readonly RESEND_AUDIENCE_ID: string;
@@ -48,7 +49,8 @@ export function parseEnv(source: RawEnv): Env {
     APP_ENV: asAppEnv(pick(source.APP_ENV, source.NODE_ENV)),
     PORT: asPort(pick(source.PORT)),
     DISQUS_SHORTNAME: pickString(source.REACT_APP_DISQUS_SHORTNAME),
-    GOOGLE_TAG_ID: pickString(source.REACT_APP_GOOGLE_TAG_ID),
+    UMAMI_SCRIPT_URL: pickString(source.NEXT_PUBLIC_UMAMI_SCRIPT_URL, source.UMAMI_SCRIPT_URL),
+    UMAMI_WEBSITE_ID: pickString(source.NEXT_PUBLIC_UMAMI_WEBSITE_ID, source.UMAMI_WEBSITE_ID),
     SERVICES_BOOKING_URL: pickString(
       source.NEXT_PUBLIC_SERVICES_BOOKING_URL,
       source.SERVICES_BOOKING_URL,

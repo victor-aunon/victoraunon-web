@@ -75,7 +75,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             REACT_APP_DISQUS_SHORTNAME=${{ vars.REACT_APP_DISQUS_SHORTNAME }}
-            REACT_APP_GOOGLE_TAG_ID=${{ vars.REACT_APP_GOOGLE_TAG_ID }}
+            NEXT_PUBLIC_UMAMI_SCRIPT_URL=${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
+            NEXT_PUBLIC_UMAMI_WEBSITE_ID=${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
             NEXT_PUBLIC_SERVICES_BOOKING_URL=${{ vars.NEXT_PUBLIC_SERVICES_BOOKING_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

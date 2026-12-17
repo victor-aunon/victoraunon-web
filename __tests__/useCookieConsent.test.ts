@@ -14,24 +14,20 @@ vi.mock('cookies-next', () => ({
 import useCookieConsent from 'hooks/useCookieConsent';
 
 describe('useCookieConsent', () => {
-  const mockGtag = vi.fn();
-
   beforeEach(() => {
     mockSetCookie.mockClear();
     mockHasCookie.mockReset();
     mockHasCookie.mockReturnValue(false);
     mockGetCookie.mockReset();
-    mockGtag.mockClear();
-    window.dataLayer = [{ gtagfun: mockGtag }];
   });
 
   it('shows the banner by default when no consent cookie exists', () => {
     const { result } = renderHook(() => useCookieConsent());
     expect(result.current.shouldShowBanner).toBe(true);
-    expect(result.current.allowAnalytics).toBe(false);
+    expect(result.current.allowComments).toBe(false);
   });
 
-  it('acceptConsentAll persists required+analytics cookie and grants analytics_storage', () => {
+  it('acceptConsentAll persists required+comments cookie and enables Disqus comments', () => {
     const { result } = renderHook(() => useCookieConsent());
 
     act(() => {
@@ -39,19 +35,15 @@ describe('useCookieConsent', () => {
     });
 
     expect(result.current.shouldShowBanner).toBe(false);
-    expect(result.current.allowAnalytics).toBe(true);
+    expect(result.current.allowComments).toBe(true);
     expect(mockSetCookie).toHaveBeenCalledWith(
       'cookieConsent',
-      { accepted: true, categories: ['required', 'analytics'] },
+      { accepted: true, categories: ['required', 'comments'] },
       expect.objectContaining({ maxAge: 60 * 60 * 24 * 30 * 3 }),
     );
-    expect(mockGtag).toHaveBeenCalledWith('consent', 'update', {
-      ad_storage: 'denied',
-      analytics_storage: 'granted',
-    });
   });
 
-  it('acceptConsent(true) persists only required cookies without granting analytics', () => {
+  it('acceptConsent(true) persists only required cookies without enabling comments', () => {
     const { result } = renderHook(() => useCookieConsent());
 
     act(() => {
@@ -59,11 +51,11 @@ describe('useCookieConsent', () => {
     });
 
     expect(result.current.shouldShowBanner).toBe(false);
+    expect(result.current.allowComments).toBe(false);
     expect(mockSetCookie).toHaveBeenCalledWith(
       'cookieConsent',
       { accepted: true, categories: ['required'] },
       expect.objectContaining({ maxAge: 60 * 60 * 24 * 30 * 3 }),
     );
-    expect(mockGtag).not.toHaveBeenCalled();
   });
 });
