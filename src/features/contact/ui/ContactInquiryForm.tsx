@@ -138,7 +138,7 @@ export default function ContactInquiryForm({ copy }: ContactInquiryFormProps): J
       />
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="font-mono text-xs uppercase tracking-widest text-outline">
+        <legend className="font-mono text-xs uppercase tracking-widest text-outline pb-2">
           {copy.topicLabel}
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -261,7 +261,7 @@ export default function ContactInquiryForm({ copy }: ContactInquiryFormProps): J
           />
           <label
             htmlFor="contact-privacy"
-            className="font-sans text-sm text-on-surface-variant leading-relaxed cursor-pointer"
+            className="font-sans text-sm text-on-surface-variant leading-relaxed cursor-pointer mt-1"
           >
             {copy.privacyPrefix}{' '}
             <Link
