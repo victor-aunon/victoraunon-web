@@ -143,12 +143,14 @@ export function formatPostDetailDate(isoDate: string, locale: Locale = DEFAULT_L
     : `${day} de ${monthName.toLowerCase()} de ${year}`;
 }
 
+const DEFAULT_AUTHOR_AVATAR_URL = 'https://github.com/victor-aunon.png?size=168';
+
 export function normalizeAuthorProfile(metadata: RawPostMetadata): AuthorProfile {
   const name = metadata.author?.trim() || DEFAULT_AUTHOR_NAME;
   const role = metadata.authorRole?.trim() || DEFAULT_AUTHOR_ROLE;
   const avatarUrl = isSafeMediaUrl(metadata.authorAvatar)
     ? metadata.authorAvatar.trim()
-    : undefined;
+    : DEFAULT_AUTHOR_AVATAR_URL;
   return { name, role, avatarUrl, initials: deriveAuthorInitials(name) };
 }
 

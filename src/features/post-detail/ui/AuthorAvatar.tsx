@@ -20,7 +20,7 @@ export default function AuthorAvatar({ author }: AuthorAvatarProps): JSX.Element
           width={44}
           height={44}
           onError={() => setImageFailed(true)}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center origin-center scale-140"
         />
       </span>
     );

@@ -25,7 +25,11 @@ export default function ContactChannelAside({
         className="rounded-xl bg-surface-container border border-outline-variant/40 p-6 sm:p-8 flex flex-col gap-6 w-full"
       >
         <div className="flex items-center gap-4">
-          <AuthorPortrait src="/images/avatar.jpg" name="Víctor Auñón" initials="VA" />
+          <AuthorPortrait
+            src="https://github.com/victor-aunon.png?size=168"
+            name="Víctor Auñón"
+            initials="VA"
+          />
           <div className="flex flex-col gap-0.5">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
               {copy.asideEyebrow}

@@ -21,7 +21,7 @@ export default function AuthorPortrait({ src, name, initials }: AuthorPortraitPr
           width={56}
           height={56}
           onError={() => setImageFailed(true)}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center origin-center scale-140"
         />
       </span>
     );
