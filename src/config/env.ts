@@ -3,8 +3,6 @@ export type RawEnv = Record<string, string | undefined>;
 export interface Env {
   readonly APP_ENV: 'development' | 'test' | 'production';
   readonly PORT: number;
-  readonly FORM_ID: string;
-  readonly RECAPTCHA_SITE_KEY: string;
   readonly DISQUS_SHORTNAME: string;
   readonly GOOGLE_TAG_ID: string;
   readonly SERVICES_BOOKING_URL: string;
@@ -49,8 +47,6 @@ export function parseEnv(source: RawEnv): Env {
   return {
     APP_ENV: asAppEnv(pick(source.APP_ENV, source.NODE_ENV)),
     PORT: asPort(pick(source.PORT)),
-    FORM_ID: pickString(source.REACT_APP_FORM_ID),
-    RECAPTCHA_SITE_KEY: pickString(source.REACT_APP_RECAPTCHA_SITE_KEY),
     DISQUS_SHORTNAME: pickString(source.REACT_APP_DISQUS_SHORTNAME),
     GOOGLE_TAG_ID: pickString(source.REACT_APP_GOOGLE_TAG_ID),
     SERVICES_BOOKING_URL: pickString(

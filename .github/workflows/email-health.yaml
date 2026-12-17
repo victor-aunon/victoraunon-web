@@ -1,0 +1,23 @@
+name: Email Health Check
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-email-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Resend email health endpoint
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://victoraunon.com' }}
+          HEALTH_CHECK_TOKEN: ${{ secrets.HEALTH_CHECK_TOKEN }}
+        run: |
+          if [ -z "${HEALTH_CHECK_TOKEN}" ]; then
+            echo "HEALTH_CHECK_TOKEN secret is not configured." >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer ${HEALTH_CHECK_TOKEN}" \
+            "${SITE_URL}/api/health/email"

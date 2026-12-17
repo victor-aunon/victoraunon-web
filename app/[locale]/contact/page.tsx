@@ -1,6 +1,6 @@
-import { ContactForm } from 'components/ContactForm';
-import { env } from 'src/config/env';
 import { commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import { env } from 'src/config/env';
+import EditorialContactView from 'src/features/contact/ui/EditorialContactView';
 import { getDictionary } from 'src/i18n/getDictionary';
 import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
@@ -38,13 +38,5 @@ export default async function Contact({ params }: ContactPageProps): Promise<JSX
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { contactPage } = getDictionary(resolvedLocale);
 
-  return (
-    <>
-      <div style={{ margin: '2rem auto 0 auto', width: '90%' }}>
-        <h1>{contactPage.title}</h1>
-        <p>{contactPage.subtitle}</p>
-      </div>
-      <ContactForm formId={env.FORM_ID} reCaptchaSiteKey={env.RECAPTCHA_SITE_KEY} />
-    </>
-  );
+  return <EditorialContactView copy={contactPage} bookingUrl={env.SERVICES_BOOKING_URL} />;
 }
