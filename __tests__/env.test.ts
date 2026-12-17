@@ -7,8 +7,6 @@ describe('src/config/env', () => {
     expect(parsed).toEqual({
       APP_ENV: 'development',
       PORT: 3000,
-      FORM_ID: '',
-      RECAPTCHA_SITE_KEY: '',
       DISQUS_SHORTNAME: '',
       GOOGLE_TAG_ID: '',
       SERVICES_BOOKING_URL: '',
@@ -26,8 +24,6 @@ describe('src/config/env', () => {
     const parsed = parseEnv({
       APP_ENV: 'production',
       PORT: '4100',
-      REACT_APP_FORM_ID: 'form-123',
-      REACT_APP_RECAPTCHA_SITE_KEY: 'site-key-abc',
       REACT_APP_DISQUS_SHORTNAME: 'victoraunon',
       REACT_APP_GOOGLE_TAG_ID: 'GTM-XXXX',
       NEXT_PUBLIC_SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',
@@ -43,8 +39,6 @@ describe('src/config/env', () => {
     expect(parsed).toEqual({
       APP_ENV: 'production',
       PORT: 4100,
-      FORM_ID: 'form-123',
-      RECAPTCHA_SITE_KEY: 'site-key-abc',
       DISQUS_SHORTNAME: 'victoraunon',
       GOOGLE_TAG_ID: 'GTM-XXXX',
       SERVICES_BOOKING_URL: 'https://cal.com/victoraunon/20min',

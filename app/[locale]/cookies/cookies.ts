@@ -18,14 +18,6 @@ const cookiesEs: CookieEntry[] = [
     typeSlug: 'Functional',
   },
   {
-    name: '_GRECAPTCHA',
-    description:
-      'Cookie de Google reCAPTCHA para proteger el formulario de contacto frente a envíos automatizados y spam. Sólo se carga al visitar la página de contacto',
-    persistence: '6 meses',
-    type: 'Técnica, de terceros',
-    typeSlug: 'Functional',
-  },
-  {
     name: '_ga',
     description:
       'Cookie de Google para medir el uso que hace el usuario al navegar por el sitio. Registra eventos como las páginas visitadas dentro del dominio',
@@ -121,14 +113,6 @@ const cookiesEn: CookieEntry[] = [
     description: 'First-party cookie that stores the user cookie consent preferences',
     persistence: '3 months',
     type: 'Technical, first-party',
-    typeSlug: 'Functional',
-  },
-  {
-    name: '_GRECAPTCHA',
-    description:
-      'Google reCAPTCHA cookie used to protect the contact form against automated abuse and spam. Only loaded when visiting the contact page',
-    persistence: '6 months',
-    type: 'Technical, third-party',
     typeSlug: 'Functional',
   },
   {
