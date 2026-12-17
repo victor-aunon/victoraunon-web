@@ -110,7 +110,7 @@ npm run build
 PORT=3000 npm run start
 ```
 
-Antes de publicar una nueva versión, asegúrate de pasar los mismos pasos que ejecuta GitHub Actions (`.github/workflows/test.yaml`):
+Antes de publicar una nueva versión, asegúrate de pasar los mismos pasos que ejecuta GitHub Actions (`.github/workflows/ci-cd.yaml`):
 
 ```bash
 npm ci
