@@ -216,13 +216,15 @@ export const esDictionary: Dictionary = {
       message: 'Cuéntame un poco más de contexto (al menos 10 caracteres).',
       privacy: 'Debes aceptar la política de privacidad para enviar el mensaje.',
     },
-    asideEyebrow: 'Atelier directo',
-    asideTitle: 'Canales directos del taller',
+    asideTitle: 'Canales directos de comunicación',
     asideDescription:
       'Si prefieres escribir sin intermediarios o agendar una primera conversación de encaje técnico, aquí tienes mis canales directos.',
     responseSla: 'Respuesta personal en menos de 24–48 h laborables',
     locationLabel: 'Valencia, España · Remoto (CET)',
     directEmailLabel: 'Correo directo',
+    whatsappLabel: 'WhatsApp profesional',
+    whatsappBadge: 'Mensaje directo',
+    whatsappPrefill: 'Hola Víctor, te escribo desde victoraunon.com para comentar un proyecto.',
     bookingCtaLabel: 'Reservar llamada de diagnóstico',
     errorTitle: 'No se pudo cargar la página de contacto',
     errorDescription:

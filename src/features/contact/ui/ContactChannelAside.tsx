@@ -1,10 +1,11 @@
-import { Calendar, Clock, Mail, MapPin } from 'lucide-react';
+import { Calendar, Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import BorderGlowWrapper from 'components/ui/BorderGlow';
 import AuthorPortrait from 'src/features/services/ui/AuthorPortrait';
 import type { JSX } from 'react';
 import type { Dictionary } from 'src/i18n/types';
 
 const DIRECT_EMAIL = 'hola@victoraunon.com';
+const WHATSAPP_NUMBER = '34644833492';
 
 interface ContactChannelAsideProps {
   readonly copy: Dictionary['contactPage'];
@@ -17,6 +18,7 @@ export default function ContactChannelAside({
 }: ContactChannelAsideProps): JSX.Element {
   const trimmedBookingUrl = bookingUrl.trim();
   const hasBookingUrl = trimmedBookingUrl.length > 0;
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(copy.whatsappPrefill)}`;
 
   return (
     <BorderGlowWrapper>
@@ -31,9 +33,6 @@ export default function ContactChannelAside({
             initials="VA"
           />
           <div className="flex flex-col gap-0.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              {copy.asideEyebrow}
-            </p>
             <h2
               id="contact-aside-heading"
               className="font-serif text-2xl font-normal text-on-surface"
@@ -59,6 +58,21 @@ export default function ContactChannelAside({
               <span className="font-mono text-xs truncate">{DIRECT_EMAIL}</span>
             </span>
             <span className="font-mono text-xs text-outline shrink-0">{copy.directEmailLabel}</span>
+          </a>
+
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="whatsapp-click"
+            data-umami-event-source="contact"
+            className="atelier-pressable inline-flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface-container-high border border-outline-variant/40 text-on-surface hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span className="inline-flex items-center gap-2.5 min-w-0">
+              <MessageCircle className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
+              <span className="font-mono text-xs truncate">{copy.whatsappLabel}</span>
+            </span>
+            <span className="font-mono text-xs text-outline shrink-0">{copy.whatsappBadge}</span>
           </a>
 
           {hasBookingUrl ? (

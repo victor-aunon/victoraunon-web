@@ -216,13 +216,15 @@ export const enDictionary: Dictionary = {
       message: 'Please share a bit more context (at least 10 characters).',
       privacy: 'You must accept the privacy policy before submitting.',
     },
-    asideEyebrow: 'Direct Atelier',
-    asideTitle: 'Direct workshop channels',
+    asideTitle: 'Direct communication channels',
     asideDescription:
       'If you prefer reaching out directly or scheduling an initial technical fit call, here are my direct channels.',
     responseSla: 'Personal reply within 24–48 business hours',
     locationLabel: 'Valencia, Spain · Remote (CET)',
     directEmailLabel: 'Direct email',
+    whatsappLabel: 'Business WhatsApp',
+    whatsappBadge: 'Direct message',
+    whatsappPrefill: 'Hi Víctor, reaching out from victoraunon.com to discuss a project.',
     bookingCtaLabel: 'Book a discovery call',
     errorTitle: 'Could not load the contact page',
     errorDescription:

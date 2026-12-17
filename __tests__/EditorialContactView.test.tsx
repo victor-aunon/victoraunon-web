@@ -32,6 +32,14 @@ describe('EditorialContactView', () => {
     const emailLink = screen.getByRole('link', { name: /hola@victoraunon\.com/i });
     expect(emailLink).toHaveAttribute('href', 'mailto:hola@victoraunon.com');
 
+    const whatsappLink = screen.getByRole('link', {
+      name: new RegExp(esDictionary.contactPage.whatsappLabel, 'i'),
+    });
+    expect(whatsappLink).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://wa.me/34644833492?text='),
+    );
+
     const bookingLink = screen.getByRole('link', {
       name: esDictionary.contactPage.bookingCtaLabel,
     });

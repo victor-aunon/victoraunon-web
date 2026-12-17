@@ -181,7 +181,6 @@ function validateContactProfile(profile: DirectContactProfile): DirectContactPro
   const portraitUrl = resolveSafePortraitUrl(profile.authorPortraitUrl);
   const coreValid =
     isNonEmpty(profile.bookingCtaLabel) &&
-    profile.administrativeNotes.length > 0 &&
     profile.administrativeNotes.every(isNonEmpty) &&
     isNonEmpty(profile.authorName) &&
     isNonEmpty(profile.authorRole) &&

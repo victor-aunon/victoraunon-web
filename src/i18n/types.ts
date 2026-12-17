@@ -203,12 +203,14 @@ export interface Dictionary {
       readonly message: string;
       readonly privacy: string;
     };
-    readonly asideEyebrow: string;
     readonly asideTitle: string;
     readonly asideDescription: string;
     readonly responseSla: string;
     readonly locationLabel: string;
     readonly directEmailLabel: string;
+    readonly whatsappLabel: string;
+    readonly whatsappBadge: string;
+    readonly whatsappPrefill: string;
     readonly bookingCtaLabel: string;
     readonly errorTitle: string;
     readonly errorDescription: string;
