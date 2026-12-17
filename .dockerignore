@@ -1,0 +1,25 @@
+.git
+.github
+.gitignore
+.DS_Store
+
+node_modules
+.next
+.swc
+coverage
+tsconfig.tsbuildinfo
+*.log
+
+# Never bake local secrets into the image
+.env
+.env.*
+
+# Dev, tests, docs, and agent tooling
+__tests__
+specs
+docs
+.agents
+.atl
+.specify
+.vite-hooks
+README.md
