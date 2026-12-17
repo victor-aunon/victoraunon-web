@@ -34,7 +34,7 @@ export const enDictionary: Dictionary = {
   },
   cookiesBanner: {
     message:
-      'We use first-party and third-party cookies to analyze traffic and improve your experience.',
+      'We use an essential technical cookie and, only with your consent, Disqus cookies for comments. Our analytics (Umami) does not use cookies.',
     policyLink: 'Cookies policy',
     accept: 'Accept',
     reject: 'Reject',
@@ -286,7 +286,7 @@ export const enDictionary: Dictionary = {
     metaDescription: 'Detailed information about cookies used on victoraunon.com.',
     title: 'Cookies policy',
     intro:
-      'This site uses essential technical cookies and, only with your explicit consent, analytics cookies to measure aggregate traffic.',
+      'This site uses an essential technical cookie and, only with your consent, third-party Disqus cookies for comments. Site analytics (Umami) runs without cookies.',
     tableHeaders: {
       name: 'Name',
       provider: 'Provider',

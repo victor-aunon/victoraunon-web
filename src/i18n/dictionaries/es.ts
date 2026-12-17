@@ -34,7 +34,7 @@ export const esDictionary: Dictionary = {
   },
   cookiesBanner: {
     message:
-      'Utilizamos cookies propias y de terceros para analizar el tráfico y mejorar tu experiencia.',
+      'Utilizamos una cookie técnica esencial y, solo si lo aceptas, cookies de Disqus para comentarios. Nuestra analítica (Umami) no usa cookies.',
     policyLink: 'Política de cookies',
     accept: 'Aceptar',
     reject: 'Rechazar',
@@ -286,7 +286,7 @@ export const esDictionary: Dictionary = {
     metaDescription: 'Información detallada sobre las cookies utilizadas en victoraunon.com.',
     title: 'Política de cookies',
     intro:
-      'Este sitio utiliza cookies técnicas esenciales y, solo bajo tu consentimiento, cookies analíticas para medir el tráfico de forma agregada.',
+      'Este sitio utiliza una cookie técnica esencial y, solo bajo tu consentimiento, cookies de terceros de Disqus para los comentarios. La analítica (Umami) funciona sin cookies.',
     tableHeaders: {
       name: 'Nombre',
       provider: 'Proveedor',

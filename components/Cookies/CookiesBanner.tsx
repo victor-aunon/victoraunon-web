@@ -12,7 +12,7 @@ const BANNER_COPY = {
     eyebrow: 'Privacidad & Cookies',
     bannerTitle: 'Esta página utiliza cookies',
     bannerBody:
-      'Utilizamos cookies técnicas esenciales y, solo con tu consentimiento, cookies de análisis para medir el tráfico de forma agregada y mejorar los contenidos del taller.',
+      'Utilizamos una cookie técnica esencial para recordar tu elección y, solo si lo aceptas, cookies de terceros de Disqus para cargar los comentarios del blog. Nuestra analítica (Umami autoalojado) no utiliza cookies.',
     policyPrefix: 'Puedes revisar los detalles en nuestra',
     policyLabel: 'Política de Cookies',
     acceptAll: 'Aceptar todas',
@@ -22,7 +22,7 @@ const BANNER_COPY = {
     eyebrow: 'Privacy & Cookies',
     bannerTitle: 'This website uses cookies',
     bannerBody:
-      'We use essential technical cookies and, only with your consent, analytics cookies to measure aggregate traffic and improve the workshop content.',
+      'We use an essential technical cookie to remember your choice and, only with your consent, third-party Disqus cookies to load blog comments. Our analytics (self-hosted Umami) does not use cookies.',
     policyPrefix: 'You can review all details in our',
     policyLabel: 'Cookies Policy',
     acceptAll: 'Accept all',
@@ -45,8 +45,8 @@ export default function CookieBanner(): JSX.Element {
     setIsPreferencesVisible,
     acceptConsent,
     acceptConsentAll,
-    handleAnalyticsChange,
-    allowAnalytics,
+    handleCommentsChange,
+    allowComments,
   } = useCookieConsent();
 
   return (
@@ -99,8 +99,8 @@ export default function CookieBanner(): JSX.Element {
 
       {isPreferencesVisible ? (
         <CookiePreferencesModal
-          allowAnalytics={allowAnalytics}
-          onAnalyticsChange={handleAnalyticsChange}
+          allowComments={allowComments}
+          onCommentsChange={handleCommentsChange}
           onAcceptAll={() => acceptConsentAll()}
           onAcceptRequired={() => acceptConsent(true)}
           onSavePreferences={() => acceptConsent()}

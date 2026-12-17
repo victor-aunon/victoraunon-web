@@ -168,9 +168,11 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
           <li>
             <h2>Cookies</h2>
             <p>
-              This Website uses technical and, subject to your consent, analytics cookies to measure
-              aggregate traffic and remember preferences. You can review all details and manage your
-              consent in our <strong>Cookies Policy</strong> or via your browser settings.
+              This Website uses a first-party technical cookie to remember your consent preferences
+              and, only if you opt in, third-party cookies from Disqus to display blog comments.
+              Aggregate traffic measurement is performed via self-hosted Umami without cookies. You
+              can review all details and manage your consent in our <strong>Cookies Policy</strong>{' '}
+              or via your browser settings.
             </p>
           </li>
           <li>
@@ -608,28 +610,18 @@ export default async function Legal({ params }: LegalPageProps): Promise<JSX.Ele
         <li>
           <h2>Cookies</h2>
           <p>
-            El Titular se reserva el derecho de utilizar la tecnología “cookie” en el Sitio Web, a
-            fin de reconocerlo como Usuario frecuente y personalizar el uso que realice del Sitio
-            Web mediante la preselección de su idioma, o contenidos más deseados o específicos.
+            El Sitio Web utiliza únicamente una cookie técnica propia para recordar las preferencias
+            de consentimiento del Usuario y, solo bajo su consentimiento expreso, cookies de
+            terceros de Disqus para cargar el sistema de comentarios en los artículos del blog.
           </p>
           <p>
-            Las cookies recopilan la dirección IP del usuario siendo Google el responsable del
-            tratamiento de esta información.
+            La medición agregada de visitas y errores técnicos se realiza mediante Umami autoalojado
+            en servidor propio, sin instalar cookies ni recopilar datos personales identificativos.
           </p>
           <p>
-            Las cookies son ficheros enviados a un navegador, por medio de un servidor Web, para
-            registrar la navegación del Usuario en el Sitio Web, cuando el Usuario permita su
-            recepción. Si usted lo desea puede configurar su navegador para ser avisado en pantalla
-            de la recepción de cookies y para impedir la instalación de cookies en su disco duro.
-            Por favor consulte las instrucciones y manuales de su navegador para ampliar esta
-            información.
-          </p>
-          <p>
-            Gracias a las cookies, resulta posible que se pueda reconocer el navegador del ordenador
-            utilizado por el Usuario con la finalidad de facilitar contenidos y ofrecer las
-            preferencias de navegación u publicitarias que el Usuario, a los perfiles demográficos
-            de los Usuarios, así como para medir las visitas y parámetros del tráfico, controlar el
-            progreso y número de entradas.
+            El Usuario puede consultar el detalle completo y gestionar o revocar su consentimiento
+            en cualquier momento desde la <strong>Política de Cookies</strong> o mediante la
+            configuración de su navegador.
           </p>
         </li>
         <li>
