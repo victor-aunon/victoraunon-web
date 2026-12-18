@@ -13,7 +13,7 @@ export const SERVICES_CATALOG_BASE_EN: ServicesViewModel = {
     headline: 'Available for 1 new project',
     authorBadgeLabel: 'Available · 1 open slot',
     responseGuarantee: '< 24 business hours',
-    ndaGuarantee: 'Prior NDA available',
+    ndaGuarantee: 'Direct end-to-end collaboration',
   },
   pillars: [
     {

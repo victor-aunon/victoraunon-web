@@ -23,7 +23,7 @@ export default function Header({
   const imageSize = 56;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-md border-b border-outline-variant/30">
+    <header className="atelier-header sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-md border-b border-outline-variant/30">
       <div className="h-20 w-full max-w-6xl mx-auto px-5 md:px-12 flex items-center justify-between gap-4">
         <Link
           href={getLocalizedPath('home', locale)}

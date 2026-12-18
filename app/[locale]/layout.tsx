@@ -97,7 +97,7 @@ export default async function LocaleRootLayout({
               className="atelier-ambient-glow pointer-events-none fixed inset-0 z-0"
             />
             <Header locale={locale} dictionary={dictionary} />
-            <main className="relative z-10 w-full flex-1 pt-24 pb-16">
+            <main className="relative z-10 w-full flex-1 pt-4 pb-16">
               <div className="max-w-6xl mx-auto px-5 md:px-12">{children}</div>
             </main>
             <Footer locale={locale} dictionary={dictionary} />

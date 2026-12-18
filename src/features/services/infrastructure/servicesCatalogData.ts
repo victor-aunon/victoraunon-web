@@ -13,7 +13,7 @@ export const SERVICES_CATALOG_BASE: ServicesViewModel = {
     headline: 'Disponible para 1 nuevo proyecto',
     authorBadgeLabel: 'Disponible · 1 plaza abierta',
     responseGuarantee: '< 24h laborables',
-    ndaGuarantee: 'Acuerdo NDA previo disponible',
+    ndaGuarantee: 'Acompañamiento directo de principio a fin',
   },
   pillars: [
     {

@@ -5,7 +5,7 @@
  * Must render the site name "Víctor Auñón".
  * Must render a profile image.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import Header from 'components/Header/Header';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
@@ -13,8 +13,18 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 // Mock next/link
 vi.mock('next/link', () => ({
   __esModule: true,
-  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
+  default: ({
+    href,
+    children,
+    ...rest
+  }: {
+    href: string;
+    children: React.ReactNode;
+    [key: string]: unknown;
+  }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
   ),
 }));
 
@@ -44,8 +54,14 @@ describe('Header — Tailwind-based nav', () => {
 
   it('renders the ES / EN language switcher', () => {
     render(<Header />);
-    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: 'Cambiar idioma a Español' })).toHaveAttribute(
+      'href',
+      '/',
+    );
+    expect(screen.getByRole('link', { name: 'Cambiar idioma a Inglés' })).toHaveAttribute(
+      'href',
+      '/en',
+    );
   });
 
   it('renders the "Trabajemos juntos" navigation link', () => {
@@ -53,5 +69,20 @@ describe('Header — Tailwind-based nav', () => {
     const link = screen.getByRole('link', { name: 'Trabajemos juntos' });
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute('href', '/contact');
+  });
+
+  it('closes the mobile menu drawer when clicking a navigation link', () => {
+    render(<Header />);
+    const openMenuButton = screen.getByRole('button', { name: /abrir menú/i });
+    fireEvent.click(openMenuButton);
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+
+    const mobileAboutLink = screen.getAllByRole('link', { name: 'Sobre mí' }).at(-1);
+    expect(mobileAboutLink).toBeDefined();
+    fireEvent.click(mobileAboutLink!);
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

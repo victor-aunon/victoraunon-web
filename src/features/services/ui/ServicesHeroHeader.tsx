@@ -37,12 +37,12 @@ export default function ServicesHeroHeader({ data }: ServicesHeroHeaderProps): J
         </div>
 
         <aside
-          aria-label="Estado del Atelier"
+          aria-label="Mi disponibilidad"
           className="atelier-card-settle lg:col-span-4 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-primary/40 transition-colors duration-200 p-6 flex flex-col gap-5"
         >
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant/25">
             <span className="font-mono text-xs uppercase tracking-widest text-outline">
-              Estado del Atelier
+              Mi disponibilidad
             </span>
           </div>
 
@@ -61,7 +61,7 @@ export default function ServicesHeroHeader({ data }: ServicesHeroHeaderProps): J
             </div>
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-              <dt className="sr-only">Confidencialidad</dt>
+              <dt className="sr-only">Acompañamiento</dt>
               <dd>{data.availability.ndaGuarantee}</dd>
             </div>
           </dl>

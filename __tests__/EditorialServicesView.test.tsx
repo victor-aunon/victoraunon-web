@@ -38,9 +38,9 @@ describe('EditorialServicesView', () => {
     expect(
       screen.getByText(/Para Clientes & Fundadores — Oferta de Consultoría/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Estado del Atelier/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mi disponibilidad/i)).toBeInTheDocument();
     expect(screen.getByText(/< 24h laborables/i)).toBeInTheDocument();
-    expect(screen.getByText(/Acuerdo NDA previo disponible/i)).toBeInTheDocument();
+    expect(screen.getByText(/Acompañamiento directo de principio a fin/i)).toBeInTheDocument();
 
     expect(screen.getByText(/01 \/ Principios Fundacionales/i)).toBeInTheDocument();
     expect(screen.getByText(/02 \/ Tarifas Transparentes/i)).toBeInTheDocument();

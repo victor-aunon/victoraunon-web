@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { JSX } from 'react';
+import { SheetClose } from 'components/ui/sheet';
 import { useI18n } from 'src/i18n/I18nProvider';
 import type { RouteKey } from 'src/i18n/types';
 
@@ -54,28 +55,32 @@ export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {
           const href = pathFor(item.route);
           return (
             <li key={item.route}>
-              <Link
-                href={href}
-                aria-current={active ? 'page' : undefined}
-                className={
-                  active
-                    ? 'text-primary font-medium transition-colors'
-                    : 'text-on-surface-variant hover:text-primary transition-colors'
-                }
-              >
-                {item.label}
-              </Link>
+              <SheetClose asChild>
+                <Link
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={
+                    active
+                      ? 'text-primary font-medium transition-colors'
+                      : 'text-on-surface-variant hover:text-primary transition-colors'
+                  }
+                >
+                  {item.label}
+                </Link>
+              </SheetClose>
             </li>
           );
         })}
         <li>
-          <Link
-            href={pathFor('contact')}
-            aria-current={normalizedPathname === '/contact' ? 'page' : undefined}
-            className="text-primary hover:text-primary-fixed transition-colors"
-          >
-            {t.nav.contactCta}
-          </Link>
+          <SheetClose asChild>
+            <Link
+              href={pathFor('contact')}
+              aria-current={normalizedPathname === '/contact' ? 'page' : undefined}
+              className="text-primary hover:text-primary-fixed transition-colors"
+            >
+              {t.nav.contactCta}
+            </Link>
+          </SheetClose>
         </li>
       </ul>
     );
