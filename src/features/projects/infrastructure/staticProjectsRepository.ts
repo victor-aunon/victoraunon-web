@@ -18,7 +18,7 @@ export function createStaticProjectsRepository(
       const resolvedHref =
         isExternalBooking || locale === DEFAULT_LOCALE
           ? bookingHref
-          : bookingHref === '/contact'
+          : bookingHref === '/contacto' || bookingHref === '/contact'
             ? '/en/contact'
             : bookingHref;
 

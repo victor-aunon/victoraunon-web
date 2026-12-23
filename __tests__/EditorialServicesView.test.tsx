@@ -58,7 +58,7 @@ describe('EditorialServicesView', () => {
     expect(emailLink).toHaveAttribute('href', 'mailto:hola@victoraunon.com');
 
     const bookingLink = screen.getByRole('link', { name: 'Agendar llamada de 20 min' });
-    expect(bookingLink).toHaveAttribute('href', '/contact');
+    expect(bookingLink).toHaveAttribute('href', '/contacto');
 
     const modalityCta = screen.getByRole('link', { name: 'Reservar Sprint de Arquitectura' });
     expect(modalityCta).toHaveAttribute('href', '#contacto-directo');
@@ -116,7 +116,7 @@ describe('EditorialServicesView', () => {
     expect(screen.queryAllByTestId('availability-pulse')).toHaveLength(0);
   });
 
-  it('renders ServicesErrorState with retry button and /contact fallback', async () => {
+  it('renders ServicesErrorState with retry button and /contacto fallback', async () => {
     const user = userEvent.setup();
     const onRetry = vi.fn();
     render(<ServicesErrorState onRetry={onRetry} />);
@@ -124,7 +124,7 @@ describe('EditorialServicesView', () => {
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Ir a contacto directo/i })).toHaveAttribute(
       'href',
-      '/contact',
+      '/contacto',
     );
 
     await user.click(screen.getByRole('button', { name: /Reintentar carga/i }));

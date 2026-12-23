@@ -10,6 +10,8 @@ const LOCALIZED_SEGMENTS: readonly LocalizedSlugPair[] = [
   { es: 'proyectos', en: 'projects', internal: 'proyectos' },
   { es: 'servicios', en: 'services', internal: 'servicios' },
   { es: 'sobre-mi', en: 'about', internal: 'sobre-mi' },
+  { es: 'contacto', en: 'contact', internal: 'contact' },
+  { es: 'privacidad', en: 'privacy', internal: 'privacy' },
 ];
 
 const ROUTE_SEGMENTS: Record<RouteKey, { readonly es: string; readonly en: string }> = {
@@ -18,10 +20,10 @@ const ROUTE_SEGMENTS: Record<RouteKey, { readonly es: string; readonly en: strin
   services: { es: 'servicios', en: 'services' },
   about: { es: 'sobre-mi', en: 'about' },
   posts: { es: 'posts', en: 'posts' },
-  contact: { es: 'contact', en: 'contact' },
+  contact: { es: 'contacto', en: 'contact' },
   cookies: { es: 'cookies', en: 'cookies' },
   legal: { es: 'legal', en: 'legal' },
-  privacy: { es: 'privacy', en: 'privacy' },
+  privacy: { es: 'privacidad', en: 'privacy' },
 };
 
 export type I18nRouteDecision =
@@ -154,6 +156,10 @@ export function resolveI18nRoute(pathname: string): I18nRouteDecision {
   const pair = findSegmentPair(first);
   if (pair && first === pair.en && pair.en !== pair.es) {
     return { action: 'redirect', destination: `/en/${pair.en}${rest}`, status: 308 };
+  }
+
+  if (pair && first === pair.es && pair.es !== pair.internal) {
+    return { action: 'rewrite', destination: `/${DEFAULT_LOCALE}/${pair.internal}${rest}` };
   }
 
   const rewriteDestination =

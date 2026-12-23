@@ -106,7 +106,7 @@ describe('EditorialPostDetail', () => {
     expect(screen.getByText('Lecturas recomendadas para continuar')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Hablemos de tu proyecto/i })).toHaveAttribute(
       'href',
-      '/contact',
+      '/contacto',
     );
   });
 

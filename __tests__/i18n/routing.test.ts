@@ -24,6 +24,10 @@ describe('src/i18n/routing', () => {
     expect(getLocalizedPath('services', 'en')).toBe('/en/services');
     expect(getLocalizedPath('about', 'es')).toBe('/sobre-mi');
     expect(getLocalizedPath('about', 'en')).toBe('/en/about');
+    expect(getLocalizedPath('contact', 'es')).toBe('/contacto');
+    expect(getLocalizedPath('contact', 'en')).toBe('/en/contact');
+    expect(getLocalizedPath('privacy', 'es')).toBe('/privacidad');
+    expect(getLocalizedPath('privacy', 'en')).toBe('/en/privacy');
     expect(getLocalizedPath('posts', 'en', 'mi-post')).toBe('/en/posts/mi-post');
   });
 
@@ -36,6 +40,10 @@ describe('src/i18n/routing', () => {
     expect(switchLocalePath('/en/services', 'es')).toBe('/servicios');
     expect(switchLocalePath('/sobre-mi', 'en')).toBe('/en/about');
     expect(switchLocalePath('/en/about', 'es')).toBe('/sobre-mi');
+    expect(switchLocalePath('/contacto', 'en')).toBe('/en/contact');
+    expect(switchLocalePath('/en/contact', 'es')).toBe('/contacto');
+    expect(switchLocalePath('/privacidad', 'en')).toBe('/en/privacy');
+    expect(switchLocalePath('/en/privacy', 'es')).toBe('/privacidad');
     expect(switchLocalePath('/posts/arquitectura', 'en')).toBe('/en/posts/arquitectura');
     expect(switchLocalePath('/en/posts/arquitectura', 'es')).toBe('/posts/arquitectura');
   });
@@ -43,7 +51,12 @@ describe('src/i18n/routing', () => {
   it('localizes internal hrefs while preserving external links', () => {
     expect(localizeHref('/proyectos', 'en')).toBe('/en/projects');
     expect(localizeHref('/services', 'es')).toBe('/servicios');
+    expect(localizeHref('/contacto', 'en')).toBe('/en/contact');
+    expect(localizeHref('/contact', 'es')).toBe('/contacto');
     expect(localizeHref('/contact', 'en')).toBe('/en/contact');
+    expect(localizeHref('/privacidad', 'en')).toBe('/en/privacy');
+    expect(localizeHref('/privacy', 'es')).toBe('/privacidad');
+    expect(localizeHref('/privacy', 'en')).toBe('/en/privacy');
     expect(localizeHref('https://github.com/victor-aunon', 'en')).toBe(
       'https://github.com/victor-aunon',
     );
@@ -65,6 +78,16 @@ describe('src/i18n/routing', () => {
       destination: '/en/about',
       status: 308,
     });
+    expect(resolveI18nRoute('/contact')).toEqual({
+      action: 'redirect',
+      destination: '/en/contact',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/privacy')).toEqual({
+      action: 'redirect',
+      destination: '/en/privacy',
+      status: 308,
+    });
   });
 
   it('redirects explicit /es/* and Spanish slugs under /en/* to canonical URLs', () => {
@@ -76,6 +99,26 @@ describe('src/i18n/routing', () => {
     expect(resolveI18nRoute('/es/proyectos')).toEqual({
       action: 'redirect',
       destination: '/proyectos',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/es/contacto')).toEqual({
+      action: 'redirect',
+      destination: '/contacto',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/es/contact')).toEqual({
+      action: 'redirect',
+      destination: '/contacto',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/es/privacidad')).toEqual({
+      action: 'redirect',
+      destination: '/privacidad',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/es/privacy')).toEqual({
+      action: 'redirect',
+      destination: '/privacidad',
       status: 308,
     });
     expect(resolveI18nRoute('/en/proyectos')).toEqual({
@@ -93,6 +136,16 @@ describe('src/i18n/routing', () => {
       destination: '/en/about',
       status: 308,
     });
+    expect(resolveI18nRoute('/en/contacto')).toEqual({
+      action: 'redirect',
+      destination: '/en/contact',
+      status: 308,
+    });
+    expect(resolveI18nRoute('/en/privacidad')).toEqual({
+      action: 'redirect',
+      destination: '/en/privacy',
+      status: 308,
+    });
   });
 
   it('rewrites Spanish unprefixed paths and localized English slugs to internal canonical routes', () => {
@@ -108,6 +161,14 @@ describe('src/i18n/routing', () => {
       action: 'rewrite',
       destination: '/es/servicios',
     });
+    expect(resolveI18nRoute('/contacto')).toEqual({
+      action: 'rewrite',
+      destination: '/es/contact',
+    });
+    expect(resolveI18nRoute('/privacidad')).toEqual({
+      action: 'rewrite',
+      destination: '/es/privacy',
+    });
     expect(resolveI18nRoute('/en/projects')).toEqual({
       action: 'rewrite',
       destination: '/en/proyectos',
@@ -121,6 +182,8 @@ describe('src/i18n/routing', () => {
       destination: '/en/sobre-mi',
     });
     expect(resolveI18nRoute('/en')).toEqual({ action: 'next' });
+    expect(resolveI18nRoute('/en/contact')).toEqual({ action: 'next' });
+    expect(resolveI18nRoute('/en/privacy')).toEqual({ action: 'next' });
     expect(resolveI18nRoute('/en/posts/mi-post')).toEqual({ action: 'next' });
   });
 

@@ -3,12 +3,12 @@ import { getServicesView } from 'src/features/services/application/getServicesVi
 import { createStaticServicesRepository } from 'src/features/services/infrastructure/staticServicesRepository';
 
 describe('staticServicesRepository', () => {
-  it('defaults booking URL to /contact when override is empty', async () => {
+  it('defaults booking URL to /contacto when override is empty', async () => {
     const repo = createStaticServicesRepository('');
     const result = await getServicesView(repo);
     expect(result.status).toBe('ok');
     if (result.status === 'ok') {
-      expect(result.data.contactProfile.bookingUrl).toBe('/contact');
+      expect(result.data.contactProfile.bookingUrl).toBe('/contacto');
       expect(result.data.contactProfile.bookingIsExternal).toBe(false);
     }
   });
@@ -23,12 +23,12 @@ describe('staticServicesRepository', () => {
     }
   });
 
-  it('falls back safely to /contact when override has an unsafe scheme', async () => {
+  it('falls back safely to /contacto when override has an unsafe scheme', async () => {
     const repo = createStaticServicesRepository('javascript:alert(1)');
     const result = await getServicesView(repo);
     expect(result.status).toBe('ok');
     if (result.status === 'ok') {
-      expect(result.data.contactProfile.bookingUrl).toBe('/contact');
+      expect(result.data.contactProfile.bookingUrl).toBe('/contacto');
       expect(result.data.contactProfile.bookingIsExternal).toBe(false);
     }
   });

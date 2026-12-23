@@ -197,7 +197,7 @@ export const SERVICES_CATALOG_BASE: ServicesViewModel = {
   ],
   contactProfile: {
     email: 'hola@victoraunon.com',
-    bookingUrl: '/contact',
+    bookingUrl: '/contacto',
     bookingIsExternal: false,
     bookingCtaLabel: 'Agendar llamada de 20 min',
     administrativeNotes: [],

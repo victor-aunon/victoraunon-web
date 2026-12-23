@@ -55,7 +55,7 @@ describe('EditorialProjectsView', () => {
     const contactLink = screen.getByRole('link', {
       name: /Agendar llamada técnica de 20 min/i,
     });
-    expect(contactLink).toHaveAttribute('href', '/contact');
+    expect(contactLink).toHaveAttribute('href', '/contacto');
   });
 
   it('filters featured projects by category and resets cleanly from empty state', () => {
@@ -123,7 +123,7 @@ describe('EditorialProjectsView', () => {
     }
   });
 
-  it('renders ProjectsErrorState with retry button and /contact fallback', () => {
+  it('renders ProjectsErrorState with retry button and /contacto fallback', () => {
     const onRetry = vi.fn();
     render(<ProjectsErrorState onRetry={onRetry} />);
 
@@ -132,6 +132,6 @@ describe('EditorialProjectsView', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
 
     const contactLink = screen.getByRole('link', { name: /Ir a contacto directo/i });
-    expect(contactLink).toHaveAttribute('href', '/contact');
+    expect(contactLink).toHaveAttribute('href', '/contacto');
   });
 });

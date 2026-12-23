@@ -33,7 +33,7 @@ describe('Footer — Tailwind-based layout', () => {
     render(<Footer />);
     const link = screen.getByRole('link', { name: 'Política de privacidad' });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute('href', '/privacy');
+    expect(link).toHaveAttribute('href', '/privacidad');
   });
 
   it('renders the "Política de cookies" navigation link', () => {

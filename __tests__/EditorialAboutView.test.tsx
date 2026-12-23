@@ -63,14 +63,17 @@ describe('EditorialAboutView', () => {
     );
   });
 
-  it('renders controlled error state with retry and /contact fallback', () => {
+  it('renders controlled error state with retry and /contacto fallback', () => {
     const onRetry = vi.fn();
     render(<AboutErrorState onRetry={onRetry} />);
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('link', { name: 'Ir a contacto' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: 'Ir a contacto' })).toHaveAttribute(
+      'href',
+      '/contacto',
+    );
   });
 
   it('marks Sobre mí active in HeaderNav on both /sobre-mi and /about', () => {

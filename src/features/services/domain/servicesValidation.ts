@@ -19,7 +19,7 @@ const VALID_AVAILABILITY_STATUSES: readonly AvailabilityStatus[] = [
   'completo',
 ];
 const EXPECTED_STEP_ORDERS: readonly ExecutionOrder[] = ['01', '02', '03', '04'];
-const DEFAULT_BOOKING_PATH = '/contact';
+const DEFAULT_BOOKING_PATH = '/contacto';
 
 function isNonEmpty(value: string | undefined): value is string {
   return typeof value === 'string' && value.trim().length > 0;

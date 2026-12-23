@@ -34,13 +34,13 @@ describe('projectsValidation & projectsFilter', () => {
     expect(isSafeProjectHref('http://insecure.example')).toBe(false);
   });
 
-  it('resolves booking URL safely and falls back to /contact on invalid values', () => {
+  it('resolves booking URL safely and falls back to /contacto on invalid values', () => {
     expect(resolveBookingHref('https://cal.com/victoraunon/20min')).toBe(
       'https://cal.com/victoraunon/20min',
     );
-    expect(resolveBookingHref('/contact')).toBe('/contact');
-    expect(resolveBookingHref('')).toBe('/contact');
-    expect(resolveBookingHref('javascript:void(0)')).toBe('/contact');
+    expect(resolveBookingHref('/contacto')).toBe('/contacto');
+    expect(resolveBookingHref('')).toBe('/contacto');
+    expect(resolveBookingHref('javascript:void(0)')).toBe('/contacto');
   });
 
   it('rejects catalog with unsafe action link URL', () => {

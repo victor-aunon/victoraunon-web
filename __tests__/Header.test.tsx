@@ -68,7 +68,7 @@ describe('Header — Tailwind-based nav', () => {
     render(<Header />);
     const link = screen.getByRole('link', { name: 'Trabajemos juntos' });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute('href', '/contact');
+    expect(link).toHaveAttribute('href', '/contacto');
   });
 
   it('closes the mobile menu drawer when clicking a navigation link', () => {

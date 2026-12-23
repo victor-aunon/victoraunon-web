@@ -75,7 +75,11 @@ export default function HeaderNav({ variant }: HeaderNavProps): JSX.Element {
           <SheetClose asChild>
             <Link
               href={pathFor('contact')}
-              aria-current={normalizedPathname === '/contact' ? 'page' : undefined}
+              aria-current={
+                normalizedPathname === '/contacto' || normalizedPathname === '/contact'
+                  ? 'page'
+                  : undefined
+              }
               className="text-primary hover:text-primary-fixed transition-colors"
             >
               {t.nav.contactCta}

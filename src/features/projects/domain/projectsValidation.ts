@@ -54,7 +54,7 @@ export function resolveBookingHref(rawUrl: string): string {
   if (trimmed.length > 0 && isSafeProjectHref(trimmed)) {
     return trimmed;
   }
-  return '/contact';
+  return '/contacto';
 }
 
 function validateActionLink(link: ProjectActionLink, context: string): void {

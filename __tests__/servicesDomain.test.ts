@@ -20,7 +20,7 @@ describe('servicesValidation — domain invariants', () => {
     expect(validated.executionSteps).toHaveLength(4);
     expect(validated.fitGroups).toHaveLength(2);
     expect(validated.faqs).toHaveLength(5);
-    expect(validated.contactProfile.bookingUrl).toBe('/contact');
+    expect(validated.contactProfile.bookingUrl).toBe('/contacto');
     expect(validated.contactProfile.bookingIsExternal).toBe(false);
   });
 
@@ -31,28 +31,28 @@ describe('servicesValidation — domain invariants', () => {
     expect(isValidEmail('')).toBe(false);
   });
 
-  it('resolves booking URLs safely and rejects unsafe schemes with /contact fallback', () => {
-    expect(resolveBookingUrl(undefined)).toEqual({ url: '/contact', isExternal: false });
-    expect(resolveBookingUrl('')).toEqual({ url: '/contact', isExternal: false });
-    expect(resolveBookingUrl('/contact')).toEqual({ url: '/contact', isExternal: false });
+  it('resolves booking URLs safely and rejects unsafe schemes with /contacto fallback', () => {
+    expect(resolveBookingUrl(undefined)).toEqual({ url: '/contacto', isExternal: false });
+    expect(resolveBookingUrl('')).toEqual({ url: '/contacto', isExternal: false });
+    expect(resolveBookingUrl('/contacto')).toEqual({ url: '/contacto', isExternal: false });
     expect(resolveBookingUrl('https://cal.com/victoraunon/20min')).toEqual({
       url: 'https://cal.com/victoraunon/20min',
       isExternal: true,
     });
     expect(resolveBookingUrl('javascript:alert(1)')).toEqual({
-      url: '/contact',
+      url: '/contacto',
       isExternal: false,
     });
     expect(resolveBookingUrl('data:text/html,<script>alert(1)</script>')).toEqual({
-      url: '/contact',
+      url: '/contacto',
       isExternal: false,
     });
     expect(resolveBookingUrl('http://insecure.example.com')).toEqual({
-      url: '/contact',
+      url: '/contacto',
       isExternal: false,
     });
     expect(resolveBookingUrl('//evil.example.com')).toEqual({
-      url: '/contact',
+      url: '/contacto',
       isExternal: false,
     });
   });

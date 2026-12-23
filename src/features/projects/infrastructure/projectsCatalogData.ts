@@ -247,7 +247,7 @@ export const PROJECTS_CATALOG_DATA: ProjectsCatalogInput = {
     },
     secondaryCta: {
       label: 'Agendar llamada técnica de 20 min',
-      href: '/contact',
+      href: '/contacto',
       variant: 'secondary',
       external: false,
     },
