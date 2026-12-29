@@ -96,6 +96,34 @@ export default function Cookies(): JSX.Element {
           For third-party comment cookies (Disqus) we require your consent, which you can provide
           via the cookie banner or directly in the comments section of any article.
         </p>
+
+        <h2>Cookieless Services &amp; External Platforms</h2>
+        <p>For full transparency regarding the technical stack used on this website:</p>
+        <ul>
+          <li>
+            <p>
+              <strong>Umami (self-hosted)</strong>: collects aggregate traffic and error metrics
+              without setting cookies or storing personal identifiers in your browser.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Resend, NocoDB, n8n, and WAHA</strong>: operate strictly on the server side
+              for email delivery, newsletter management, internal CRM records, workflow automation,
+              and WhatsApp messaging handling; they do <strong>not</strong> set any cookies in your
+              browser when browsing this website.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Cal.com and WhatsApp (external links)</strong>: booking calls via{' '}
+              <strong>Cal.com</strong> or initiating a chat via <strong>WhatsApp</strong> opens an
+              external platform outside this domain. This website does not set cookies for those
+              services; once you navigate to them, their own cookie and privacy policies apply.
+            </p>
+          </li>
+        </ul>
+
         <p>
           If you disable cookies, you will still be able to access the website, though browsing may
           not be optimal and some services might not work properly.
@@ -276,6 +304,36 @@ export default function Cookies(): JSX.Element {
         puedes otorgar desde el aviso inicial de cookies o directamente en el bloque de comentarios
         de cualquier artículo.
       </p>
+
+      <h2>Servicios sin cookies y plataformas externas</h2>
+      <p>Para total transparencia sobre las herramientas tecnológicas utilizadas en esta web:</p>
+      <ul>
+        <li>
+          <p>
+            <strong>Umami (autoalojado)</strong>: mide el tráfico y errores de forma agregada sin
+            instalar cookies ni almacenar identificadores personales en tu navegador.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Resend, NocoDB, n8n y WAHA</strong>: operan exclusivamente en servidor (backend)
+            para el envío de correos, gestión de newsletter, base de datos interna, automatización
+            de flujos y gestión de mensajería de WhatsApp;{' '}
+            <strong>no instalan ninguna cookie</strong> en tu navegador mientras navegas por este
+            sitio.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Cal.com y WhatsApp (enlaces externos)</strong>: reservar una reunión mediante{' '}
+            <strong>Cal.com</strong> o iniciar una conversación por <strong>WhatsApp</strong> te
+            redirige a plataformas externas fuera de este dominio. Esta web no instala cookies de
+            dichos servicios; al acceder a ellos aplican sus propias políticas de cookies y
+            privacidad.
+          </p>
+        </li>
+      </ul>
+
       <p>
         Si desactiva las cookies, podrá seguir accediendo a la web pero puede que la navegación por
         esta no sea óptima y alguno de los servicios ofrecidos no funcionen correctamente.

@@ -70,22 +70,51 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
             </p>
           </li>
           <li>
-            <h2>For what purpose do we process your personal data?</h2>
+            <h2>For what purpose and on what legal basis do we process your personal data?</h2>
             <p>
               At <strong>{name}</strong> we collect and process your personal information to manage
-              our relationship with you for the following main purposes:
+              our relationship with you for the following main purposes and legal bases (Art. 6.1
+              GDPR):
             </p>
             <ul>
               <li>
-                <p>Managing and delivering the services and collaborations requested.</p>
-              </li>
-              <li>
-                <p>Handling inquiries, suggestions, and requests sent via our contact channels.</p>
+                <p>
+                  <strong>Contact inquiries and pre-contractual requests</strong> (Art. 6.1.b /
+                  6.1.a GDPR): handling inquiries, proposals, and messages sent via the contact
+                  form, email, or WhatsApp.
+                </p>
               </li>
               <li>
                 <p>
-                  Keeping you informed about relevant updates, articles, or services only when you
-                  have given explicit consent.
+                  <strong>Scheduling calls and meetings</strong> (Art. 6.1.b GDPR): managing
+                  bookings and technical calls scheduled through <strong>Cal.com</strong>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Delivery of contracted services</strong> (Art. 6.1.b / 6.1.c GDPR):
+                  managing collaborations, technical consulting, and legal/tax billing obligations.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Newsletter and editorial updates</strong> (Art. 6.1.a GDPR): sending
+                  articles, notes, or service updates only when you have explicitly subscribed, with
+                  the option to unsubscribe at any time.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Blog comments</strong> (Art. 6.1.a GDPR): enabling participation in
+                  article discussions via <strong>Disqus</strong> only when you explicitly consent
+                  to comment cookies.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Security and aggregate analytics</strong> (Art. 6.1.f GDPR): preventing
+                  abuse/spam on forms and measuring aggregate traffic without cookies or personal
+                  tracking via self-hosted <strong>Umami</strong>.
                 </p>
               </li>
             </ul>
@@ -93,17 +122,19 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
           <li>
             <h2>How do we collect your information?</h2>
             <p>
-              We collect personal information through the forms or direct contact channels on this
-              website, always informing you at the time of collection about the controller, purpose,
-              legal basis, retention period, and how to exercise your rights.
+              We collect personal information through the website forms (contact and newsletter),
+              booking links, and direct contact channels, always informing you at the time of
+              collection about the controller, purpose, legal basis, retention period, and how to
+              exercise your rights.
             </p>
             <p>
-              Generally, processed information is limited to identifying contact data (name, email
-              address, and message content) and, where a commercial engagement exists, billing
-              details.
+              Generally, processed information is limited to identifying and contact data (name,
+              email address, phone number if you contact us via WhatsApp, message content, and
+              meeting scheduling details such as time zone) and, where a commercial engagement
+              exists, billing and tax details.
             </p>
             <p>
-              <strong>{name}</strong> also maintains public profiles on social platforms (such as
+              <strong>{name}</strong> also maintains public profiles on external platforms (such as
               GitHub and LinkedIn), which operate under their own privacy policies. We recommend
               reviewing those policies before interacting on external platforms.
             </p>
@@ -126,27 +157,78 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
             <p>
               Data submitted for general inquiries will be retained for a maximum of 1 year from
               collection if no contractual relationship is established, or until you request its
-              erasure.
+              erasure. Newsletter subscription data is retained until you unsubscribe or request
+              deletion.
             </p>
             <p>
               Where a contractual relationship exists, data will be retained for its duration and
               subsequently blocked strictly for the statutory period required to address potential
-              legal liabilities.
+              legal and tax liabilities.
             </p>
           </li>
           <li>
-            <h2>Who do we share your data with?</h2>
+            <h2>Who do we share your data with? (Processors and Tools)</h2>
             <p>
-              <strong>{name}</strong> does not sell or share your personal data with third parties,
-              except where required by law or to Public Authorities, Judges, and Courts in the
-              context of legal obligations.
+              <strong>{name}</strong> does not sell your personal data. We only share data where
+              required by law (Public Authorities, Judges, and Courts) or with trusted technical
+              providers acting as data processors strictly to operate this website and manage
+              communications:
             </p>
+            <ul>
+              <li>
+                <p>
+                  <strong>Resend</strong> (Resend, Inc.): transactional email delivery (contact form
+                  notifications) and newsletter audience management.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Cal.com</strong> (Cal.com, Inc.): appointment and call scheduling when you
+                  book a session via our external booking link.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Disqus</strong> (Disqus, Inc.): blog comment system, loaded exclusively
+                  when you grant explicit consent for comment cookies.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>WhatsApp &amp; WAHA</strong>: when you initiate contact via WhatsApp,
+                  messages transit through WhatsApp (Meta Platforms Ireland Ltd. / Meta Platforms,
+                  Inc.) and are technically handled via our self-hosted <strong>WAHA</strong>{' '}
+                  instance.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <strong>Self-hosted internal infrastructure</strong>: we use self-hosted{' '}
+                  <strong>NocoDB</strong> (internal CRM/database to organize inquiries and project
+                  tracking), <strong>n8n</strong> (workflow automation connecting contact forms,
+                  email, calendar, messaging, and internal records), and <strong>Umami</strong>{' '}
+                  (cookieless aggregate web analytics without storing personal data) on our own
+                  controlled server infrastructure.
+                </p>
+              </li>
+            </ul>
           </li>
           <li>
             <h2>International Data Transfers</h2>
             <p>
-              No international transfers of your personal data are carried out outside the European
-              Economic Area (EEA).
+              Our self-hosted tools (<strong>Umami</strong>, <strong>NocoDB</strong>,{' '}
+              <strong>n8n</strong>, and <strong>WAHA</strong>) run on server infrastructure under
+              our direct control.
+            </p>
+            <p>
+              However, certain external services used for email delivery (<strong>Resend</strong>),
+              meeting scheduling (<strong>Cal.com</strong>), optional blog comments (
+              <strong>Disqus</strong>, only with prior consent), and optional messaging via{' '}
+              <strong>WhatsApp</strong> (Meta) may involve international data transfers to the
+              United States or outside the European Economic Area (EEA). In all such cases,
+              transfers are safeguarded under GDPR mechanisms such as the EU-U.S. Data Privacy
+              Framework (DPF) and/or Standard Contractual Clauses (SCCs) approved by the European
+              Commission.
             </p>
           </li>
           <li>
@@ -293,29 +375,52 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
           </p>
         </li>
         <li>
-          <h2>¿Con qué finalidad tratamos sus datos personales?</h2>
+          <h2>¿Con qué finalidad y base legal tratamos sus datos personales?</h2>
           <p>
-            En <strong>{name}</strong> recabamos y tratamos su información personal con carácter
-            general para gestionar la relación que mantenemos con Ud. siendo las principales
-            finalidades que tenemos identificadas las siguientes:
+            En <strong>{name}</strong> recabamos y tratamos su información personal para gestionar
+            la relación que mantenemos con usted conforme a las siguientes finalidades y bases
+            legitimadoras (art. 6.1 RGPD):
           </p>
           <ul>
             <li>
               <p>
-                Gestión y contratación de los productos y servicios ofrecidos por nuestra empresa.
+                <strong>Atención de consultas y solicitudes precontractuales</strong> (art. 6.1.b /
+                6.1.a RGPD): canalizar las solicitudes de información, propuestas y mensajes
+                enviados a través del formulario de contacto, correo electrónico o WhatsApp.
               </p>
             </li>
             <li>
               <p>
-                Canalizar las solicitudes de información, sugerencias y reclamaciones que nos pueda
-                hacer llegar.
+                <strong>Programación de llamadas y reuniones</strong> (art. 6.1.b RGPD): gestionar
+                las reservas de citas técnicas agendadas mediante <strong>Cal.com</strong>.
               </p>
             </li>
             <li>
               <p>
-                Mantenerle informado sobre eventos, ofertas, productos y servicios que puedan
-                resultar de su interés a través de distintos canales de comunicación siempre y
-                cuando Ud. haya prestado su consentimiento.
+                <strong>Prestación y contratación de servicios</strong> (art. 6.1.b / 6.1.c RGPD):
+                gestión de colaboraciones, consultoría técnica y cumplimiento de obligaciones
+                legales y fiscales de facturación.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Newsletter y comunicaciones editoriales</strong> (art. 6.1.a RGPD): envío de
+                artículos, notas técnicas o novedades únicamente cuando usted se haya suscrito de
+                forma expresa, pudiendo darse de baja en cualquier momento.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Comentarios en el blog</strong> (art. 6.1.a RGPD): habilitar la
+                participación en los comentarios de artículos a través de <strong>Disqus</strong>{' '}
+                únicamente si presta su consentimiento previo a las cookies de comentarios.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Seguridad y medición agregada</strong> (art. 6.1.f RGPD): protección frente
+                a abuso o spam en formularios y medición estadística agregada del tráfico sin
+                cookies ni perfilado mediante <strong>Umami</strong> autoalojado.
               </p>
             </li>
           </ul>
@@ -323,25 +428,21 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
         <li>
           <h2>¿Cómo recabamos su información?</h2>
           <p>
-            Recabamos su información personal a través de diferentes medios, pero siempre será
-            informado en el momento de la recogida mediante cláusulas informativas sobre el
-            responsable del tratamiento, la finalidad y la base legal del mismo, los destinatarios
-            de los datos y el periodo de conservación de su información, así como la forma en que
-            puede ejercer los derechos que le asisten en materia de protección de datos.
+            Recabamos su información personal a través de los formularios del sitio web (contacto y
+            newsletter), enlaces de reserva de citas y canales directos de comunicación, informando
+            siempre en el momento de la recogida sobre el responsable, finalidad, base legal,
+            destinatarios, plazo de conservación y ejercicio de derechos.
           </p>
           <p>
-            En general, la información personal que tratamos se limita a datos identificativos
-            (nombre y apellidos, fecha de nacimiento, domicilio, DNI, teléfono y correo
-            electrónico), servicios contratados y datos de pago y facturación.
+            En general, la información personal que tratamos se limita a datos identificativos y de
+            contacto (nombre, correo electrónico, teléfono si contacta por WhatsApp, contenido del
+            mensaje y datos de reserva como zona horaria) y, únicamente en caso de formalizarse una
+            contratación, datos fiscales y de facturación.
           </p>
           <p>
-            <strong>{name}</strong> utiliza redes sociales y esta es otra forma de llegar a usted.
-            La información recogida a través de los mensajes y comunicaciones que publica puede
-            contener información personal que se encuentra disponible online y accesible al público.
-            Estas redes sociales cuentan con sus propias políticas de privacidad donde se explica
-            cómo utilizan y comparten su información, por lo que <strong>{name}</strong> le
-            recomienda que las consulte antes de hacer uso de estas para confirmar que está de
-            acuerdo con la forma en que su información es recogida, tratada y compartida.
+            <strong>{name}</strong> mantiene además perfiles públicos en plataformas externas (como
+            GitHub y LinkedIn), que cuentan con sus propias políticas de privacidad. Le recomendamos
+            consultarlas antes de interactuar en dichas plataformas.
           </p>
         </li>
         <li>
@@ -363,41 +464,88 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
             necesario para cumplir con la finalidad para la que fue recogida, dar cumplimiento a las
             obligaciones legales que nos vienen impuestas y atender las posibles responsabilidades
             que pudieran derivar del cumplimiento de la finalidad por la que los datos fueron
-            recabados.{' '}
+            recabados.
           </p>
           <p>
-            Si en algún momento hemos recogido sus datos para dirigirnos a usted como potencial
-            usuario de nuestros servicios o dar respuesta a una solicitud de información realizada
-            por su parte, dichos datos serán conservados por un máximo de 1 año desde su recogida,
-            pasando a eliminarse transcurrido dicho plazo si no se ha formalizado una relación
-            contractual o en el momento en que así nos lo solicite.
+            Los datos facilitados para responder a solicitudes de información o consultas se
+            conservarán por un máximo de 1 año desde su recogida si no se formaliza una relación
+            contractual, o hasta que solicite su supresión. En el caso de la newsletter, los datos
+            se conservarán mientras mantenga activa su suscripción y hasta que solicite la baja.
           </p>
           <p>
             En todo caso, y por regla general, mantendremos su información personal mientras exista
             una relación contractual que nos vincule o usted no ejerza su derecho de supresión y/o
             limitación del tratamiento, en cuyo caso, la información será bloqueada sin darle uso
             más allá de su conservación, mientras pueda ser necesaria para el ejercicio o defensa de
-            reclamaciones o pudiera derivarse algún tipo de responsabilidad que tuviera que ser
-            atendida.
+            reclamaciones o pudiera derivarse algún tipo de responsabilidad legal o fiscal que
+            tuviera que ser atendida.
           </p>
         </li>
         <li>
-          <h2>¿A quién comunicamos sus datos?</h2>
+          <h2>¿A quién comunicamos sus datos? (Encargados y herramientas)</h2>
           <p>
-            En general, en <strong>{name}</strong> no compartimos su información personal, salvo
-            aquellas cesiones que debemos realizar en base a obligaciones legales impuestas.
+            En <strong>{name}</strong> no vendemos sus datos personales. Únicamente podrán ser
+            comunicados cuando exista una obligación legal (Administraciones Públicas, Jueces y
+            Tribunales) o tratados por proveedores tecnológicos que actúan como encargados del
+            tratamiento estrictamente para prestar los servicios de esta web y gestionar las
+            comunicaciones:
           </p>
-          <p>
-            Asimismo, su información personal estará a disposición de las Administraciones Públicas,
-            Jueces y Tribunales, para la atención de posibles responsabilidades nacidas del
-            tratamiento.
-          </p>
+          <ul>
+            <li>
+              <p>
+                <strong>Resend</strong> (Resend, Inc.): envío de correos electrónicos
+                transaccionales (notificaciones del formulario de contacto) y gestión de la lista de
+                suscriptores de la newsletter.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Cal.com</strong> (Cal.com, Inc.): gestión de reservas y programación de
+                llamadas o reuniones cuando usted agenda una cita a través del enlace de reservas.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Disqus</strong> (Disqus, Inc.): sistema de comentarios en artículos del
+                blog, que solo se carga si usted acepta previamente las cookies de comentarios.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>WhatsApp y WAHA</strong>: cuando usted inicia contacto a través de WhatsApp,
+                las comunicaciones transitan por la plataforma WhatsApp (Meta Platforms Ireland Ltd.
+                / Meta Platforms, Inc.) y se gestionan técnicamente mediante nuestra instancia
+                autoalojada de <strong>WAHA</strong>.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Infraestructura propia (autoalojada)</strong>: utilizamos instancias
+                autoalojadas bajo nuestro control directo de <strong>NocoDB</strong> (base de datos
+                y CRM interno para organizar solicitudes de contacto y seguimiento de proyectos),{' '}
+                <strong>n8n</strong> (automatización de flujos internos entre formularios, correo,
+                agenda, mensajería y base de datos) y <strong>Umami</strong> (analítica web agregada
+                sin cookies ni almacenamiento de datos personales).
+              </p>
+            </li>
+          </ul>
         </li>
         <li>
           <h2>Transferencias internacionales de datos</h2>
           <p>
-            No existen transferencias internacionales de sus datos a países fuera del Espacio
-            Económico Europeo (EEE).
+            Las herramientas autoalojadas (<strong>Umami</strong>, <strong>NocoDB</strong>,{' '}
+            <strong>n8n</strong> y <strong>WAHA</strong>) operan sobre infraestructura propia bajo
+            control directo del titular.
+          </p>
+          <p>
+            No obstante, el uso de servicios externos como <strong>Resend</strong> (envío de correo
+            y newsletter), <strong>Cal.com</strong> (reserva de citas), <strong>Disqus</strong>{' '}
+            (comentarios del blog, solo con consentimiento previo) y <strong>WhatsApp</strong>{' '}
+            (Meta, si elige ese canal de contacto) puede implicar transferencias internacionales de
+            datos a Estados Unidos o fuera del Espacio Económico Europeo (EEE). En todos los casos,
+            dichas transferencias se realizan al amparo de garantías adecuadas conforme al RGPD,
+            tales como el Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework) y/o
+            Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.
           </p>
         </li>
         <li>
@@ -552,7 +700,7 @@ export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX
           </p>
         </li>
         <li>
-          <h2>¿Cómo protegemos su información</h2>
+          <h2>¿Cómo protegemos su información?</h2>
           <p>
             En <strong>{name}</strong> nos comprometemos a proteger su información personal.
           </p>
