@@ -110,14 +110,37 @@ describe('EditorialPostDetail', () => {
     );
   });
 
-  it('copies article link on Share click and handles clipboard rejection gracefully', async () => {
+  it('opens the native OS share sheet on Share click and falls back to clipboard when unavailable', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
     const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', {
+      value: share,
+      configurable: true,
+    });
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
       configurable: true,
     });
 
-    render(<EditorialPostDetail detail={sampleDetail} content={mockContent} />);
+    const { rerender } = render(
+      <EditorialPostDetail detail={sampleDetail} content={mockContent} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Compartir' }));
+
+    await waitFor(() => {
+      expect(share).toHaveBeenCalledWith({
+        title: sampleDetail.title,
+        text: sampleDetail.excerpt,
+        url: window.location.href,
+      });
+    });
+    expect(writeText).not.toHaveBeenCalled();
+
+    Object.defineProperty(navigator, 'share', {
+      value: undefined,
+      configurable: true,
+    });
+    rerender(<EditorialPostDetail detail={sampleDetail} content={mockContent} />);
     fireEvent.click(screen.getByRole('button', { name: 'Compartir' }));
 
     await waitFor(() => {

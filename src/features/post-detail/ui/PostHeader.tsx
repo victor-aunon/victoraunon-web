@@ -97,7 +97,12 @@ export default function PostHeader({
               </span>
             </span>
           </div>
-          <ShareArticleButton canonicalUrl={detail.canonicalUrl} />
+          <ShareArticleButton
+            canonicalUrl={detail.canonicalUrl}
+            title={detail.title}
+            text={detail.excerpt}
+            locale={locale}
+          />
         </div>
       </div>
     </header>
