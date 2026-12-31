@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { env } from 'src/config/env';
 import { getDictionary } from 'src/i18n/getDictionary';
 import { I18nProvider } from 'src/i18n/I18nProvider';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
 import { SUPPORTED_LOCALES, type Locale } from 'src/i18n/types';
 import Providers from '../Providers';
@@ -14,7 +14,7 @@ import { epilogue, jetbrainsMono, newsreader, openSans } from '../fonts';
 import { CookieBanner } from 'components/Cookies';
 import { Footer } from 'components/Footer';
 import { Header } from 'components/Header';
-import { commonMetadata, commonMetaOpenGraph, siteConfig } from '../commonMetadata';
+import { siteConfig } from '../commonMetadata';
 
 interface LocaleLayoutProps {
   readonly children: ReactNode;
@@ -29,19 +29,18 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : 'es';
   const dictionary = getDictionary(resolvedLocale);
+  const homeTitle =
+    resolvedLocale === 'en'
+      ? `${dictionary.common.siteName} — Software Architecture & Product`
+      : `${dictionary.common.siteName} — Arquitectura de Software y Producto`;
 
-  return {
-    ...commonMetadata,
-    title: dictionary.common.siteName,
+  return buildPageMetadata({
+    route: 'home',
+    locale: resolvedLocale,
+    title: homeTitle,
     description: dictionary.footer.tagline,
-    alternates: buildLocalizedAlternates('home', resolvedLocale),
-    openGraph: {
-      ...commonMetaOpenGraph,
-      title: dictionary.common.siteName,
-      description: dictionary.footer.tagline,
-      locale: getOpenGraphLocale(resolvedLocale),
-    },
-  };
+    eyebrow: dictionary.home.heroEyebrow,
+  });
 }
 
 export default async function LocaleRootLayout({

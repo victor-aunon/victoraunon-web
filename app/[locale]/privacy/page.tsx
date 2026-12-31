@@ -1,7 +1,7 @@
-import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import { siteConfig } from 'app/commonMetadata';
 import LegalDocumentShell from 'components/Legal/LegalDocumentShell';
 import { getDictionary } from 'src/i18n/getDictionary';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { Metadata } from 'next';
@@ -18,22 +18,15 @@ export async function generateMetadata({ params }: PrivacyPageProps): Promise<Me
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { privacyPage } = getDictionary(resolvedLocale);
-  const alternates = buildLocalizedAlternates('privacy', resolvedLocale);
 
-  return {
-    ...commonMetadata,
+  return buildPageMetadata({
+    route: 'privacy',
+    locale: resolvedLocale,
     title: privacyPage.metaTitle,
     description: privacyPage.metaDescription,
-    alternates,
+    eyebrow: privacyPage.title,
     robots: 'noindex, nofollow, noarchive',
-    openGraph: {
-      ...commonMetaOpenGraph,
-      url: String(alternates.canonical ?? ''),
-      title: privacyPage.metaTitle,
-      description: privacyPage.metaDescription,
-      locale: getOpenGraphLocale(resolvedLocale),
-    },
-  };
+  });
 }
 
 export default async function Privacy({ params }: PrivacyPageProps): Promise<JSX.Element> {

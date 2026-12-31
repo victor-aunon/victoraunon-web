@@ -1,7 +1,7 @@
-import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import { siteConfig } from 'app/commonMetadata';
 import LegalDocumentShell from 'components/Legal/LegalDocumentShell';
 import { getDictionary } from 'src/i18n/getDictionary';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { Metadata } from 'next';
@@ -18,22 +18,15 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { legalPage } = getDictionary(resolvedLocale);
-  const alternates = buildLocalizedAlternates('legal', resolvedLocale);
 
-  return {
-    ...commonMetadata,
+  return buildPageMetadata({
+    route: 'legal',
+    locale: resolvedLocale,
     title: legalPage.metaTitle,
     description: legalPage.metaDescription,
-    alternates,
+    eyebrow: legalPage.title,
     robots: 'noindex, nofollow, noarchive',
-    openGraph: {
-      ...commonMetaOpenGraph,
-      url: String(alternates.canonical ?? ''),
-      title: legalPage.metaTitle,
-      description: legalPage.metaDescription,
-      locale: getOpenGraphLocale(resolvedLocale),
-    },
-  };
+  });
 }
 
 export default async function Legal({ params }: LegalPageProps): Promise<JSX.Element> {

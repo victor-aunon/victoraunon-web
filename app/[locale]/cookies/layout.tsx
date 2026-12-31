@@ -1,6 +1,5 @@
-import { commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
 import { getDictionary } from 'src/i18n/getDictionary';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { Metadata } from 'next';
@@ -15,22 +14,15 @@ export async function generateMetadata({ params }: CookiesLayoutProps): Promise<
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { cookiesPage } = getDictionary(resolvedLocale);
-  const alternates = buildLocalizedAlternates('cookies', resolvedLocale);
 
-  return {
-    ...commonMetadata,
+  return buildPageMetadata({
+    route: 'cookies',
+    locale: resolvedLocale,
     title: cookiesPage.metaTitle,
     description: cookiesPage.metaDescription,
-    alternates,
+    eyebrow: cookiesPage.title,
     robots: 'noindex, nofollow, noarchive',
-    openGraph: {
-      ...commonMetaOpenGraph,
-      url: String(alternates.canonical ?? ''),
-      title: cookiesPage.metaTitle,
-      description: cookiesPage.metaDescription,
-      locale: getOpenGraphLocale(resolvedLocale),
-    },
-  };
+  });
 }
 
 export default function Layout({ children }: CookiesLayoutProps): JSX.Element {

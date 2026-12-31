@@ -9,14 +9,23 @@ export const siteConfig: SiteConfig = {
   siteImage: 'https://github.com/victor-aunon.png?size=200',
 };
 
+export const defaultOgImageUrl = `https://${siteConfig.website}/api/og`;
+
 export const commonMetaOpenGraph: Metadata['openGraph'] = {
   type: 'website',
   description: '',
   url: `https://${siteConfig.website}`,
   title: siteConfig.name,
-  images: [{ url: siteConfig.siteImage, width: 200, height: 200 }],
+  images: [
+    {
+      url: defaultOgImageUrl,
+      width: 1200,
+      height: 630,
+      alt: siteConfig.name,
+    },
+  ],
   locale: 'es_ES',
-  siteName: `https://${siteConfig.website}`,
+  siteName: siteConfig.name,
 };
 
 export const commonMetadata: Metadata = {
@@ -51,4 +60,10 @@ export const commonMetadata: Metadata = {
     'msapplication-config': '/images/favicon/browserconfig.xml',
   },
   openGraph: commonMetaOpenGraph,
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.name,
+    description: '',
+    images: [defaultOgImageUrl],
+  },
 };

@@ -1,8 +1,7 @@
-import { commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
 import { env } from 'src/config/env';
 import EditorialContactView from 'src/features/contact/ui/EditorialContactView';
 import { getDictionary } from 'src/i18n/getDictionary';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 import type { Metadata } from 'next';
@@ -16,21 +15,14 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { contactPage } = getDictionary(resolvedLocale);
-  const alternates = buildLocalizedAlternates('contact', resolvedLocale);
 
-  return {
-    ...commonMetadata,
+  return buildPageMetadata({
+    route: 'contact',
+    locale: resolvedLocale,
     title: contactPage.metaTitle,
     description: contactPage.metaDescription,
-    alternates,
-    openGraph: {
-      ...commonMetaOpenGraph,
-      url: String(alternates.canonical ?? ''),
-      title: contactPage.metaTitle,
-      description: contactPage.metaDescription,
-      locale: getOpenGraphLocale(resolvedLocale),
-    },
-  };
+    eyebrow: contactPage.eyebrow,
+  });
 }
 
 export default async function Contact({ params }: ContactPageProps): Promise<JSX.Element> {

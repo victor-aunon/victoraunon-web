@@ -2,13 +2,13 @@ import type { ReactNode, JSX } from 'react';
 import Script from 'next/script';
 import type { Metadata } from 'next';
 import { loadPostMetadataSafe } from 'lib/postDetail';
-import { siteConfig, commonMetadata, commonMetaOpenGraph } from 'app/commonMetadata';
+import { siteConfig, commonMetadata } from 'app/commonMetadata';
 import { getDictionary } from 'src/i18n/getDictionary';
-import { buildLocalizedAlternates, getOpenGraphLocale } from 'src/i18n/metadata';
+import { buildArticleMetadata, resolveAbsoluteImageUrl } from 'src/i18n/metadata';
 import { getLocalizedPath, isValidLocale } from 'src/i18n/routing';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 
-const { website, name, siteImage } = siteConfig;
+const { website, name } = siteConfig;
 
 interface LayoutPostProps {
   readonly params: Promise<{ readonly locale: string; readonly slug: string }>;
@@ -29,37 +29,26 @@ export async function generateMetadata(props: LayoutPostProps): Promise<Metadata
   if (!post) {
     return {
       ...commonMetadata,
-      title: `${name} - ${dict.postDetail.notFoundTitle}`,
+      title: `${dict.postDetail.notFoundTitle} — ${name}`,
       robots: 'noindex, follow',
     };
   }
 
-  const publishedTime = safeIsoDate(post.date);
-  const alternates = buildLocalizedAlternates('posts', resolvedLocale, slug);
-  const metadata: Metadata = {
-    ...commonMetadata,
-    title: `${name} - ${post.title}`,
-    alternates,
+  return buildArticleMetadata({
+    slug,
+    locale: resolvedLocale,
+    title: post.title,
     description: post.description || post.excerpt,
-    openGraph: {
-      ...commonMetaOpenGraph,
-      type: 'article',
-      locale: getOpenGraphLocale(resolvedLocale),
-      title: `${name} - ${post.title}`,
-      url: String(alternates.canonical ?? ''),
-      authors: [post.author],
-      publishedTime,
-      description: post.description || post.excerpt,
-      tags: post.tags,
-      images: [{ url: !post.imageUrl ? siteImage : `https://${website}${post.imageUrl}` }],
-    },
-  };
-
-  if (post.videoUrl && metadata.openGraph) {
-    metadata.openGraph.videos = [{ url: post.videoUrl }];
-  }
-
-  return metadata;
+    author: post.author,
+    publishedTime: safeIsoDate(post.date),
+    section: post.category,
+    tags: post.tags,
+    imageUrl: post.imageUrl,
+    videoUrl: post.videoUrl,
+    eyebrow: post.category
+      ? `${dict.postsArchive.eyebrow} · ${post.category}`
+      : dict.postsArchive.eyebrow,
+  });
 }
 
 export default async function Layout(props: LayoutPostProps): Promise<JSX.Element> {
@@ -72,12 +61,13 @@ export default async function Layout(props: LayoutPostProps): Promise<JSX.Elemen
   }
 
   const aboutPath = getLocalizedPath('about', resolvedLocale);
+  const resolvedPostImage = resolveAbsoluteImageUrl(post.imageUrl);
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     inLanguage: resolvedLocale,
     headline: post.title,
-    ...(post.imageUrl ? { image: [`https://${website}${post.imageUrl}`] } : {}),
+    ...(resolvedPostImage ? { image: [resolvedPostImage] } : {}),
     ...(safeIsoDate(post.date) ? { datePublished: safeIsoDate(post.date) } : {}),
     author: [
       {
