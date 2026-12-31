@@ -51,3 +51,19 @@ export interface PostMetadata {
   locale?: Locale;
   isFallbackLocale?: boolean;
 }
+
+export type PostSummary = Pick<
+  PostMetadata,
+  | 'slug'
+  | 'title'
+  | 'author'
+  | 'excerpt'
+  | 'description'
+  | 'date'
+  | 'tags'
+  | 'readTime'
+  | 'category'
+  | 'status'
+  | 'imageUrl'
+  | 'imageBlurUrl'
+>;

@@ -1,6 +1,6 @@
 import { Suspense, type JSX } from 'react';
 import type { Metadata } from 'next';
-import { getAllPostsMetadata } from 'lib/mdx';
+import { getAllPostSummaries } from 'lib/mdx';
 import { PostsList } from 'components/Posts';
 import { getDictionary } from 'src/i18n/getDictionary';
 import { buildPageMetadata } from 'src/i18n/metadata';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PostsPageProps): Promise<Meta
 export default async function Posts({ params }: PostsPageProps): Promise<JSX.Element> {
   const { locale } = await params;
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
-  const allPosts = await getAllPostsMetadata(resolvedLocale);
+  const allPosts = await getAllPostSummaries(resolvedLocale);
   return (
     <Suspense>
       <PostsList allPosts={allPosts} />

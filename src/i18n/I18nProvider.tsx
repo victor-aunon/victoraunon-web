@@ -3,11 +3,11 @@
 import { createContext, useContext, useMemo, type JSX, type ReactNode } from 'react';
 import { esDictionary } from './dictionaries/es';
 import { getLocalizedPath, localizeHref, switchLocalePath } from './routing';
-import { DEFAULT_LOCALE, type Dictionary, type Locale, type RouteKey } from './types';
+import { DEFAULT_LOCALE, type ClientDictionary, type Locale, type RouteKey } from './types';
 
 export interface I18nContextValue {
   readonly locale: Locale;
-  readonly t: Dictionary;
+  readonly t: ClientDictionary;
   readonly pathFor: (route: RouteKey, subPath?: string) => string;
   readonly localizeHref: (href: string) => string;
   readonly switchPath: (pathname: string, targetLocale: Locale) => string;
@@ -25,7 +25,7 @@ const I18nContext = createContext<I18nContextValue>(defaultContextValue);
 
 interface I18nProviderProps {
   readonly locale: Locale;
-  readonly dictionary: Dictionary;
+  readonly dictionary: ClientDictionary;
   readonly children: ReactNode;
 }
 

@@ -1,3 +1,5 @@
+import 'server-only';
+
 export type RawEnv = Record<string, string | undefined>;
 
 export interface Env {
@@ -7,6 +9,7 @@ export interface Env {
   readonly UMAMI_SCRIPT_URL: string;
   readonly UMAMI_WEBSITE_ID: string;
   readonly SERVICES_BOOKING_URL: string;
+  readonly WHATSAPP_NUMBER: string;
   readonly RESEND_API_KEY: string;
   readonly RESEND_AUDIENCE_ID: string;
   readonly CONTACT_FROM_EMAIL: string;
@@ -55,6 +58,7 @@ export function parseEnv(source: RawEnv): Env {
       source.NEXT_PUBLIC_SERVICES_BOOKING_URL,
       source.SERVICES_BOOKING_URL,
     ),
+    WHATSAPP_NUMBER: pickString(source.NEXT_PUBLIC_WHATSAPP_NUMBER, source.WHATSAPP_NUMBER),
     RESEND_API_KEY: pickString(source.RESEND_API_KEY),
     RESEND_AUDIENCE_ID: pickString(source.RESEND_AUDIENCE_ID),
     CONTACT_FROM_EMAIL: pickString(source.CONTACT_FROM_EMAIL),

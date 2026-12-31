@@ -9,7 +9,7 @@ import {
 } from 'src/features/home/domain/editorialCategory';
 import { useI18n } from 'src/i18n/I18nProvider';
 import type { Locale } from 'src/i18n/types';
-import type { PostMetadata } from 'types/Post';
+import type { PostSummary } from 'types/Post';
 import ReadingHorizon from 'components/ui/ReadingHorizon';
 import ScrollReveal from 'components/ui/ScrollReveal';
 import EditorialCategorySection from './EditorialCategorySection';
@@ -18,7 +18,7 @@ import PeriodicDispatch from './PeriodicDispatch';
 import ServicesShowcase from './ServicesShowcase';
 
 interface EditorialHomeProps {
-  posts: PostMetadata[];
+  posts: PostSummary[];
   locale?: Locale;
 }
 

@@ -7,10 +7,14 @@ import { I18nProvider } from 'src/i18n/I18nProvider';
 import { enDictionary } from 'src/i18n/dictionaries/en';
 import { esDictionary } from 'src/i18n/dictionaries/es';
 
-function renderContactView(bookingUrl = '') {
+function renderContactView(bookingUrl = '', whatsappNumber = '') {
   return render(
     <I18nProvider locale="es" dictionary={esDictionary}>
-      <EditorialContactView copy={esDictionary.contactPage} bookingUrl={bookingUrl} />
+      <EditorialContactView
+        copy={esDictionary.contactPage}
+        bookingUrl={bookingUrl}
+        whatsappNumber={whatsappNumber}
+      />
     </I18nProvider>,
   );
 }
@@ -21,7 +25,7 @@ describe('EditorialContactView', () => {
   });
 
   it('renders hero, channel aside, and interactive topic pills', () => {
-    renderContactView('https://cal.com/victoraunon/diagnostico');
+    renderContactView('https://cal.com/victoraunon/diagnostico', '34600000000');
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       esDictionary.contactPage.title,
@@ -37,7 +41,7 @@ describe('EditorialContactView', () => {
     });
     expect(whatsappLink).toHaveAttribute(
       'href',
-      expect.stringContaining('https://wa.me/34644833492?text='),
+      expect.stringContaining('https://wa.me/34600000000?text='),
     );
 
     const bookingLink = screen.getByRole('link', {
@@ -59,10 +63,15 @@ describe('EditorialContactView', () => {
     expect(architectureBtn).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('omits booking CTA when bookingUrl is empty', () => {
-    renderContactView('');
+  it('omits booking CTA and WhatsApp link when not configured', () => {
+    renderContactView('', '');
     expect(
       screen.queryByRole('link', { name: esDictionary.contactPage.bookingCtaLabel }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', {
+        name: new RegExp(esDictionary.contactPage.whatsappLabel, 'i'),
+      }),
     ).not.toBeInTheDocument();
   });
 

@@ -7,12 +7,12 @@ import Link from 'next/link';
 import BorderGlowWrapper from 'components/ui/BorderGlow';
 import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
-import type { PostMetadata } from 'types/Post';
+import type { PostSummary } from 'types/Post';
 import { Card, CardContent } from 'components/ui/card';
 import { useI18n } from 'src/i18n/I18nProvider';
 
 interface PostCardParams {
-  postInfo: PostMetadata;
+  postInfo: PostSummary;
   isAnimated?: boolean;
 }
 

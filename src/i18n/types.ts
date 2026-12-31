@@ -251,3 +251,16 @@ export interface Dictionary {
     readonly manageDescription: string;
   };
 }
+
+export interface ClientDictionary {
+  readonly common: Pick<
+    Dictionary['common'],
+    'languageSwitcherLabel' | 'switchToEs' | 'switchToEn'
+  >;
+  readonly nav: Dictionary['nav'];
+  readonly home: Pick<Dictionary['home'], 'filterAriaLabel'>;
+  readonly contactPage: Pick<
+    Dictionary['contactPage'],
+    'eyebrow' | 'errorTitle' | 'errorDescription' | 'errorRetry'
+  >;
+}

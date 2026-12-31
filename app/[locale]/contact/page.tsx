@@ -30,5 +30,11 @@ export default async function Contact({ params }: ContactPageProps): Promise<JSX
   const resolvedLocale: Locale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
   const { contactPage } = getDictionary(resolvedLocale);
 
-  return <EditorialContactView copy={contactPage} bookingUrl={env.SERVICES_BOOKING_URL} />;
+  return (
+    <EditorialContactView
+      copy={contactPage}
+      bookingUrl={env.SERVICES_BOOKING_URL}
+      whatsappNumber={env.WHATSAPP_NUMBER}
+    />
+  );
 }

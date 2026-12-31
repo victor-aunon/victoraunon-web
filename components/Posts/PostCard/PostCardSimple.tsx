@@ -4,13 +4,13 @@ import Image from 'next/image';
 import BorderGlowWrapper from 'components/ui/BorderGlow';
 import PostDate from './PostDate';
 import FallbackCover from './FallbackCover';
-import type { PostMetadata } from 'types/Post';
+import type { PostSummary } from 'types/Post';
 import { Card, CardContent } from 'components/ui/card';
 import { useI18n } from 'src/i18n/I18nProvider';
 
 import type { JSX } from 'react';
 
-export default function PostCardSimple(postInfo: PostMetadata): JSX.Element {
+export default function PostCardSimple(postInfo: PostSummary): JSX.Element {
   const { pathFor } = useI18n();
 
   return (

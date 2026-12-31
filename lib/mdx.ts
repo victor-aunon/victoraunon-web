@@ -9,7 +9,7 @@ import { serialize } from 'next-mdx-remote/serialize';
 import 'highlight.js/styles/atom-one-dark.css';
 // Import all common languages for syntax highlighting
 import 'highlight.js/lib/common';
-import { Post, PostMetadata } from 'types/Post';
+import { Post, PostMetadata, PostSummary } from 'types/Post';
 import { env } from 'src/config/env';
 import { DEFAULT_LOCALE, type Locale } from 'src/i18n/types';
 
@@ -155,6 +155,28 @@ export async function getAllPostsMetadata(
   );
 
   return postsMetaDatas.sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
+}
+
+export function toPostSummary(post: PostMetadata): PostSummary {
+  return {
+    slug: post.slug,
+    title: post.title,
+    author: post.author,
+    excerpt: post.excerpt,
+    description: post.description,
+    date: post.date,
+    tags: post.tags,
+    readTime: post.readTime,
+    category: post.category,
+    status: post.status,
+    imageUrl: post.imageUrl,
+    imageBlurUrl: post.imageBlurUrl,
+  };
+}
+
+export async function getAllPostSummaries(locale: Locale = DEFAULT_LOCALE): Promise<PostSummary[]> {
+  const allPosts = await getAllPostsMetadata(locale);
+  return allPosts.map(toPostSummary);
 }
 
 export interface GetAllPostsSlug {

@@ -4,10 +4,10 @@ import { useContext, useMemo, type JSX } from 'react';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { QueryContext } from 'contexts/QueryContext';
 import { PostCard, PostCardSimple } from './PostCard';
-import type { PostMetadata } from 'types/Post';
+import type { PostSummary } from 'types/Post';
 
 interface PostsListProps {
-  allPosts: PostMetadata[];
+  allPosts: PostSummary[];
 }
 
 export default function PostsList({ allPosts }: PostsListProps): JSX.Element {

@@ -7,6 +7,8 @@ afterEach(() => {
   cleanup();
 });
 
+vi.mock('server-only', () => ({}));
+
 const createFontMock = (options?: { variable?: string }) => ({
   className: 'className',
   variable: options?.variable ?? 'variable',

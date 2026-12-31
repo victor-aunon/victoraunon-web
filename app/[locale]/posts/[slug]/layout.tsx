@@ -84,7 +84,9 @@ export default async function Layout(props: LayoutPostProps): Promise<JSX.Elemen
         id="article-rich-snippet"
         type="application/ld+json"
         strategy="lazyOnload"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        }}
       />
       <section>{props.children}</section>
     </>

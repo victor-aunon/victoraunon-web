@@ -7,11 +7,13 @@ import ContactInquiryForm from './ContactInquiryForm';
 interface EditorialContactViewProps {
   readonly copy: Dictionary['contactPage'];
   readonly bookingUrl?: string;
+  readonly whatsappNumber?: string;
 }
 
 export default function EditorialContactView({
   copy,
   bookingUrl = '',
+  whatsappNumber = '',
 }: EditorialContactViewProps): JSX.Element {
   return (
     <section className="w-full max-w-6xl mx-auto px-5 md:px-12 py-12 sm:py-16 flex flex-col gap-12">
@@ -22,7 +24,11 @@ export default function EditorialContactView({
           <ContactInquiryForm copy={copy} />
         </div>
         <div className="lg:col-span-5">
-          <ContactChannelAside copy={copy} bookingUrl={bookingUrl} />
+          <ContactChannelAside
+            copy={copy}
+            bookingUrl={bookingUrl}
+            whatsappNumber={whatsappNumber}
+          />
         </div>
       </div>
     </section>

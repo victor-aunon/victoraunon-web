@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import type { JSX, ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { env } from 'src/config/env';
-import { getDictionary } from 'src/i18n/getDictionary';
+import { getDictionary, pickClientDictionary } from 'src/i18n/getDictionary';
 import { I18nProvider } from 'src/i18n/I18nProvider';
 import { buildPageMetadata } from 'src/i18n/metadata';
 import { isValidLocale } from 'src/i18n/routing';
@@ -54,7 +54,14 @@ export default async function LocaleRootLayout({
   }
 
   const dictionary = getDictionary(locale);
+  const clientDictionary = pickClientDictionary(dictionary);
   const { siteImage, website } = siteConfig;
+  const organizationJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    url: `https://${website}`,
+    logo: siteImage,
+  }).replace(/</g, '\\u003c');
   const fontVariables = [
     newsreader.variable,
     epilogue.variable,
@@ -69,12 +76,7 @@ export default async function LocaleRootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: `{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "url": "https://${website}",
-          "logo": "${siteImage}"
-        }`,
+            __html: organizationJsonLd,
           }}
         />
         {env.UMAMI_SCRIPT_URL && env.UMAMI_WEBSITE_ID ? (
@@ -89,7 +91,7 @@ export default async function LocaleRootLayout({
         ) : null}
       </head>
       <Providers>
-        <I18nProvider locale={locale} dictionary={dictionary}>
+        <I18nProvider locale={locale} dictionary={clientDictionary}>
           <body className="bg-background font-sans text-on-surface antialiased selection:bg-primary/20 selection:text-primary">
             <div
               aria-hidden="true"
