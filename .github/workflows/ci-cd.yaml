@@ -78,6 +78,7 @@ jobs:
             NEXT_PUBLIC_UMAMI_SCRIPT_URL=${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
             NEXT_PUBLIC_UMAMI_WEBSITE_ID=${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
             NEXT_PUBLIC_SERVICES_BOOKING_URL=${{ vars.NEXT_PUBLIC_SERVICES_BOOKING_URL }}
+            NEXT_PUBLIC_WHATSAPP_NUMBER=${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
